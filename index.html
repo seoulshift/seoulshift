@@ -624,6 +624,9 @@ body.edlock{overflow:hidden}
 .h-main,.h-side,.h-wide{grid-template-columns:minmax(0,1fr)}
 .h-side .rowlink>span:first-child{flex:1 1 0;overflow:hidden}
 
+body.net [data-staff]{display:none}
+.n-acct{margin-top:4px}.n-perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:10px}
+
 </style>
 </head>
 <body>
@@ -634,6 +637,7 @@ body.edlock{overflow:hidden}
 <main class="wrap" id="view"></main>
 <footer>Preview build. Two driver sheets are real; everything marked sample is placeholder data. Nothing you do here leaves this browser.</footer>
 <nav class="tabbar" id="tabbar" aria-label="Quick links"></nav>
+<script>window.SHIFT_API = {url: "https://seoulshift.lpminecraftminecraft9.workers.dev", host: "seoulshift.github.io"};</script>
 <script>
 /* SEOUL//SHIFT race engine.
    One function does the work: SHIFT.simulate({drivers, route, mode, winner, seed, conditions}).
@@ -1315,7 +1319,8 @@ body.edlock{overflow:hidden}
   'use strict';
   const E = window.SHIFT, DATA = window.SHIFT_DATA, RT = DATA.ROUTES, RBY = {};
   RT.forEach(r => RBY[r.id] = r);
-  const KEY = 'seoulshift-preview-1', DAY = 864e5, HOUR = 36e5, T0 = Date.now(), ME_WRITER = 'sooin';
+  const KEY = 'seoulshift-preview-1', DAY = 864e5, HOUR = 36e5, T0 = Date.now();
+  let ME_WRITER = 'sooin';
   const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => [...(el || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const ROMAN = ['', 'I', 'II', 'III', 'IV'];
@@ -1323,14 +1328,14 @@ body.edlock{overflow:hidden}
   /* ---- what this viewer has done, kept in this browser only ---- */
   let S = {me: 'kwon-do-yun', staff: false, follows: {}, likes: {}, posts: [], replies: {}, dms: {}, races: [], reserves: [], apps: [], edits: {}, setup: null, nights: [], nightRuns: {}, entries: {}, crews: [], crewMoves: {}, speed: 1, tracks: [], draft: null, fans: [], as: '', pics: {}, covers: {}, saved: {}, notices: [], site: null, requests: []};
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* storage can be missing: the page still works */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* same */ } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(NET && NET.on ? Object.assign({}, S, {pics: {}, covers: {}}) : S)); } catch (e) { /* same */ } if (NET && NET.on) netSave(); };
 
   let DR = [], BY = {};
   function reindex() {
-    DR = DATA.DRIVERS.concat(S.apps.filter(a => a.status === 'approved').map(a => a.sheet))
+    DR = DATA.DRIVERS.concat(NET && NET.on ? NET.drivers : S.apps.filter(a => a.status === 'approved').map(a => a.sheet))
       .map(d => S.edits[d.id] ? Object.assign({}, d, S.edits[d.id], {car: Object.assign({}, d.car, S.edits[d.id].car || {})}) : d);
     BY = {}; DR.forEach(d => BY[d.id] = d);
-    if (!BY[S.me] || BY[S.me].writer !== ME_WRITER) S.me = DR.find(d => d.writer === ME_WRITER).id;
+    const own = DR.find(d => d.writer === ME_WRITER); if (!BY[S.me] || (own && BY[S.me].writer !== ME_WRITER)) S.me = (own || DR[0]).id;
   }
   reindex();
   const SKINS = [['underground', 'Underground'], ['expressway', 'Expressway'], ['karting', 'Karting'], ['grandprix', 'Grand Prix']];
@@ -1364,7 +1369,7 @@ body.edlock{overflow:hidden}
     {k: 's3', seed: 20261212, routeId: 'olympic', conditions: 'dry', mode: 'open', t: T0 - DAY - 3 * HOUR, sample: true,
       ids: ['seorin-hale', 'kwon-do-yun', 'san-taeyang', 'yang-haneul', 'tui-luang', 'baek-kaehyun', 'kwon-chihoon', 'seok-siwoo']}
   ];
-  const allRaces = () => SEED_RACES.concat(S.races).filter(r => RBY[r.routeId]).sort((a, b) => a.t - b.t); /* a run on a road this browser no longer has is left out */
+  const allRaces = practice => SEED_RACES.concat(S.races).filter(r => RBY[r.routeId] && (practice || !r.practice)).sort((a, b) => a.t - b.t); /* a run on a road this browser no longer has is left out */
   const cache = {};
   function raceOf(rec) {
     if (cache[rec.k]) return cache[rec.k];
@@ -1413,6 +1418,7 @@ body.edlock{overflow:hidden}
     const L = DR.map(d => ({fc: d.fc, group: d.group, oc: d, writer: d.writer, status: 'Submitted'}));
     MY_FILES.forEach(([fc, group]) => { if (!L.some(x => norm(x.fc) === norm(fc))) L.push({fc, group, oc: null, writer: ME_WRITER, status: 'Reserved'}); });
     S.reserves.forEach(r => { if (!L.some(x => norm(x.fc) === norm(r.fc))) L.push({fc: r.fc, group: r.group, oc: null, writer: ME_WRITER, status: 'Reserved', mine: true, t: r.t}); });
+    (NET && NET.on ? NET.holds : []).forEach(r => { if (!L.some(x => norm(x.fc) === norm(r.fc))) L.push({fc: r.fc, group: r.group, oc: null, writer: r.writer || 'someone', status: 'Reserved', t: r.t}); });
     S.apps.filter(a => a.status === 'pending').forEach(a => { const x = L.find(y => norm(y.fc) === norm(a.sheet.fc)); if (x) x.status = 'In review'; else L.push({fc: a.sheet.fc, group: a.sheet.group, oc: null, writer: ME_WRITER, status: 'In review'}); });
     return L;
   }
@@ -1560,6 +1566,142 @@ body.edlock{overflow:hidden}
       <section class="card"><h3>What going live needs</h3><ol class="plain"><li>A login, so each writer only edits and posts as their own drivers.</li><li>Shared storage, so posts, messages, reserves and results are the same for everyone.</li><li>Staff accounts for the application queue and for running official races.</li><li>Writers filling in their real sheets, and uploading their own pictures.</li><li>The server’s full rules text, so classes, caps and the victory rotation match exactly.</li></ol></section>
     </div></div>`;
 
+
+  /* =================== shared mode: Discord sign-in and one copy of everything for everyone ===================
+     On the live site the Worker holds the shared state. This file mirrors it into S, sends what changes, and takes back
+     whatever the Worker refuses. Anywhere else (the preview, a local copy) NET.on is false and nothing here runs. */
+  var NET = {on: !!(window.SHIFT_API && window.SHIFT_API.url) && location.hostname === window.SHIFT_API.host, url: (window.SHIFT_API || {}).url || '', tok: '', me: null, members: [], since: 0,
+    items: {}, shadow: {}, q: [], busy: false, ready: false, failed: false, stale: false, fans: [], drivers: [], holds: [], profiles: {}};
+  const TOKKEY = 'seoulshift-token', SHEETK = ['cls', 'skills', 'focus', 'traits', 'name'], CARK = ['power', 'grip', 'reliability'];
+  const PERM_LABEL = {members: 'Approve writers', sheets: 'Approve sheets and new OCs', races: 'Run official races and nights', notices: 'Write notices', site: 'Edit the home page', drivers: 'Edit any driver file', moderate: 'Moderate posts', admin: 'Manage permissions'};
+  const netPerms = m => m ? (m.perms || (m.staff ? Object.keys(PERM_LABEL).filter(k => k !== 'admin') : [])) : [];
+  const netCan = k => netPerms(NET.me).includes(k);
+  const canon = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(a => [a, x[a]])) : x);
+  const clone = v => JSON.parse(JSON.stringify(v));
+  async function netCall(path, body) {
+    const r = await fetch(NET.url + path, {method: body ? 'POST' : 'GET', headers: Object.assign(NET.tok ? {Authorization: 'Bearer ' + NET.tok} : {}, body ? {'Content-Type': 'application/json'} : {}), body: body ? JSON.stringify(body) : undefined});
+    const j = await r.json().catch(() => ({error: 'The server did not answer. Try again in a moment.'}));
+    if (!r.ok) { const e = new Error(j.error || 'Something went wrong.'); e.status = r.status; throw e; }
+    return j;
+  }
+  function splitEdit(e) {
+    const words = {}, sheet = {};
+    Object.keys(e).forEach(k => { if (k === 'car') return; (SHEETK.includes(k) ? sheet : words)[k] = e[k]; });
+    if (e.car) { const a = {}, b = {}; Object.keys(e.car).forEach(k => (CARK.includes(k) ? b : a)[k] = e.car[k]); if (Object.keys(a).length) words.car = a; if (Object.keys(b).length) sheet.car = b; }
+    return [words, sheet];
+  }
+  /* what this browser's state says the shared items should be */
+  function netCollect() {
+    const out = {}, put = (c, id, data) => { out[c + '|' + id] = data; };
+    S.posts.forEach(p => put('post', p.id, p));
+    Object.entries(S.replies).forEach(([pid, L]) => L.forEach(r => put('reply', `${pid}~${r.t}~${r.by}`, {post: pid, by: r.by, t: r.t, text: r.text})));
+    Object.entries(S.dms).forEach(([k, L]) => L.forEach(m => put('dm', `${k}~${m.t}`, {pair: k.split('|'), from: m.from, t: m.t, text: m.text})));
+    S.fans.forEach(f => put('fan', f.id, f));
+    Object.entries(S.edits).forEach(([d, e]) => { const [w, sh] = splitEdit(e); if (Object.keys(w).length) put('edit', d, w); if (Object.keys(sh).length) put('sheet', d, sh); });
+    Object.entries(S.pics).forEach(([d, src]) => put('pic', d, {src}));
+    Object.entries(S.covers).forEach(([d, c]) => put('cover', d, c));
+    S.requests.forEach(q => put('request', q.id, q));
+    S.apps.forEach(a => { put('app', a.id, a); if (a.status === 'approved' && netCan('sheets')) put('driver', a.sheet.id, {sheet: a.sheet, writer: a.sheet.writer}); });
+    S.reserves.forEach(r => put('reserve', 'r' + r.t, Object.assign({}, r, {writer: r.writer || ME_WRITER})));
+    S.tracks.forEach(t => put('track', t.id, t));
+    S.crews.forEach(c => put('crew', c.id, c));
+    Object.entries(S.crewMoves).forEach(([d, c]) => put('crewmove', d, {driver: d, crew: c}));
+    S.notices.forEach(n => put('notice', n.id, n));
+    if (S.site) put('site', 'home', S.site);
+    S.races.filter(r => !r.practice).forEach(r => put('race', r.k, r));
+    S.nights.forEach(n => put('night', n.id, n));
+    Object.entries(S.nightRuns).forEach(([n, o]) => Object.entries(o).forEach(([i, k]) => put('nightrun', `${n}~${i}`, {night: n, i: +i, k})));
+    Object.entries(S.entries).forEach(([n, o]) => Object.entries(o).forEach(([d, v]) => put('entry', `${n}~${d}`, {night: n, driver: d, in: !!v})));
+    return out;
+  }
+  /* items this person's state deliberately leaves out, so their absence is never read as "delete it" */
+  const netHidden = it => { const mine = NET.me && it.by === NET.me.id; return it.c === 'profile' || it.c === 'like' || it.c === 'follow' || (it.c === 'fan' && !mine) || (it.c === 'reserve' && !mine) || (it.c === 'app' && !mine && !netCan('sheets')) || (it.c === 'driver' && !netCan('sheets')); };
+  /* the shared items, laid back into S */
+  function netBuild() {
+    const I = Object.values(NET.items).filter(x => !x.del), of = c => I.filter(x => x.c === c), me = NET.me, mid = me && me.id, byT = (a, b) => a.data.t - b.data.t;
+    ME_WRITER = me && me.ok && me.writer ? me.writer : '';
+    S.staff = netPerms(me).length > 0; S.netWriter = ME_WRITER; S.netStaff = S.staff;
+    S.posts = of('post').map(x => x.data);
+    S.replies = {}; of('reply').sort(byT).forEach(x => (S.replies[x.data.post] || (S.replies[x.data.post] = [])).push({by: x.data.by, t: x.data.t, text: x.data.text}));
+    S.dms = {}; of('dm').sort(byT).forEach(x => { const k = x.data.pair.join('|'); (S.dms[k] || (S.dms[k] = [])).push({from: x.data.from, t: x.data.t, text: x.data.text}); });
+    NET.fans = of('fan').map(x => x.data); S.fans = of('fan').filter(x => x.by === mid).map(x => x.data);
+    S.edits = {}; of('edit').forEach(x => S.edits[x.id] = clone(x.data));
+    of('sheet').forEach(x => { const e = S.edits[x.id] || (S.edits[x.id] = {}), car = Object.assign({}, e.car, x.data.car); Object.assign(e, clone(x.data)); if (Object.keys(car).length) e.car = car; else delete e.car; });
+    S.pics = {}; of('pic').forEach(x => S.pics[x.id] = x.data.src); S.covers = {}; of('cover').forEach(x => S.covers[x.id] = x.data);
+    S.requests = of('request').map(x => x.data);
+    S.apps = of('app').filter(x => x.by === mid || netCan('sheets')).map(x => x.data);
+    NET.drivers = of('driver').map(x => x.data.sheet);
+    S.reserves = of('reserve').filter(x => x.by === mid).map(x => x.data); NET.holds = of('reserve').filter(x => x.by !== mid).map(x => x.data);
+    S.tracks = of('track').map(x => x.data); S.crews = of('crew').map(x => x.data);
+    S.crewMoves = {}; of('crewmove').forEach(x => S.crewMoves[x.data.driver] = x.data.crew);
+    S.notices = of('notice').map(x => x.data); S.site = (of('site')[0] || {}).data || null;
+    S.races = of('race').map(x => x.data).concat(S.races.filter(r => r.practice));
+    S.nights = of('night').map(x => x.data);
+    S.nightRuns = {}; of('nightrun').forEach(x => (S.nightRuns[x.data.night] || (S.nightRuns[x.data.night] = {}))[x.data.i] = x.data.k);
+    S.entries = {}; of('entry').forEach(x => (S.entries[x.data.night] || (S.entries[x.data.night] = {}))[x.data.driver] = x.data.in);
+    NET.profiles = {}; of('profile').forEach(x => NET.profiles[x.id] = x.data);
+    NET.shadow = {}; I.forEach(x => NET.shadow[x.c + '|' + x.id] = canon(x.data));
+    if (S.as && !S.fans.some(f => f.id === S.as)) S.as = '';
+    Object.keys(cache).forEach(k => delete cache[k]); syncTracks(); reindex();
+    try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, {pics: {}, covers: {}}))); } catch (e) { /* the page still works */ }
+  }
+  function netSave() {
+    if (!NET.on || !NET.ready) return;
+    const want = netCollect();
+    for (const k in want) { const s = canon(want[k]); if (NET.shadow[k] !== s) { NET.shadow[k] = s; NET.q.push({k, data: clone(want[k])}); } }
+    for (const k in NET.shadow) if (!(k in want)) { const it = NET.items[k]; if (!it || it.del || netHidden(it)) continue; delete NET.shadow[k]; NET.q.push({k, del: true}); }
+    netPump();
+  }
+  const netTyping = () => { const a = document.activeElement, p = parse()[0]; return (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || p === 'race' || p === 'creator' || p === 'edit' || !!HED; };
+  function netRefresh(force) { if (!force && netTyping()) { NET.stale = true; return; } NET.stale = false; render(); }
+  async function netPump() {
+    if (NET.busy) return; NET.busy = true;
+    while (NET.q.length) { const o = NET.q.shift(), i = o.k.indexOf('|'), c = o.k.slice(0, i), id = o.k.slice(i + 1);
+      try { const r = await netCall(o.del ? '/del' : '/put', o.del ? {c, id} : {c, id, data: o.data});
+        if (o.del) { if (NET.items[o.k]) NET.items[o.k].del = 1; } else NET.items[o.k] = {c, id, by: r.by || (NET.me && NET.me.id), t: r.t, del: 0, data: o.data}; }
+      catch (e) { if (!NET.failed) toast(e.status === 401 ? 'Sign in with Discord to do that' : e.message); NET.failed = true; if (e.status === 401 && NET.tok) { NET.tok = ''; NET.me = null; try { localStorage.removeItem(TOKKEY); } catch (x) { /* same */ } } } }
+    NET.busy = false;
+    if (NET.failed) { NET.failed = false; netBuild(); netRefresh(true); }   /* take back what was refused */
+    netPull();
+  }
+  async function netPull() {
+    if (!NET.on || NET.pulling) return; NET.pulling = true;
+    try { let more = true, got = 0, first = !NET.ready;
+      while (more) { const r = await netCall('/sync?since=' + NET.since); more = !!r.more; NET.since = r.now; got += r.items.length;
+        const who = canon([r.me, r.members]); if (who !== NET.who) { NET.who = who; got++; } NET.me = r.me; NET.members = r.members || [];
+        r.items.forEach(x => NET.items[x.c + '|' + x.id] = x); }
+      if (first) { NET.ready = true;
+        /* the very first sync on an empty server, by an owner: send up what this browser already has instead of wiping it */
+        const boss = NET.me && (NET.me.owner || NET.me.id === '333560511885213697');
+        if (boss && !NET.me.writer) { try { await netCall('/claim', {writer: 'sooin'}); NET.me.writer = 'sooin'; NET.me.ok = true; } catch (e) { /* they can claim by hand */ } }
+        if (!Object.keys(NET.items).length && boss) { ME_WRITER = NET.me.writer || 'sooin'; S.staff = true; reindex(); netSave(); netRefresh(true); NET.pulling = false; return; } }
+      if ((got || first) && !NET.q.length && !NET.busy) { netBuild(); netRefresh(first); }
+    } catch (e) { if (e.status === 401) { NET.tok = ''; try { localStorage.removeItem(TOKKEY); } catch (x) { /* same */ } } else if (!NET.ready && !NET.warned) { NET.warned = true; toast('Could not reach the server. Showing what this browser remembers.'); } }
+    NET.pulling = false;
+  }
+  function netStart() {
+    if (!NET.on) return;
+    try { NET.tok = localStorage.getItem(TOKKEY) || ''; } catch (e) { /* same */ }
+    const h = location.hash;
+    if (h.startsWith('#auth=')) { NET.tok = h.slice(6); try { localStorage.setItem(TOKKEY, NET.tok); } catch (e) { /* same */ } history.replaceState(null, '', location.pathname + '#me'); }
+    else if (h.startsWith('#auth-error=')) { const msg = decodeURIComponent(h.slice(12)); history.replaceState(null, '', location.pathname + '#me'); setTimeout(() => toast(msg), 300); }
+    ME_WRITER = NET.tok ? (S.netWriter || '') : ''; S.staff = !!(NET.tok && S.netStaff); reindex();
+    document.body.classList.add('net');
+    netPull(); setInterval(() => { if (!document.hidden) netPull(); }, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) netPull(); });
+    window.addEventListener('hashchange', () => { if (NET.stale) setTimeout(() => netRefresh(), 0); });
+  }
+  function netMount() {
+    if (!NET.on) return;
+    $$('.note').forEach(n => { if (/^Preview:/.test(n.textContent.trim())) n.remove(); });
+    const b = $('.brand small'); if (b) b.remove();
+    if (parse()[0] === 'me') $$('[data-staff]').forEach(x => { const c = x.closest('section.card'); if (c) c.remove(); });
+    const f = $('footer'); if (f && !f.dataset.net) { f.dataset.net = 1; f.textContent = 'Seoul Shift. Drivers marked sample still have placeholder stats.'; }
+  }
+  const memberOf = id => NET.members.find(m => m.id === id);
+  const mAv = (m, cls) => m.avatar ? `<span class="av pic ${cls || ''}" aria-hidden="true"><img src="${esc(m.avatar)}" alt="" referrerpolicy="no-referrer"></span>` : `<span class="av fan ${cls || ''}" aria-hidden="true">${esc((m.name || '?')[0].toUpperCase())}</span>`;
+  const mRole = m => m.owner || netPerms(m).includes('admin') ? 'Owner' : m.staff ? 'Staff' : netPerms(m).length ? 'Helper' : m.ok && m.writer ? 'Writer' : 'Member';
+  const writerMember = w => NET.members.find(m => m.ok && m.writer === w);
   /* =================== shared small pieces =================== */
   const COND = {dry: 'Dry', wet: 'Wet', turning: 'Rain arriving'};
   const APPR = {save: 'Save', steady: 'Steady', push: 'Push'};
@@ -1727,8 +1869,8 @@ body.edlock{overflow:hidden}
   }
   /* a step has landed: bank the result if that was the flag, redraw, and slide the order rows to their new places */
   function bank() { const L = LIVE; if (L.shown < L.race.chunks.length) return; clearTimeout(autoT); L.auto = false;
-    if (!L.saved) { L.saved = true; if (!S.races.some(r => r.k === L.rec.k)) S.races.push(L.rec);
-      if (L.rec.night) { (S.nightRuns[L.rec.night] || (S.nightRuns[L.rec.night] = {}))[L.rec.round] = L.rec.k; if (S.setup) { delete S.setup.night; delete S.setup.grid; S.setup.gridMode = 'draw'; } }
+    if (!L.saved) { L.saved = true; if (NET.on && !netCan('races')) { L.rec.practice = true; toast('Practice run: it stays on this device and does not count'); } if (!S.races.some(r => r.k === L.rec.k)) S.races.push(L.rec);
+      if (L.rec.night && !L.rec.practice) { (S.nightRuns[L.rec.night] || (S.nightRuns[L.rec.night] = {}))[L.rec.round] = L.rec.k; if (S.setup) { delete S.setup.night; delete S.setup.grid; S.setup.gridMode = 'draw'; } }
       save(); toast(L.rec.night ? 'Round saved to the race night' : 'Saved to the standings and posted to the feed'); } }
   function settle(target) {
     const L = LIVE, old = {}; $$('#tower .trow').forEach(el => old[el.dataset.tid] = el.getBoundingClientRect().top);
@@ -1869,7 +2011,7 @@ body.edlock{overflow:hidden}
         <section class="card"><h3>Following</h3><div id="follow">${followHtml(rows, LIVE.clock)}</div></section></aside></div>`;
   }
   V.run = k => {
-    const rec = allRaces().find(r => r.k === k), race = rec && raceOf(rec); if (!race) return '<p class="empty">That run is not on record.</p>';
+    const rec = allRaces(true).find(r => r.k === k), race = rec && raceOf(rec); if (!race) return '<p class="empty">That run is not on record.</p>';
     const route = RBY[rec.routeId], night = rec.night && nightOf(rec.night);
     return `<div class="page-h"><div><p class="eyebrow">RESULT · ${day(rec.t).toUpperCase()} · ${rec.mode === 'fixed' ? 'WINNER SET' : 'OPEN RACE'} · ${COND[race.conditions].toUpperCase()}${night ? ' · ' + esc(night.name.toUpperCase()) + ', ROUND ' + (rec.round + 1) : ''}</p><h1>${esc(route.name)}</h1><p>${esc(race.ending.join(' '))}</p></div>
       <div class="controls"><button class="btn" type="button" data-replay="${esc(rec.k)}">Replay on the map</button><a class="btn ghost" href="#road-${route.id}">The road</a>${night ? `<a class="btn ghost" href="#night-${esc(night.id)}">The race night</a>` : ''}</div></div>
@@ -1897,7 +2039,7 @@ body.edlock{overflow:hidden}
     else if ('auto' in d) { LIVE.auto = !LIVE.auto; clearTimeout(autoT); render(); if (LIVE.auto && LIVE.target == null) advance(false); }
     else if ('again' in d) { park(); LIVE = null; render(); window.scrollTo(0, 0); }
     else if ('rewatch' in d) { goLive(LIVE.rec, LIVE.race, true); render(); window.scrollTo(0, 0); }
-    else if (d.replay) { const rec = allRaces().find(r => r.k === d.replay), race = rec && raceOf(rec); if (race) { goLive(rec, race, true); location.hash = '#race'; } }
+    else if (d.replay) { const rec = allRaces(true).find(r => r.k === d.replay), race = rec && raceOf(rec); if (race) { goLive(rec, race, true); location.hash = '#race'; } }
     else if ('copy' in d) { const ta = $('#copy-text'), txt = ta ? ta.value : ''; (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Copied. Paste it into Discord.'), () => { if (ta) { ta.focus(); ta.select(); } toast('Select the text and copy it'); }); }
   });
   /* =================== crews =================== */
@@ -2512,7 +2654,7 @@ body.edlock{overflow:hidden}
     {id: 'sn3', t: T0 - 9 * DAY, sample: true, title: 'How sheets are checked', text: 'Skill, class and car numbers go through staff. Everything else on a driver file is the writer’s to change.', link: '#about'}];
   ['fans', 'notices', 'requests'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
   ['pics', 'covers', 'saved'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
-  const fanBy = id => S.fans.find(f => f.id === id) || SEED_FANS.find(f => f.id === id);
+  const fanBy = id => S.fans.find(f => f.id === id) || NET.fans.find(f => f.id === id) || SEED_FANS.find(f => f.id === id);
   const actor = () => S.as && S.fans.some(f => f.id === S.as) ? S.as : S.me;
   const fanAv = (f, cls) => `<span class="av fan ${cls || ''}" aria-hidden="true">${esc(f.name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>`;
   /* one shape for everything that can post: a driver, a spectator account, the results desk */
@@ -2855,14 +2997,14 @@ body.edlock{overflow:hidden}
     if (diff.length) { if (S.staff) { applySheet(id, want); msg = 'File saved, sheet updated'; } else { S.requests.push({id: 'q' + Date.now().toString(36), driver: id, by: ME_WRITER, t: Date.now(), sheet: want, status: 'pending'}); msg = 'File saved. The sheet changes are waiting for staff.'; } }
     if (o.pic) S.pics[id] = o.pic; else delete S.pics[id];
     if (o.cover.src) S.covers[id] = {src: o.cover.src, x: +o.cover.x, y: +o.cover.y, z: +o.cover.z}; else delete S.covers[id];
-    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    try { if (NET.on) save(); else localStorage.setItem(KEY, JSON.stringify(S)); }
     catch (err) { if (old.pic) S.pics[id] = old.pic; else delete S.pics[id]; if (old.cover) S.covers[id] = old.cover; else delete S.covers[id]; S.edits[id] = JSON.parse(old.edits);
       OE_ERR = 'This browser has no room left for those pictures. Try smaller ones, or remove one.'; render(); return; }
     Object.keys(cache).forEach(k => delete cache[k]); reindex(); OE = null; location.hash = dlink(BY[id]); toast(msg);
   }
 
   /* what the editor adds to a driver file */
-  const factsExtra = d => `${d.age ? `<dt>AGE</dt><dd>${esc(d.age)}</dd>` : ''}${d.birthday ? `<dt>BIRTHDAY</dt><dd>${esc(d.birthday)}</dd>` : ''}${d.nation ? `<dt>FROM</dt><dd>${esc(d.nation)}</dd>` : ''}${d.height ? `<dt>HEIGHT</dt><dd>${esc(d.height)}</dd>` : ''}${d.song && d.song.title ? `<dt>THEME SONG</dt><dd>${esc(d.song.title)}${d.song.artist ? ` <span class="dim">by ${esc(d.song.artist)}</span>` : ''}</dd>` : ''}`;
+  const factsExtra = d => `${NET.on && writerMember(d.writer) ? `<dt>DISCORD</dt><dd><a class="amber" style="text-decoration:none" href="#m-${esc(writerMember(d.writer).id)}">${esc(writerMember(d.writer).name)}</a></dd>` : ''}${d.age ? `<dt>AGE</dt><dd>${esc(d.age)}</dd>` : ''}${d.birthday ? `<dt>BIRTHDAY</dt><dd>${esc(d.birthday)}</dd>` : ''}${d.nation ? `<dt>FROM</dt><dd>${esc(d.nation)}</dd>` : ''}${d.height ? `<dt>HEIGHT</dt><dd>${esc(d.height)}</dd>` : ''}${d.song && d.song.title ? `<dt>THEME SONG</dt><dd>${esc(d.song.title)}${d.song.artist ? ` <span class="dim">by ${esc(d.song.artist)}</span>` : ''}</dd>` : ''}`;
   function storyTab(d) {
     const L = d.links || {}, H = d.history || [], c = d.car || {}, f = d.focus || {}, spec = [c.drive, c.gearbox, c.aspiration, c.output].filter(Boolean), fk = FKINDS.filter(k => f[k]);
     const person = r0 => { const r = Object.assign({}, r0, {who: r0.who || 'Someone'}), x = DR.find(y => y.name.toLowerCase() === String(r.who).toLowerCase()); return `<div class="h-link">${x ? who(x, r.note || '') : `<span class="who"><span class="av" style="background:var(--raised);color:var(--dim)">${esc(String(r.who)[0] || '?').toUpperCase()}</span><span><b>${esc(r.who)}</b><small>${esc(r.note || '')}</small></span></span>`}</div>`; };
@@ -2906,11 +3048,81 @@ body.edlock{overflow:hidden}
   });
   document.addEventListener('submit', e => { if (e.target.id === 'oc-edit') { e.preventDefault(); if (OE) oeSave(); } });
 
+  /* =================== shared mode pages: sign-in, name claims, member profiles, permissions =================== */
+  if (NET.on) {
+    const OWNER_ID = '333560511885213697', youPage = V.me;
+    const refresh = async () => { NET.since = NET.since; await netPull(); render(); };
+    const act = async (fn, okMsg) => { try { await fn(); if (okMsg) toast(okMsg); NET.who = ''; await netPull(); render(); } catch (e) { toast(e.message); } };
+    const masterWriters = () => [...new Set(DATA.DRIVERS.map(d => d.writer))].sort((a, b) => a.localeCompare(b));
+    const ocsOf = m => m.ok && m.writer ? DR.filter(d => d.writer === m.writer) : [];
+    const permTags = m => netPerms(m).length ? `<p style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${netPerms(m).map(k => `<span class="tag">${PERM_LABEL[k]}</span>`).join('')}</p>` : '';
+    V.me = () => {
+      const me = NET.me, taken = NET.members.filter(m => m.ok && m.writer).map(m => m.writer), pend = NET.members.filter(m => m.writer && !m.ok).length;
+      let card;
+      if (!me) card = `<section class="card n-acct"><h3>Sign in</h3><p>Sign in with Discord to post, edit your drivers and enter race nights. The site only learns your Discord name and picture.</p><p style="margin-top:12px"><a class="btn" href="${NET.url}/login">Sign in with Discord</a></p></section>`;
+      else card = `<section class="card n-acct"><div class="h-acct"><a class="who" href="#m-${esc(me.id)}">${mAv(me)}<span><b>${esc(me.name)}</b><small>${mRole(me)} · signed in with Discord</small></span></a><span class="controls" style="margin:0"><a class="btn ghost sm" href="#m-${esc(me.id)}">Your profile</a><button class="btn ghost sm" type="button" data-nm="signout">Sign out</button></span></div>
+        ${me.ok && me.writer ? `<p style="margin-top:10px">Confirmed as <b>${esc(me.writer)}</b> on the masterlist.</p>` : me.writer ? `<p style="margin-top:10px">You asked to be confirmed as <b>${esc(me.writer)}</b>. Staff will check it; until then you can read everything and set up your profile.</p>` : ''}
+        ${me.ok && me.writer ? '' : `<form class="compose" id="n-claim" style="margin-top:10px"><label class="eyebrow" for="nc-w">${me.writer ? 'CHANGE THE NAME YOU ASKED FOR' : 'WHICH WRITER ARE YOU ON THE MASTERLIST?'}</label><div class="h-row"><select class="inp" id="nc-w"><option value="">Pick your name</option>${masterWriters().filter(w => !taken.includes(w)).map(w => `<option>${esc(w)}</option>`).join('')}<option value="__new">I am not on the list yet</option></select><input class="inp" id="nc-new" maxlength="40" placeholder="Your writer name, if you are new" aria-label="Your writer name, if you are new"><button class="btn" type="submit">Ask staff to confirm</button></div></form>`}
+        ${permTags(me)}${netCan('admin') ? `<p style="margin-top:10px"><a class="amber" href="#perms">Permissions</a></p>` : ''}${netCan('members') && pend ? `<p style="margin-top:6px"><a class="amber" href="#members">${plural(pend, 'writer')} waiting to be confirmed</a></p>` : ''}</section>`;
+      return youPage().replace('<div class="grid g2">', card + '<div class="grid g2" style="margin-top:14px">');
+    };
+    V.members = () => {
+      const L = NET.members.slice().sort((a, b) => (!!b.writer && !b.ok) - (!!a.writer && !a.ok) || netPerms(b).length - netPerms(a).length || a.name.localeCompare(b.name)), here = NET.members.filter(m => m.ok).map(m => m.writer);
+      const missing = masterWriters().filter(w => !here.includes(w));
+      return `<div class="page-h"><div><h1>Members</h1><p>${plural(L.length, 'person', 'people')} signed in with Discord.</p></div>${netCan('admin') ? '<div class="controls"><a class="btn ghost" href="#perms">Permissions</a></div>' : ''}</div>
+      <section class="card" style="max-width:860px">${L.map(m => `<div class="h-mem"><div><a class="who" href="#m-${esc(m.id)}">${mAv(m)}<span><b>${esc(m.name)}</b><small>${mRole(m)}</small></span></a></div>
+        <div>${m.writer ? `<p style="font-size:14px">${m.ok ? 'Writer' : 'Asked to be confirmed as'} <b>${esc(m.writer)}</b>${m.ok ? '' : ' <span class="tag s">WAITING</span>'}</p>` : '<p class="dim" style="font-size:14px">Has not picked a writer name yet.</p>'}
+          ${ocsOf(m).length ? `<div class="h-chips" style="margin-top:6px">${ocsOf(m).map(d => `<a class="h-chip" href="${dlink(d)}">${av(d, 'sm')}${esc(d.name)}</a>`).join('')}</div>` : ''}
+          ${netCan('members') && m.writer && !m.owner ? `<div class="controls" style="margin:8px 0 0">${m.ok ? `<button class="btn ghost sm" type="button" data-nm="unok:${esc(m.id)}">Take the confirmation back</button>` : `<button class="btn sm" type="button" data-nm="ok:${esc(m.id)}">Confirm</button><button class="btn ghost sm" type="button" data-nm="no:${esc(m.id)}">Turn down</button>`}</div>` : ''}</div></div>`).join('') || '<p class="empty">Nobody has signed in yet.</p>'}</section>
+      ${missing.length ? `<section class="card" style="max-width:860px;margin-top:14px"><h3>On the masterlist, not signed in yet</h3><p class="dim" style="font-size:14px">${missing.map(esc).join(' · ')}</p></section>` : ''}`;
+    };
+    V.m = id => {
+      const m = memberOf(id); if (!m) return '<a class="back" href="#members">Back to members</a><p class="empty">That member has not signed in.</p>';
+      const pr = NET.profiles[id] || {}, mine = NET.me && NET.me.id === id, ocs = ocsOf(m), fans = Object.values(NET.items).filter(x => x.c === 'fan' && !x.del && x.by === id).map(x => x.data), ids = ocs.map(d => d.id).concat(fans.map(f => f.id));
+      const posts = allPosts().filter(p => ids.includes(p.by)).slice(0, 8);
+      return `<a class="back" href="#members">Back to members</a><section class="h-ahero" style="--hc:${hex(pr.color, '#3b4252')};margin-top:10px"><div class="h-ahero-in">${mAv(m, 'xl')}<div class="h-ahero-t"><p class="eyebrow">${mRole(m).toUpperCase()}${m.ok && m.writer ? ' · WRITES AS ' + esc(m.writer).toUpperCase() : ''}</p><h1>${esc(m.name)}</h1>
+          <div class="dh-meta">${pr.pronouns ? `<span class="tag">${esc(pr.pronouns)}</span>` : ''}${pr.zone ? `<span class="tag">${esc(pr.zone)}</span>` : ''}<span class="tag">${plural(ocs.length, 'driver')}</span>${m.seen ? `<span class="tag">seen ${ago(m.seen)} ago</span>` : ''}</div>
+          ${pr.bio ? `<p style="margin-top:10px;max-width:62ch;white-space:pre-wrap">${esc(pr.bio)}</p>` : ''}
+          <div class="controls h-acts"><a class="btn sm" href="https://discord.com/users/${esc(m.id)}" target="_blank" rel="noopener">Open on Discord</a>${netCan('admin') && !mine ? '<a class="btn ghost sm" href="#perms">Permissions</a>' : ''}</div></div></div></section>
+        <div class="h-cols"><div class="h-main">${mine ? `<section class="card"><h3>Your profile</h3><form class="compose" id="n-profile"><label class="eyebrow" for="np-bio">ABOUT YOU</label><textarea id="np-bio" rows="3" maxlength="400" placeholder="A line or two about you as a writer">${esc(pr.bio || '')}</textarea>
+            <div class="h-row"><div><label class="eyebrow" for="np-pro">PRONOUNS</label><input class="inp" id="np-pro" maxlength="24" value="${esc(pr.pronouns || '')}"></div><div><label class="eyebrow" for="np-zone">TIME ZONE</label><input class="inp" id="np-zone" maxlength="24" placeholder="CET" value="${esc(pr.zone || '')}"></div><div><label class="eyebrow" for="np-color">HEADER COLOUR</label><input type="color" id="np-color" value="${hex(pr.color, '#3b4252')}" style="width:52px;height:38px"></div></div>
+            <div class="compose-row"><span class="dim" style="font-size:13px">Your Discord name and picture update each time you sign in.</span><button class="btn" type="submit">Save</button></div></form></section>` : ''}
+          <section class="card"><h3>Latest from their characters</h3>${posts.map(p => postHtml(p)).join('') || '<p class="empty">Nothing posted yet.</p>'}</section></div>
+          <aside class="h-side"><section class="card"><h3>Drivers</h3>${ocs.map(d => `<div class="h-link">${who(d, 'Class ' + ROMAN[d.cls] + ' · ' + d.car.name)}</div>`).join('') || `<p class="empty">${m.writer && !m.ok ? 'Waiting for staff to confirm their name.' : 'No drivers yet.'}</p>`}</section>
+            ${fans.length ? `<section class="card"><h3>Spectator accounts</h3>${fans.map(f => `<div class="h-link"><a class="who" href="#u-${esc(f.id)}">${fanAv(f)}<span><b>${esc(f.name)}</b><small>@${esc(f.handle)}</small></span></a></div>`).join('')}</section>` : ''}
+            ${netPerms(m).length ? `<section class="card"><h3>What they look after</h3>${permTags(m)}</section>` : ''}</aside></div>`;
+    };
+    V.perms = () => {
+      if (!netCan('admin')) return '<p class="empty">Only an owner can open this page.</p>';
+      const keys = Object.keys(PERM_LABEL), old = NET.me && !NET.me.perms;
+      return `<a class="back" href="#members">Back to members</a><div class="page-h"><div><h1>Permissions</h1><p>Tick what each person may do. Owner means everything, including this page. Staff means everything except this page.</p></div></div>
+      ${old ? '<p class="note" style="margin-bottom:12px">The Worker running right now is the first version, which only knows staff or not staff. Paste in the updated shift_worker.js to switch on the individual ticks.</p>' : ''}
+      <div class="grid" style="max-width:900px">${NET.members.slice().sort((a, b) => netPerms(b).length - netPerms(a).length || a.name.localeCompare(b.name)).map(m => { const P = netPerms(m);
+        return `<section class="card"><div class="h-acct"><a class="who" href="#m-${esc(m.id)}">${mAv(m)}<span><b>${esc(m.name)}</b><small>${mRole(m)}${m.writer ? ' · ' + esc(m.writer) : ''}</small></span></a>
+          ${m.owner ? '<span class="tag s">SITE OWNER · ALWAYS EVERYTHING</span>' : `<span class="controls" style="margin:0">${[['owner', 'Owner'], ['staff', 'Staff'], ['none', 'Nothing']].map(([k, l]) => `<button class="btn ghost sm" type="button" data-nm="preset:${esc(m.id)}:${k}">${l}</button>`).join('')}</span>`}</div>
+          ${m.owner ? '' : `<div class="n-perms">${keys.map(k => `<label class="pick"><input type="checkbox" data-np="${esc(m.id)}:${k}" ${P.includes(k) ? 'checked' : ''}>${PERM_LABEL[k]}</label>`).join('')}</div>`}</section>`; }).join('')}</div>`;
+    };
+    const setPerms = (id, list) => act(() => netCall('/member', {id, staff: false, perms: list}), 'Permissions saved');
+    document.addEventListener('click', e => { const b = e.target.closest('button[data-nm]'); if (!b) return; const [a, id, x] = b.dataset.nm.split(':');
+      if (a === 'signout') { NET.tok = ''; NET.me = null; try { localStorage.removeItem(TOKKEY); } catch (er) { /* same */ } NET.who = ''; netBuild(); render(); toast('Signed out'); netPull(); }
+      else if (a === 'ok') act(() => netCall('/member', {id, ok: true}), 'Confirmed');
+      else if (a === 'unok') act(() => netCall('/member', {id, ok: false}), 'Confirmation taken back');
+      else if (a === 'no') act(() => netCall('/member', {id, ok: false, writer: ''}), 'Turned down');
+      else if (a === 'preset') setPerms(id, x === 'owner' ? Object.keys(PERM_LABEL) : x === 'staff' ? Object.keys(PERM_LABEL).filter(k => k !== 'admin') : []);
+    });
+    document.addEventListener('change', e => { const t = e.target; if (!t.dataset || !t.dataset.np) return; const id = t.dataset.np.split(':')[0];
+      setPerms(id, $$(`[data-np^="${id}:"]`).filter(c => c.checked).map(c => c.dataset.np.split(':')[1])); });
+    document.addEventListener('submit', e => { const f = e.target;
+      if (f.id === 'n-claim') { e.preventDefault(); const v = $('#nc-w').value, w = v === '__new' || !v ? $('#nc-new').value.trim() : v; if (!w) { toast('Pick your name, or type it if you are new'); return; } act(() => netCall('/claim', {writer: w}), netCan('members') ? 'Saved' : 'Sent to staff'); }
+      else if (f.id === 'n-profile') { e.preventDefault(); act(() => netCall('/put', {c: 'profile', id: NET.me.id, data: {bio: $('#np-bio').value.trim(), pronouns: $('#np-pro').value.trim(), zone: $('#np-zone').value.trim(), color: $('#np-color').value}}), 'Profile saved'); }
+    });
+  }
+
   /* =================== shell =================== */
   const NAV = [['home', '01', 'Home'], ['feed', '02', 'Feed'], ['drivers', '03', 'Drivers'], ['race', '04', 'Race'], ['standings', '05', 'Standings'], ['notices', '06', 'Notices'], ['me', '07', 'You']];
   /* the second layer: what lives under each sign */
   const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], feed: [['feed', 'Feed'], ['write', 'Write a post'], ['saved', 'Saved']], me: [['me', 'You'], ['garage', 'My OCs'], ['messages', 'Messages'], ['members', 'Members'], ['about', 'How it works']]};
-  const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['me', 'messages'], edit: ['me', 'garage'], p: ['feed', ''], u: ['feed', '']};
+  const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['me', 'messages'], m: ['me', 'members'], edit: ['me', 'garage'], p: ['feed', ''], u: ['feed', '']};
   function parse() {
     const h = (location.hash || '#home').slice(1), i = h.indexOf('-'), pre = i > 0 ? h.slice(0, i) : '';
     if (PRE[pre]) return [pre === 'dm' ? 'messages' : pre, h.slice(i + 1), PRE[pre][0], PRE[pre][1]];
@@ -2922,12 +3134,12 @@ body.edlock{overflow:hidden}
     const [page, arg, top, sub] = parse(), mine = DR.filter(isMine), pend = S.staff ? S.apps.filter(a => a.status === 'pending').length : 0;
     const me0 = acct(actor()), unread = 0;
     $('#signs').innerHTML = NAV.map(([k, no, l]) => `<a class="sign ${k === top ? 'on' : ''}" href="#${k}" ${k === top ? 'aria-current="page"' : ''}><i>${no}</i>${l}${k === 'me' && pend ? `<span class="cnt">${pend}</span>` : ''}</a>`).join('');
-    $('#as').innerHTML = `<a href="#search">Search</a><a href="#messages">Messages</a><a class="h-who" href="#me" title="Using ${esc(me0.name)}">${me0.av}<span>${esc(me0.name)}</span></a>`;
+    $('#as').innerHTML = `<a href="#search">Search</a><a href="#messages">Messages</a>${NET.on && !NET.me ? `<a class="btn sm" style="color:var(--accent-ink)" href="${NET.url}/login">Sign in with Discord</a>` : `<a class="h-who" href="#me" title="Using ${esc(me0.name)}">${me0.av}<span>${esc(me0.name)}</span></a>`}`;
     $('#tabbar').innerHTML = TABBAR.map(([k, l, ic]) => `<a href="#${k}" class="${(page === 'write' ? k === 'write' : k === top) ? 'on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></a>`).join('');
     document.body.classList.toggle('h-home', page === 'home');
     $('#view').innerHTML = (SUB[top] ? `<nav class="subnav" aria-label="In this section">${SUB[top].map(([k, l]) => `<a href="#${k}" class="${k === sub ? 'on' : ''}" ${k === sub ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>` : '') + V[page](arg);
     const m = $('#msgs'); if (m) m.scrollTop = m.scrollHeight;
-    mapMount(); edMount(); hMount();
+    mapMount(); edMount(); hMount(); netMount();
   }
   let lastHash = '';
   function onHash() { if (location.hash !== lastHash) { lastHash = location.hash; if (parse()[0] !== 'race') park(); render(); window.scrollTo(0, 0); } }
@@ -2994,6 +3206,7 @@ body.edlock{overflow:hidden}
       S.apps.push({id: 'a' + Date.now().toString(36), t: Date.now(), status: 'pending', note: '', sheet}); FORM = null; save(); render(); toast('Sent to staff'); }
   });
   window.addEventListener('hashchange', onHash);
+  netStart();
   lastHash = location.hash; render();
 })();
 
