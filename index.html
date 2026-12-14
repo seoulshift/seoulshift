@@ -510,6 +510,120 @@ body.edlock{overflow:hidden}
 :root[data-skin="grandprix"] .fchip.win{background:var(--hot);border-color:var(--hot);color:#fff}
 :root[data-skin="grandprix"] .trow{grid-template-columns:26px 6px minmax(0,1fr) auto 46px}
 
+/* ---------- the social layer: account chip, tab bar, home sections, driver header ---------- */
+.h-who{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 12px 3px 3px;font-weight:600;font-size:14px;max-width:220px}
+.h-who .av{width:28px;height:28px;font-size:12px}.h-who span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-who:hover{border-color:var(--dim)}
+.av.pic{padding:0;overflow:hidden;background:var(--raised)}.av.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.av.xl{width:112px;height:112px;font-size:44px}.av.fan{background:#3b4252;color:#e5e9f0}
+.tabbar{display:none}
+.back{display:inline-block;margin-top:18px;color:var(--dim);text-decoration:none;font-size:14px}.back:hover{color:var(--ink)}
+.h-cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.h-main,.h-side,.h-wide{display:grid;gap:14px;min-width:0;align-content:start}
+.h-wide{margin:18px 0 14px}
+.h-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+.h-using{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.h-compose{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--dim);font-size:15px}
+.h-compose:hover{border-color:var(--dim);color:var(--ink)}
+.h-compose.in{padding:0 0 12px;border-bottom:1px solid var(--row)}
+.htag{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font:inherit}
+.htag:hover{text-decoration:underline}
+.htag.chip{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:13px;color:var(--ink)}
+.htag.chip.on{border-color:var(--accent);color:var(--accent)}
+.post-h small a{color:inherit;text-decoration:none}.post-h small a:hover{color:var(--ink)}
+.h-notice h3{margin:4px 0 6px;font:700 22px/1.1 var(--head);letter-spacing:.02em}
+.h-notice p{margin-top:4px}.h-notice+.h-notice{border-top:1px solid var(--row);margin-top:12px;padding-top:12px}
+.h-acct,.h-req{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.h-acct+.h-acct,.h-req+.h-req{margin-top:10px}.h-req{border-top:1px solid var(--row);padding-top:10px}.h-req:first-of-type{border-top:0;padding-top:0}
+.h-mem{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--row);align-items:start}
+.h-mem:last-child{border-bottom:0}.h-mem small{display:block;color:var(--dim);font-size:12.5px}
+.h-chips{display:flex;gap:6px;flex-wrap:wrap}
+.h-chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px 11px 3px 3px;text-decoration:none;font-size:13.5px}
+.h-chip:hover{border-color:var(--dim)}
+.h-annbar{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:var(--r-sm);margin-top:14px;text-decoration:none;font-weight:600}
+/* banners */
+.h-banner{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 22%,var(--card)),var(--card) 62%)}
+.h-slides{display:flex;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.h-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center;padding:30px 32px 50px;min-height:270px}
+.h-slide h2{font-family:var(--disp);font-style:var(--h1-style);text-transform:var(--h1-case);font-weight:var(--h1-weight);letter-spacing:var(--h1-space);font-size:clamp(34px,5.6vw,62px);line-height:.98;margin:6px 0 10px;overflow-wrap:anywhere}
+.h-slide-t p:not(.eyebrow){color:var(--dim);max-width:54ch;margin-bottom:16px}
+.h-slide-a{display:grid;place-items:center;min-width:0}.h-slide-a svg{width:100%;max-height:200px;height:auto}
+.h-dots{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:7px;justify-content:center}
+.h-dots button{width:30px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}
+.h-dots button[aria-current]{background:var(--accent)}
+.h-dots button::before{content:"";position:absolute;inset:auto;width:30px;height:26px;margin-top:-10px}
+/* driver lineup */
+.h-stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:thin}
+.h-story{flex:none;width:70px;text-align:center;font-size:12px;color:var(--dim);text-decoration:none;overflow:hidden}
+.h-story>span:last-child{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-story .ring{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:2px solid var(--line);margin:0 auto 5px}
+.h-story.new .ring{border-color:var(--accent)}
+.h-story .ring .av{width:50px;height:50px;font-size:18px;border-radius:50%}
+.h-story:hover{color:var(--ink)}
+/* headers of driver and account pages */
+.h-ahero{position:relative;overflow:hidden;border-radius:var(--r);margin:18px 0 14px;min-height:230px;display:flex;align-items:flex-end;color:#f4f1ea;background:linear-gradient(120deg,color-mix(in srgb,var(--hc) 64%,#000),#0b0b0d 80%)}
+.h-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h-ahero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 0,#000000b8 78%)}
+.h-ahero-in{position:relative;z-index:1;display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;padding:28px 24px 22px;width:100%}
+.h-ahero-t{flex:1 1 320px;min-width:0}
+.h-ahero h1{font-size:clamp(34px,6.4vw,62px);overflow-wrap:anywhere;color:#fff}
+.h-ahero .kr{font:400 20px/1 var(--kr);color:#ffffffb0;margin-left:10px;text-transform:none}
+.h-ahero .eyebrow{color:#ffffffc0}
+.h-ahero .btn.ghost{color:#f4f1ea;border-color:#ffffff66}
+.h-status{font-style:italic;color:#ffffffd0;margin-top:6px}
+.h-acts{margin:14px 0 0}
+.h-pin{margin-bottom:14px}.h-pin .post{padding-bottom:0}
+.h-time{list-style:none;border-left:2px solid var(--line);padding-left:14px;display:grid;gap:12px}
+.h-time b{display:block;font:600 13px var(--mono);color:var(--accent)}
+.h-linkgrp+.h-linkgrp{margin-top:12px;border-top:1px solid var(--row);padding-top:10px}.h-link{margin-top:8px}
+/* home page editor */
+.h-edbar{border:1px dashed var(--warn);border-radius:var(--r);padding:14px;margin-top:16px;background:var(--card)}
+.h-edbar b{display:block}.h-edbar span{color:var(--dim);font-size:14px}
+.h-edsec{outline:1px dashed var(--line);outline-offset:5px;border-radius:var(--r);min-width:0}.h-edsec.off>:not(.h-edtools){opacity:.35}
+.h-edtools{display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:6px;flex-wrap:wrap}.h-edtools b{margin-right:auto}
+.h-edtools button{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-sm);padding:4px 9px;cursor:pointer;font-size:13px}
+.h-edtools button:disabled{opacity:.4;cursor:default}
+.h-fab{position:fixed;right:18px;bottom:18px;z-index:25;background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:12px 18px;font:700 16px/1 var(--head);letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 24px #0008}
+/* driver editor */
+.oe{display:grid;gap:14px;max-width:900px}
+.oe-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.oe-jump button{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.oe-jump button:hover{border-color:var(--dim)}
+.oe .card{scroll-margin-top:130px}.oe .eyebrow{display:block;margin:8px 0 4px}
+.oe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 12px;margin-bottom:6px;align-items:start}
+.oe-pics{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px}
+.oe-picrow{display:flex;gap:14px;align-items:center}
+.oe-crop{position:relative;aspect-ratio:4/1;overflow:hidden;border-radius:var(--r-sm);display:grid;place-items:center;color:#ffffffb0;font-size:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--hc) 64%,#000),#0b0b0d 80%)}
+.oe-crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.oe-file{position:relative;cursor:pointer}.oe-file input{position:absolute;opacity:0;width:1px;height:1px}
+.oe-file:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.oe-row{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.oe-habits{display:grid;grid-template-columns:1fr 1fr;gap:12px}.oe-habits small{display:block;margin-bottom:4px}.oe-habits .pick{display:flex;margin-bottom:6px;padding:6px 10px}
+.oe-bal u.d{background:var(--danger)}
+.oe-link{border-top:1px solid var(--row);padding:10px 0}.oe-link summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.oe-save{position:sticky;bottom:12px;z-index:6;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;box-shadow:0 6px 24px #0006}
+.oe-save #oe-st{margin-right:auto;font-size:14px}
+.oe input[type=color]{width:46px;height:34px;padding:2px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);vertical-align:middle}
+.oe input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:900px){.h-cols{grid-template-columns:minmax(0,1fr)}.oe-pics{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:800px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--gantry);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--dim);font-size:11px;padding:4px 0}
+  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar a.on{color:var(--accent)}
+  body{padding-bottom:64px}.h-fab{bottom:78px}.oe-save{bottom:74px}
+  .h-slide{grid-template-columns:minmax(0,1fr);padding:22px 18px 44px;min-height:0}.h-slide-a{display:none}
+  .h-who span:last-child{display:none}.h-who{padding:3px}
+  .h-ahero-in{padding:20px 16px 18px;gap:14px}.av.xl{width:76px;height:76px;font-size:30px}
+  .h-mem{grid-template-columns:minmax(0,1fr)}.oe-row{grid-template-columns:minmax(0,1fr)}.oe-habits{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.h-slides{transition:none}}
+.as a.h-who{color:var(--ink);margin-right:0}
+.h-side .rowlink>span:first-child,.h-main .rowlink>span:first-child{min-width:0;display:block}
+.h-side .rowlink b,.h-side .rowlink small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-main,.h-side,.h-wide{grid-template-columns:minmax(0,1fr)}
+.h-side .rowlink>span:first-child{flex:1 1 0;overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -519,6 +633,7 @@ body.edlock{overflow:hidden}
 </div></header>
 <main class="wrap" id="view"></main>
 <footer>Preview build. Two driver sheets are real; everything marked sample is placeholder data. Nothing you do here leaves this browser.</footer>
+<nav class="tabbar" id="tabbar" aria-label="Quick links"></nav>
 <script>
 /* SEOUL//SHIFT race engine.
    One function does the work: SHIFT.simulate({drivers, route, mode, winner, seed, conditions}).
@@ -570,6 +685,7 @@ body.edlock{overflow:hidden}
   /* How a driver chooses to take the night. Steady changes nothing. Pushing is quicker, riskier and harder on the car. */
   const APPROACH = {push: {p: .12, risk: 2.4, wear: 1.55, label: 'Push'}, steady: {p: 0, risk: 1, wear: 1, label: 'Steady'}, save: {p: -.07, risk: .5, wear: .6, label: 'Save the car'}};
 
+  const FOCUS_STEP = .12;
   function skillMix(d, w) { let s = 0; for (const k in w) s += (d.skills[k] || 0) * w[k]; return s; }
   function carMix(d, w) { let s = 0, t = 0; for (const k in w) { s += ((d.car && d.car[k]) || 3) * w[k]; t += w[k]; } return t ? s / t : 3; }
 
@@ -584,6 +700,7 @@ body.edlock{overflow:hidden}
     }
     if (sec.type === 'traffic' && tr.includes('blind_left')) p -= .45;
     if ((sec.type === 'technical' || sec.type === 'finish') && tr.includes('late_braker')) p += .15;
+    if (d.focus && d.focus[sec.type]) p += Math.max(-2, Math.min(2, d.focus[sec.type])) * FOCUS_STEP;   /* specialities: points moved between kinds of section, always adding up to zero */
     return p;
   }
   /* One number for a driver on a whole route: used for the form guide and for rating a result against expectation. */
@@ -818,7 +935,7 @@ body.edlock{overflow:hidden}
     return out;
   }
 
-  const api = {simulate, odds, qualify, strength, level, SECTION, SKILLS, SKILL_LABEL, POINTS, APPROACH, CLASS_SCATTER, fmtTime, fmtGap, hash, rng};
+  const api = {simulate, odds, qualify, strength, level, SECTION, SKILLS, SKILL_LABEL, POINTS, APPROACH, CLASS_SCATTER, FOCUS_STEP, fmtTime, fmtGap, hash, rng};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SHIFT = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1204,14 +1321,14 @@ body.edlock{overflow:hidden}
   const ROMAN = ['', 'I', 'II', 'III', 'IV'];
 
   /* ---- what this viewer has done, kept in this browser only ---- */
-  let S = {me: 'kwon-do-yun', staff: false, follows: {}, likes: {}, posts: [], replies: {}, dms: {}, races: [], reserves: [], apps: [], edits: {}, setup: null, nights: [], nightRuns: {}, entries: {}, crews: [], crewMoves: {}, speed: 1, tracks: [], draft: null};
+  let S = {me: 'kwon-do-yun', staff: false, follows: {}, likes: {}, posts: [], replies: {}, dms: {}, races: [], reserves: [], apps: [], edits: {}, setup: null, nights: [], nightRuns: {}, entries: {}, crews: [], crewMoves: {}, speed: 1, tracks: [], draft: null, fans: [], as: '', pics: {}, covers: {}, saved: {}, notices: [], site: null, requests: []};
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* storage can be missing: the page still works */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* same */ } };
 
   let DR = [], BY = {};
   function reindex() {
-    DR = DATA.DRIVERS.map(d => S.edits[d.id] ? Object.assign({}, d, S.edits[d.id], {car: Object.assign({}, d.car, S.edits[d.id].car || {})}) : d)
-      .concat(S.apps.filter(a => a.status === 'approved').map(a => a.sheet));
+    DR = DATA.DRIVERS.concat(S.apps.filter(a => a.status === 'approved').map(a => a.sheet))
+      .map(d => S.edits[d.id] ? Object.assign({}, d, S.edits[d.id], {car: Object.assign({}, d.car, S.edits[d.id].car || {})}) : d);
     BY = {}; DR.forEach(d => BY[d.id] = d);
     if (!BY[S.me] || BY[S.me].writer !== ME_WRITER) S.me = DR.find(d => d.writer === ME_WRITER).id;
   }
@@ -1224,9 +1341,9 @@ body.edlock{overflow:hidden}
 
   /* ---- small pieces ---- */
   const PAINT = [['#e9e6df', '#14161a'], ['#b9bec7', '#14161a'], ['#c8362c', '#fff'], ['#2456a6', '#fff'], ['#f0c23a', '#14161a'], ['#1f6b4a', '#fff'], ['#e2722a', '#14161a'], ['#22252b', '#ece8df'], ['#6b4fa3', '#fff']];
-  const paint = d => d.id === 'kwon-do-yun' ? ['#15171b', '#ece8df'] : d.id === 'seorin-hale' ? ['#f3a9b8', '#3a1220'] : PAINT[E.hash('paint' + d.id) % PAINT.length];
+  const paint = d => d.paint && d.paint.length === 2 ? d.paint : d.id === 'kwon-do-yun' ? ['#15171b', '#ece8df'] : d.id === 'seorin-hale' ? ['#f3a9b8', '#3a1220'] : PAINT[E.hash('paint' + d.id) % PAINT.length];
   const initials = d => d.name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-  const av = (d, cls) => { const p = paint(d); return `<span class="av ${cls || ''}" style="background:${p[0]};color:${p[1]}" aria-hidden="true">${esc(initials(d))}</span>`; };
+  const av = (d, cls) => { const p = paint(d), pic = S.pics[d.id]; return pic ? `<span class="av pic ${cls || ''}" aria-hidden="true"><img src="${pic}" alt=""></span>` : `<span class="av ${cls || ''}" style="background:${p[0]};color:${p[1]}" aria-hidden="true">${esc(initials(d))}</span>`; };
   const plate = (d, lg) => { const m = /^(\d+)(\D)\s*(\d+)$/.exec(d.plate || ''); return `<span class="plate ${lg ? 'lg' : ''}" title="Number plate"><span>${m ? `${m[1]}<b>${m[2]}</b> ${m[3]}` : esc(d.plate || '')}</span></span>`; };
   const handle = d => '@' + (d.street || d.name.split(' ')[0]).toLowerCase().replace(/[^a-z0-9]/g, '');
   const dlink = d => `#driver-${d.id}`;
@@ -1286,25 +1403,9 @@ body.edlock{overflow:hidden}
       text: `${nm(x.id)} did not finish. ${x.why === 'crash' ? 'Into the barrier at ' + x.at + ', driver unhurt.' : 'Mechanical trouble at ' + x.at + '.'}`}));
     return out;
   }
-  const allPosts = () => SEED_POSTS.concat(S.posts, ...allRaces().map(racePosts)).sort((a, b) => b.t - a.t);
+  const allPosts = () => SEED_POSTS.concat(SEED_FANPOSTS, S.posts, ...allRaces().map(racePosts)).sort((a, b) => b.t - a.t);
   const repliesOf = id => (SEED_REPLIES[id] || []).concat(S.replies[id] || []);
   const followers = d => (d.id === 'kwon-do-yun' ? 2870 : d.id === 'seorin-hale' ? 1140 : 40 + E.hash('f' + d.id) % 900) + (S.follows[d.id] ? 1 : 0);
-  function postHtml(p) {
-    const a = p.by === 'racenight' ? null : p.by === 'anon' ? ANON : BY[p.by];
-    if (p.by !== 'racenight' && !a) return '';
-    const head = p.by === 'racenight' ? `<b>Race night</b><small>results desk · ${ago(p.t)}</small>`
-      : p.by === 'anon' ? `<b>no name</b><small>anonymous account · ${ago(p.t)}</small>`
-        : `<a href="${dlink(a)}"><b>${esc(a.name)}</b></a><small>${esc(handle(a))} · ${ago(p.t)}</small>`;
-    const avatar = p.by === 'racenight' ? '<span class="av">RN</span>' : p.by === 'anon' ? '<span class="av" style="background:#2b3038;color:#9097a3">?</span>' : av(a);
-    const rs = repliesOf(p.id), liked = !!S.likes[p.id];
-    return `<article class="post ${p.by === 'racenight' ? 'rn' : ''}" data-post="${esc(p.id)}">${avatar}<div>
-      <div class="post-h">${head}</div><p>${esc(p.text)}</p>
-      <div class="post-a"><button type="button" class="${liked ? 'on' : ''}" data-like="${esc(p.id)}" aria-pressed="${liked}">${liked ? 'Liked' : 'Like'} · ${(p.likes || 0) + (liked ? 1 : 0)}</button>
-        <button type="button" data-replyto="${esc(p.id)}">Reply · ${rs.length}</button>${p.run ? `<a href="#run-${esc(p.run)}">Result sheet</a>` : ''}</div>
-      ${rs.length ? `<div class="replies">${rs.map(r => BY[r.by] ? `<div class="reply"><b>${esc(BY[r.by].name)}</b>${esc(r.text)}</div>` : '').join('')}</div>` : ''}
-      <form class="replybox" data-replyform="${esc(p.id)}" hidden><input class="inp" id="reply-${esc(p.id)}" maxlength="240" placeholder="Reply as ${esc(BY[S.me].name)}" aria-label="Your reply"><button class="btn sm" type="submit">Reply</button></form></div></article>`;
-  }
-
   /* ---- faceclaims ---- */
   const MY_FILES = [['Danielle', 'ex-NewJeans'], ['Sooin', 'MEOVV'], ['Kang Taehyun', 'TXT'], ['Ryul', 'LNGSHOT'], ['Song Kang', 'actor']];
   const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9가-힣]/g, '');
@@ -1340,7 +1441,7 @@ body.edlock{overflow:hidden}
     <div class="grid g2"><div class="grid"><section class="card"><form class="compose" id="compose"><div class="who">${av(me)}<span><b>${esc(me.name)}</b><small>${esc(handle(me))}</small></span></div>
         <textarea id="post-text" maxlength="400" rows="3" placeholder="What is ${esc(me.name.split(' ').slice(-1)[0])} saying tonight?" aria-label="New post"></textarea>
         <div class="compose-row"><span class="dim" style="font-size:13px">Posting as ${esc(me.name)}. Switch driver at the top of the page.</span><button class="btn" type="submit">Post</button></div></form></section>
-      <section class="card">${L.map(postHtml).join('') || '<p class="empty">Nothing here yet. Follow a few drivers from their pages.</p>'}</section></div>
+      <section class="card">${L.map(p => postHtml(p)).join('') || '<p class="empty">Nothing here yet. Follow a few drivers from their pages.</p>'}</section></div>
       <aside class="grid" style="align-content:start"><section class="card"><h3>Worth following</h3><div class="grid" style="gap:10px">${standings().slice(0, 6).map(t => BY[t.id]).filter(d => d.id !== S.me).slice(0, 5).map(d => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">${who(d, followers(d).toLocaleString('en-GB') + ' followers')}<button class="btn sm ${S.follows[d.id] ? 'ghost' : ''}" type="button" data-follow="${esc(d.id)}">${S.follows[d.id] ? 'Following' : 'Follow'}</button></div>`).join('')}</div></section>
         <p class="note">Preview: what you post, like and follow is kept in this browser. Nobody else sees it yet.</p></aside></div>`;
   };
@@ -1398,7 +1499,7 @@ body.edlock{overflow:hidden}
       <div class="controls"><div class="seg"><button type="button" data-staff class="${S.staff ? 'on' : ''}" aria-pressed="${S.staff}">Staff view</button></div>${f ? '' : '<button class="btn" type="button" data-newoc>Submit a new OC</button>'}</div></div>
     <div class="grid g2"><div class="grid">
       <section class="card"><h3>Your drivers</h3><div class="grid" style="gap:10px">${mine.map(d => `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">${who(d, 'Class ' + ROMAN[d.cls] + ' · ' + d.car.name)}
-        <span class="controls" style="margin:0">${d.id === S.me ? '<span class="tag s">driving now</span>' : `<button class="btn ghost sm" type="button" data-driveas="${esc(d.id)}">Drive as</button>`}<button class="btn ghost sm" type="button" data-edit="${esc(d.id)}">Edit</button></span></div>`).join('')}</div></section>
+        <span class="controls" style="margin:0">${d.id === S.me ? '<span class="tag s">driving now</span>' : `<button class="btn ghost sm" type="button" data-driveas="${esc(d.id)}">Drive as</button>`}<a class="btn ghost sm" href="#edit-${esc(d.id)}">Edit</a></span></div>`).join('')}</div></section>
       ${ed ? `<section class="card"><h3><span>Edit ${esc(ed.name)}</span><button class="btn ghost sm" type="button" data-edit="">Close</button></h3><form class="compose" id="edit-form" data-id="${esc(ed.id)}">
         <label class="eyebrow" for="e-street">STREET NAME</label><input class="inp" id="e-street" maxlength="40" value="${esc(ed.street || '')}">
         <label class="eyebrow" for="e-job">OCCUPATION</label><input class="inp" id="e-job" maxlength="90" value="${esc(ed.job || '')}">
@@ -1961,7 +2062,7 @@ body.edlock{overflow:hidden}
         <section class="card"><h3>At a glance</h3><dl class="kv">
           ${d.street ? `<dt>STREET NAME</dt><dd>${esc(d.street)}</dd>` : ''}${d.job ? `<dt>OCCUPATION</dt><dd>${esc(d.job)}</dd>` : ''}
           <dt>CREW</dt><dd>${crew ? `<a class="amber" style="text-decoration:none" href="#crew-${esc(crew.id)}">${esc(crew.name)}</a>` : 'Unaffiliated'}</dd>
-          <dt>FACECLAIM</dt><dd>${esc(d.fc)}${d.group ? ` <span class="dim">(${esc(d.group)})</span>` : ''}</dd><dt>WRITER</dt><dd>${esc(d.writer)}</dd></dl></section>
+          <dt>FACECLAIM</dt><dd>${esc(d.fc)}${d.group ? ` <span class="dim">(${esc(d.group)})</span>` : ''}</dd><dt>WRITER</dt><dd>${esc(d.writer)}</dd>${factsExtra(d)}</dl></section>
         <section class="card"><h3>The car</h3><p><b>${esc(d.car.name)}</b>${d.car.note ? `<br><span class="dim">${esc(d.car.note)}</span>` : ''}</p>
           <div style="margin-top:10px">${['power', 'grip', 'reliability'].map(k => `<div class="sk"><span>${k[0].toUpperCase() + k.slice(1)}</span><i>${[1, 2, 3, 4, 5].map(n => `<u class="${n <= d.car[k] ? 'f' : ''}"></u>`).join('')}</i><b>${d.car[k]}</b></div>`).join('')}</div></section>
         <section class="card"><h3><span>Form</span><span class="eyebrow">LAST FIVE, NEWEST FIRST</span></h3>${runs.length ? `<div class="formrow">${runs.slice(0, 5).map(u => `<a href="#run-${u.rec.k}" class="fchip ${u.x.status !== 'FIN' ? 'out' : u.x.pos === 1 ? 'win' : u.x.pos <= 3 ? 'pod' : ''}" title="${esc(RBY[u.rec.routeId].name)}">${u.x.status === 'FIN' ? 'P' + u.x.pos : 'out'}</a>`).join('')}</div>` : '<p class="empty">No runs yet.</p>'}</section>
@@ -1969,14 +2070,13 @@ body.edlock{overflow:hidden}
     else if (tab === 'results') { const byRoad = RT.map(rt => { const L = runs.filter(u => u.rec.routeId === rt.id); return {rt, n: L.length, wins: L.filter(u => u.x.pos === 1 && u.x.status === 'FIN').length, best: L.filter(u => u.x.status === 'FIN').reduce((b, u) => Math.min(b, u.x.pos), 99)}; }).filter(x => x.n);
       body = `<div class="grid g2"><section class="card"><h3><span>Runs</span><span class="num dim" style="font-size:14px">${r.starts}</span></h3>${runs.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Route</th><th class="n">Start</th><th class="n">Finish</th><th class="n">Passes</th><th class="n">Rating</th><th class="n">Pts</th><th></th></tr></thead><tbody>${runs.map(u => `<tr><td class="num">${day(u.rec.t)}</td><td>${esc(RBY[u.rec.routeId].name)}${u.race.conditions !== 'dry' ? ' <span class="dim">· ' + COND[u.race.conditions].toLowerCase() + '</span>' : ''}</td><td class="n">P${u.x.start}</td><td class="n">${u.x.status === 'FIN' ? 'P' + u.x.pos : 'DNF'}</td><td class="n">${u.x.overtakes}</td><td class="n">${u.x.rating.toFixed(1)}</td><td class="n">${u.x.points || ''}</td><td><a class="amber" href="#run-${u.rec.k}">Sheet</a></td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No runs yet.</p>'}</section>
         <section class="card"><h3>By road</h3>${byRoad.length ? `<table class="tbl"><thead><tr><th>Road</th><th class="n">Runs</th><th class="n">Wins</th><th class="n">Best</th></tr></thead><tbody>${byRoad.map(x => `<tr><td><a href="#road-${x.rt.id}" style="text-decoration:none">${esc(x.rt.name)}</a></td><td class="n">${x.n}</td><td class="n">${x.wins}</td><td class="n">${x.best < 99 ? 'P' + x.best : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">Nothing yet.</p>'}</section></div>`; }
+    else if (tab === 'story') body = storyTab(d);
     else if (tab === 'rivals') body = `<section class="card"><h3><span>Who they keep meeting</span><a href="#compare">Head to head</a></h3>${rv.length ? `<div class="scroll"><table class="tbl"><thead><tr><th>Driver</th><th class="n">Met</th><th class="n">${esc(d.name.split(' ')[0])} ahead</th><th class="n">Behind</th><th></th></tr></thead><tbody>${rv.slice(0, 12).map(m => `<tr class="${isMine(BY[m.id]) ? 'me' : ''}"><td>${who(BY[m.id], BY[m.id].car.name)}</td><td class="n">${m.n}</td><td class="n up">${m.ahead}</td><td class="n down">${m.n - m.ahead}</td><td><button class="btn ghost sm" type="button" data-cmp="${esc(id)}:${esc(m.id)}">Compare</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">They have not shared a road with anyone yet.</p>'}</section>`;
-    else body = `<section class="card" style="max-width:760px">${posts.map(postHtml).join('') || '<p class="empty">Nothing posted yet.</p>'}</section>`;
-    return `<div class="dh">${av(d, 'lg')}<div><p class="eyebrow">DRIVER FILE</p><h1>${esc(d.name)}${d.hangul ? `<span class="kr">${esc(d.hangul)}</span>` : ''}</h1>
-      <div class="dh-meta">${plate(d, true)}${clsTag(d)}${crewTag(crew)}<span class="tag">${esc(handle(d))}</span><span class="tag">${followers(d).toLocaleString('en-GB')} followers</span>${d.sample ? '<span class="tag s">sample stats</span>' : ''}</div></div>
-      <div class="controls" style="margin-left:auto">${isMine(d) ? `<a class="btn ghost sm" href="#garage">Edit sheet</a>` : `<button class="btn sm ${S.follows[id] ? 'ghost' : ''}" type="button" data-follow="${esc(id)}">${S.follows[id] ? 'Following' : 'Follow'}</button><a class="btn ghost sm" href="#dm-${esc(id)}">Message</a><button class="btn ghost sm" type="button" data-cmp="${esc(S.me)}:${esc(id)}">Compare</button>`}</div></div>
+    else body = `<section class="card" style="max-width:760px">${posts.map(p => postHtml(p)).join('') || '<p class="empty">Nothing posted yet.</p>'}</section>`;
+    return driverHero(d, crew) + `
     ${d.sample ? `<p class="note" style="margin-bottom:14px">Only the name, faceclaim and writer come from the masterlist. Skills, class, car and plate are sample values until ${esc(d.writer)} fills in the sheet.</p>` : ''}
     <div class="tiles" style="margin-bottom:14px">${tile(spos ? 'P' + spos : '–', 'Standings', spos ? 'of ' + st.length : 'no points yet')}${tile(r.pts, 'Points')}${tile(r.wins, 'Wins')}${tile(r.pods, 'Podiums')}${tile(r.starts, 'Runs')}${tile(r.starts ? (r.rs / r.starts).toFixed(1) : '–', 'Average rating')}</div>
-    ${tabs('driver', tab, [['overview', 'Overview'], ['results', 'Results'], ['rivals', 'Rivals'], ['posts', 'Posts · ' + posts.length]])}${body}`;
+    ${tabs('driver', tab, [['overview', 'Overview'], ['results', 'Results'], ['story', 'Story'], ['rivals', 'Rivals'], ['posts', 'Posts · ' + posts.length]])}${body}`;
   };
 
   let CMP = {a: '', b: ''}; const h2hCache = {};
@@ -2028,7 +2128,7 @@ body.edlock{overflow:hidden}
       ${lr ? `<section class="card"><h3><span>Latest result</span><a href="#run-${last.k}">Full report</a></h3>${routeSign(RBY[last.routeId], day(last.t) + (lr.conditions !== 'dry' ? ' · ' + COND[lr.conditions].toLowerCase() : ''))}
         ${podium(lr)}<p style="margin:10px 0">${esc(lr.ending.join(' '))}</p>${last.sample ? '<p class="note">A sample run, so the tables have something in them.</p>' : ''}</section>` : ''}
       <section class="card"><h3><span>The roads</span><a href="#roads">All ${RT.length}</a></h3><div class="roadstrip">${[RT[0], RBY.maltijae, RBY.yeongam, RBY.gwangan, RBY.jeju1100].filter(Boolean).map(r => `<a href="#road-${r.id}">${trackSvg(r, {mini: true})}<b>${esc(r.name)}</b><small>${r.km} km</small></a>`).join('')}</div></section>
-      <section class="card"><h3><span>From the feed</span><a href="#feed">Open</a></h3>${allPosts().slice(0, 3).map(postHtml).join('')}</section>
+      <section class="card"><h3><span>From the feed</span><a href="#feed">Open</a></h3>${allPosts().slice(0, 3).map(p => postHtml(p)).join('')}</section>
     </div><div class="grid" style="align-content:start">
       <section class="card"><h3><span>Standings</span><a href="#standings">All</a></h3><table class="tbl"><tbody>${st.slice(0, 6).map((t, i) => `<tr class="${isMine(BY[t.id]) ? 'me' : ''}"><td class="pos">${i + 1}</td><td>${who(BY[t.id], BY[t.id].car.name)}</td><td class="n">${t.pts}</td></tr>`).join('')}</tbody></table></section>
       <section class="card"><h3><span>Crews</span><a href="#crews">All</a></h3>${CT.map((x, i) => `<a class="rowlink" href="#crew-${esc(x.c.id)}" style="--cc:${x.c.color}"><span style="display:flex;gap:10px;align-items:center"><span class="cbadge">${esc(x.c.tag)}</span><span><b>${esc(x.c.name)}</b><small>${plural(x.n, 'driver')}</small></span></span><span class="num">${x.pts}</span></a>`).join('')}</section>
@@ -2048,7 +2148,7 @@ body.edlock{overflow:hidden}
     <input class="inp big" id="gs-q" type="search" placeholder="Type a name, a car, a road" value="${esc(QS)}" aria-label="Search everything" autocomplete="off">
     ${!q ? '<p class="empty">Start typing. Try a car, a faceclaim or a section of road.</p>' : none ? `<p class="empty">Nothing matches “${esc(QS)}”.</p>` : `<div class="grid g2" style="margin-top:14px"><div class="grid" style="align-content:start">
       ${sec('Drivers', dr.length, `<div class="grid" style="gap:10px">${dr.map(d => who(d, d.car.name + ' · ' + d.fc + ' · written by ' + d.writer)).join('')}</div>`)}
-      ${sec('Posts', po.length, po.map(postHtml).join(''))}</div><div class="grid" style="align-content:start">
+      ${sec('Posts', po.length, po.map(p => postHtml(p)).join(''))}</div><div class="grid" style="align-content:start">
       ${sec('Roads', rd.length, rd.map(r => `<a class="rowlink" href="#road-${r.id}"><span><b>${esc(r.name)}</b><small>${esc(r.sections.map(s => s.name).join(' · '))}</small></span><span class="num dim">${r.km} km</span></a>`).join(''))}
       ${sec('Crews', cr.length, cr.map(c => `<a class="rowlink" href="#crew-${esc(c.id)}" style="--cc:${c.color}"><span style="display:flex;gap:10px;align-items:center"><span class="cbadge">${esc(c.tag)}</span><b>${esc(c.name)}</b></span></a>`).join(''))}
       ${sec('Race nights', ng.length, ng.map(n => `<a class="rowlink" href="#night-${esc(n.id)}"><span><b>${esc(n.name)}</b><small>${day(n.t)}</small></span><span class="dim">${nightState(n)}</span></a>`).join(''))}
@@ -2398,11 +2498,419 @@ body.edlock{overflow:hidden}
     ED.id = rec.id; Object.keys(cache).forEach(k => delete cache[k]); syncTracks(); edKeep(); render(); toast(forked ? 'Saved as a new track, because the old shape has runs on record' : rec.name + ' is saved and ready to race'); });
   syncTracks();
 
+  /* =================== the social layer: accounts, post cards, home sections, notices, you =================== */
+  const TABBAR = [['home', 'Home', '<path d="M4 11l8-7 8 7v9H4z"/>'], ['feed', 'Feed', '<path d="M4 6h16M4 12h16M4 18h10"/>'], ['write', 'Post', '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>'],
+    ['race', 'Race', '<path d="M6 21V4h11l-2 4 2 4H6"/>'], ['me', 'You', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
+  const SEED_FANS = [{id: 'f-hanriver', name: 'Han River Lookout', handle: 'hanriverlookout', bio: 'On the footbridge with a thermos most Saturdays.', sample: true},
+    {id: 'f-plates', name: 'Plate Spotter', handle: 'platespotter', bio: 'Writing down number plates so you do not have to.', sample: true}];
+  const SEED_FANPOSTS = [
+    {id: 'hf1', by: 'f-hanriver', t: T0 - 5 * HOUR, likes: 61, sample: true, text: 'Counted eleven cars off the Bugak start tonight and all eleven came back down. Good night for it. #bugak #racenight'},
+    {id: 'hf2', by: 'f-plates', t: T0 - 30 * HOUR, likes: 88, sample: true, text: 'Black 1M outside a kimbap place at 3 a.m. Paid in coins, left without a word. #chilbeon'}];
+  const SEED_NOTICES = [
+    {id: 'sn1', t: T0 - 2 * DAY, sample: true, title: 'Saturday Three: entries are open', text: 'Three rounds, one entry list. Enter your driver from the race night page before the first round goes.', link: '#nights'},
+    {id: 'sn2', t: T0 - 6 * DAY, sample: true, title: 'Ten real roads added', text: 'From the Incheon Bridge to the 1100 Road on Jeju. Records are open on all of them.', link: '#roads'},
+    {id: 'sn3', t: T0 - 9 * DAY, sample: true, title: 'How sheets are checked', text: 'Skill, class and car numbers go through staff. Everything else on a driver file is the writer’s to change.', link: '#about'}];
+  ['fans', 'notices', 'requests'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
+  ['pics', 'covers', 'saved'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+  const fanBy = id => S.fans.find(f => f.id === id) || SEED_FANS.find(f => f.id === id);
+  const actor = () => S.as && S.fans.some(f => f.id === S.as) ? S.as : S.me;
+  const fanAv = (f, cls) => `<span class="av fan ${cls || ''}" aria-hidden="true">${esc(f.name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>`;
+  /* one shape for everything that can post: a driver, a spectator account, the results desk */
+  function acct(id) {
+    if (id === 'racenight') return {id, name: 'Race night', sub: 'results desk', av: '<span class="av">RN</span>', href: '#notices'};
+    if (id === 'anon') return {id, name: ANON.name, sub: 'anonymous account', av: '<span class="av" style="background:#2b3038;color:#9097a3">?</span>', href: ''};
+    const d = BY[id]; if (d) return {id, name: d.name, sub: handle(d), av: av(d), href: dlink(d), d};
+    const f = fanBy(id); if (f) return {id, name: f.name, sub: '@' + f.handle + ' · spectator', av: fanAv(f), href: '#u-' + f.id, fan: f};
+    return null;
+  }
+  const tagsOf = p => (String(p.text || '').match(/#[\p{L}\p{N}_]{2,30}/gu) || []).map(t => t.slice(1).toLowerCase());
+  let HT = '';
+  function postHtml(p, full) {
+    const a = acct(p.by); if (!a) return '';
+    const rs = repliesOf(p.id), liked = !!S.likes[p.id], saved = !!S.saved[p.id], sp = p.space && crewById(p.space), shown = full ? rs : rs.slice(-2);
+    const text = esc(p.text).replace(/(^|\s)#([\p{L}\p{N}_]{2,30})/gu, (m, s, t) => `${s}<button type="button" class="htag" data-htag="${t.toLowerCase()}">#${t}</button>`);
+    return `<article class="post ${p.by === 'racenight' ? 'rn' : ''}" data-post="${esc(p.id)}">${a.href ? `<a href="${a.href}" tabindex="-1" aria-hidden="true">${a.av}</a>` : a.av}<div>
+      <div class="post-h">${a.href ? `<a href="${a.href}"><b>${esc(a.name)}</b></a>` : `<b>${esc(a.name)}</b>`}<small>${esc(a.sub)} · ${sp ? `<a href="#crew-${esc(sp.id)}">${esc(sp.name)}</a> · ` : ''}<a href="#p-${esc(p.id)}">${ago(p.t)}</a></small>${p.sample ? '<span class="tag s">sample</span>' : ''}</div>
+      <p>${text}</p>
+      <div class="post-a"><button type="button" class="${liked ? 'on' : ''}" data-like="${esc(p.id)}" aria-pressed="${liked}">${liked ? 'Liked' : 'Like'} · ${(p.likes || 0) + (liked ? 1 : 0)}</button>
+        <button type="button" data-replyto="${esc(p.id)}">Reply · ${rs.length}</button><button type="button" class="${saved ? 'on' : ''}" data-hsave="${esc(p.id)}" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>${p.run ? `<a href="#run-${esc(p.run)}">Result sheet</a>` : ''}</div>
+      ${rs.length ? `<div class="replies">${rs.length > shown.length ? `<a class="dim" href="#p-${esc(p.id)}" style="font-size:13px">See all ${rs.length} replies</a>` : ''}${shown.map(r => { const x = acct(r.by); return x ? `<div class="reply"><b>${esc(x.name)}</b>${esc(r.text)}</div>` : ''; }).join('')}</div>` : ''}
+      <form class="replybox" data-replyform="${esc(p.id)}" ${full ? '' : 'hidden'}><input class="inp" id="reply-${esc(p.id)}" maxlength="240" placeholder="Reply as ${esc(acct(actor()).name)}" aria-label="Your reply"><button class="btn sm" type="submit">Reply</button></form></div></article>`;
+  }
+  const asSelect = () => `<select class="inp" id="as-sel" aria-label="Account you are using" style="width:auto;max-width:100%">${DR.filter(isMine).map(d => `<option value="${esc(d.id)}" ${actor() === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}${S.fans.map(f => `<option value="${esc(f.id)}" ${actor() === f.id ? 'selected' : ''}>${esc(f.name)} (spectator)</option>`).join('')}</select>`;
+  function trendPanel() {
+    const L = allPosts().filter(p => Date.now() - p.t < 14 * DAY).sort((a, b) => (b.likes || 0) + (S.likes[b.id] ? 1 : 0) - (a.likes || 0) - (S.likes[a.id] ? 1 : 0)).slice(0, 4);
+    return `<section class="card"><h3>Trending</h3>${L.map(p => { const a = acct(p.by); return a ? `<a class="rowlink" href="#p-${esc(p.id)}"><span><b>${esc(p.text.slice(0, 56))}${p.text.length > 56 ? '…' : ''}</b><small>${esc(a.name)} · ${(p.likes || 0) + (S.likes[p.id] ? 1 : 0)} likes</small></span></a>` : ''; }).join('') || '<p class="empty">Nothing yet.</p>'}</section>`;
+  }
+  function tagPanel() {
+    const n = {}; allPosts().forEach(p => tagsOf(p).forEach(t => n[t] = (n[t] || 0) + 1));
+    const L = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    return `<section class="card"><h3>Hashtags</h3>${L.length ? `<p style="display:flex;gap:6px;flex-wrap:wrap">${L.map(([t, c]) => `<button type="button" class="htag chip ${HT === t ? 'on' : ''}" data-htag="${esc(t)}">#${esc(t)} · ${c}</button>`).join('')}</p>` : '<p class="empty">Put a # in a post and it shows up here.</p>'}</section>`;
+  }
+  const followPanel = () => `<section class="card"><h3>Worth following</h3><div class="grid" style="gap:10px">${standings().slice(0, 7).map(t => BY[t.id]).filter(d => d && d.id !== S.me).slice(0, 5).map(d => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">${who(d, followers(d).toLocaleString('en-GB') + ' followers')}<button class="btn sm ${S.follows[d.id] ? 'ghost' : ''}" type="button" data-follow="${esc(d.id)}">${S.follows[d.id] ? 'Following' : 'Follow'}</button></div>`).join('')}</div></section>`;
+
+  V.feed = () => {
+    const me = acct(actor()), all = allPosts();
+    const L = HT ? all.filter(p => tagsOf(p).includes(HT)) : all.filter(p => FF === 'all' || (FF === 'following' ? (S.follows[p.by] || p.by === actor() || p.by === S.me) : FF === 'fans' ? /^f-/.test(p.by) : p.by === 'racenight'));
+    return `<div class="page-h"><div><h1>Feed</h1><p>Drivers post in character, spectators post from the kerb, and race night posts itself after every run.</p></div><div class="h-using"><span class="eyebrow">USING</span>${asSelect()}</div></div>
+    <div class="h-cols"><div class="h-main"><a class="card h-compose" href="#write">${me.av}<span>Post as ${esc(me.name)}</span></a>
+      <div class="seg sm chips">${[['all', 'Everyone'], ['following', 'Following'], ['fans', 'Spectators'], ['rn', 'Race night']].map(([k, l]) => `<button type="button" data-ff="${k}" class="${!HT && FF === k ? 'on' : ''}">${l}</button>`).join('')}${HT ? `<button type="button" class="on" data-htag="">#${esc(HT)} · show everything</button>` : ''}</div>
+      <section class="card">${L.map(p => postHtml(p)).join('') || '<p class="empty">Nothing here yet. Follow a few drivers from their pages.</p>'}</section></div>
+      <aside class="h-side">${trendPanel()}${tagPanel()}${followPanel()}<p class="note">Preview: what you post, like, save and follow is kept in this browser. Nobody else sees it yet.</p></aside></div>`;
+  };
+  V.p = id => { const p = allPosts().find(x => x.id === id); return `<a class="back" href="#feed">Back to the feed</a>${p ? `<section class="card" style="max-width:720px;margin-top:12px">${postHtml(p, true)}</section>` : '<p class="empty">That post is not here any more.</p>'}`; };
+  V.saved = () => { const L = allPosts().filter(p => S.saved[p.id]); return `<div class="page-h"><div><h1>Saved</h1><p>Posts you kept for later.</p></div></div><section class="card" style="max-width:760px">${L.map(p => postHtml(p)).join('') || '<p class="empty">Nothing saved yet. Use Save under any post.</p>'}</section>`; };
+  V.u = id => {
+    const f = fanBy(id); if (!f) return '<p class="empty">That account is not here.</p>';
+    const L = allPosts().filter(p => p.by === id), mine = S.fans.some(x => x.id === id);
+    return `<section class="h-ahero" style="--hc:#3b4252"><div class="h-ahero-in">${fanAv(f, 'xl')}<div class="h-ahero-t"><p class="eyebrow">SPECTATOR ACCOUNT${f.sample ? ' · SAMPLE' : ''}</p><h1>${esc(f.name)}</h1><div class="dh-meta"><span class="tag">@${esc(f.handle)}</span><span class="tag">${plural(L.length, 'post')}</span></div>
+      ${f.bio ? `<p style="margin-top:10px;max-width:60ch">${esc(f.bio)}</p>` : ''}${mine ? `<div class="controls h-acts"><button class="btn sm" type="button" data-huse="${esc(f.id)}">Use this account</button><a class="btn ghost sm" href="#me">Manage accounts</a></div>` : ''}</div></div></section>
+      <section class="card" style="max-width:760px">${L.map(p => postHtml(p)).join('') || '<p class="empty">Nothing posted yet.</p>'}</section>`;
+  };
+
+  /* ---- write a post ---- */
+  let WR = {where: 'feed', text: '', title: ''};
+  V.write = () => {
+    const me = acct(actor()), crews = allCrews();
+    return `<div class="page-h"><div><h1>Write a post</h1><p>Posts go to the feed, or into a crew’s community page.</p></div></div>
+    <section class="card" style="max-width:720px"><form class="compose" id="h-write">
+      <div class="h-row"><div><label class="eyebrow" for="as-sel">POST AS</label>${asSelect()}</div>
+        <div><label class="eyebrow" for="h-where">WHERE</label><select class="inp" id="h-where"><option value="feed">The feed</option>${crews.map(c => `<option value="${esc(c.id)}" ${WR.where === c.id ? 'selected' : ''}>${esc(c.name)} community</option>`).join('')}${S.staff ? `<option value="notice" ${WR.where === 'notice' ? 'selected' : ''}>A notice from race control</option>` : ''}</select></div></div>
+      ${WR.where === 'notice' && S.staff ? `<label class="eyebrow" for="h-title">NOTICE TITLE</label><input class="inp" id="h-title" maxlength="90" value="${esc(WR.title)}">` : ''}
+      <label class="eyebrow" for="h-text">${WR.where === 'notice' && S.staff ? 'NOTICE' : 'POST'}</label><textarea id="h-text" rows="5" maxlength="600" placeholder="${WR.where === 'notice' && S.staff ? 'What does everyone need to know?' : 'What is ' + esc(me.name.split(' ').slice(-1)[0]) + ' saying tonight?'}">${esc(WR.text)}</textarea>
+      <div class="compose-row"><span class="dim" style="font-size:13px">A # in front of a word makes it a hashtag.</span><button class="btn" type="submit">${WR.where === 'notice' && S.staff ? 'Publish the notice' : 'Post'}</button></div></form></section>`;
+  };
+
+  /* ---- notices ---- */
+  const allNotices = () => SEED_NOTICES.concat(S.notices).sort((a, b) => b.t - a.t);
+  const noticeHtml = n => `<article class="h-notice"><p class="eyebrow">RACE CONTROL · ${day(n.t).toUpperCase()}${n.sample ? ' · SAMPLE' : ''}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${n.link ? `<p><a class="amber" href="${esc(n.link)}">Open</a></p>` : ''}${S.staff && !n.sample ? `<p><button class="btn ghost sm" type="button" data-hnoticerm="${esc(n.id)}">Take it down</button></p>` : ''}</article>`;
+  V.notices = () => `<div class="page-h"><div><h1>Notices</h1><p>What race control wants every writer to know.</p></div>${S.staff ? '<div class="controls"><button class="btn" type="button" data-hnotice>Write a notice</button></div>' : ''}</div>
+    <div class="grid" style="max-width:760px">${allNotices().map(n => `<section class="card">${noticeHtml(n)}</section>`).join('')}</div>${S.staff ? '' : '<p class="note" style="margin-top:12px;max-width:760px">Staff write these. Turn on Staff view under You to try it in this preview.</p>'}`;
+
+  /* ---- you: accounts, look, staff view ---- */
+  V.me = () => {
+    const mine = DR.filter(isMine), cur = actor();
+    return `<div class="page-h"><div><h1>You</h1><p>Signed in as ${ME_WRITER}. Your drivers, your spectator accounts and how the site looks for you.</p></div></div>
+    <div class="grid g2"><div class="grid" style="align-content:start">
+      <section class="card"><h3><span>Using</span>${asSelect()}</h3><div class="grid" style="gap:10px">${mine.map(d => `<div class="h-acct">${who(d, 'Class ' + ROMAN[d.cls] + ' · ' + d.car.name)}<span class="controls" style="margin:0">${cur === d.id ? '<span class="tag s">in use</span>' : `<button class="btn ghost sm" type="button" data-huse="${esc(d.id)}">Use</button>`}<a class="btn ghost sm" href="#edit-${esc(d.id)}">Edit</a></span></div>`).join('')}</div>
+        <p style="margin-top:12px"><a class="amber" href="#garage">Applications and new OCs</a></p></section>
+      <section class="card"><h3>Spectator accounts</h3><p class="dim" style="font-size:14px;margin-bottom:10px">Accounts for people who watch: a fan page, a rumour account, a shop. They can post and reply, and they never race.</p>
+        ${S.fans.map(f => `<div class="h-acct"><a class="who" href="#u-${esc(f.id)}">${fanAv(f)}<span><b>${esc(f.name)}</b><small>@${esc(f.handle)}</small></span></a><span class="controls" style="margin:0">${cur === f.id ? '<span class="tag s">in use</span>' : `<button class="btn ghost sm" type="button" data-huse="${esc(f.id)}">Use</button>`}<button class="btn ghost sm" type="button" data-hfanrm="${esc(f.id)}">Remove</button></span></div>`).join('')}
+        <form class="compose" id="h-fan" style="margin-top:10px"><div class="h-row"><div><label class="eyebrow" for="hf-name">NAME</label><input class="inp" id="hf-name" maxlength="40" required></div><div><label class="eyebrow" for="hf-handle">HANDLE</label><input class="inp" id="hf-handle" maxlength="24" placeholder="letters and numbers" required></div></div>
+          <label class="eyebrow" for="hf-bio">ABOUT</label><input class="inp" id="hf-bio" maxlength="140"><div class="compose-row"><span class="red" style="font-size:13.5px" id="hf-st" role="status"></span><button class="btn" type="submit">Create the account</button></div></form></section>
+    </div><div class="grid" style="align-content:start">
+      <section class="card"><h3>Look</h3><label class="eyebrow" for="skin-sel">THEME</label><select class="inp" id="skin-sel">${SKINS.map(([k, l]) => `<option value="${k}" ${k === S.skin ? 'selected' : ''}>${l}</option>`).join('')}</select></section>
+      <section class="card"><h3><span>Staff view</span><span class="seg"><button type="button" data-staff class="${S.staff ? 'on' : ''}" aria-pressed="${S.staff}">${S.staff ? 'On' : 'Off'}</button></span></h3><p class="dim" style="font-size:14px">Preview: there are no logins yet, so this switch stands in for a staff account. With it on you can edit any driver, approve sheet changes, write notices and rearrange the home page.</p></section>
+      <section class="card"><h3>More</h3><a class="rowlink" href="#saved"><span><b>Saved posts</b><small>${plural(Object.keys(S.saved).filter(k => S.saved[k]).length, 'post')}</small></span></a><a class="rowlink" href="#messages"><span><b>Messages</b><small>Driver to driver</small></span></a><a class="rowlink" href="#members"><span><b>Members</b><small>Every writer and their drivers</small></span></a><a class="rowlink" href="#about"><span><b>How it works, and your data</b><small>Back up or wipe what this browser holds</small></span></a></section>
+    </div></div>`;
+  };
+  V.members = () => {
+    const W = {}; DR.forEach(d => (W[d.writer] || (W[d.writer] = [])).push(d));
+    const L = Object.entries(W).sort((a, b) => (b[0] === ME_WRITER) - (a[0] === ME_WRITER) || b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    return `<div class="page-h"><div><h1>Members</h1><p>${L.length} writers and the drivers they own.</p></div></div><section class="card" style="max-width:820px">${L.map(([w, ds]) => `<div class="h-mem"><div><b>${esc(w)}</b>${w === ME_WRITER ? ' <span class="tag s">you</span>' : ''}<small>${plural(ds.length, 'driver')}</small></div><div class="h-chips">${ds.map(d => `<a class="h-chip" href="${dlink(d)}">${av(d, 'sm')}${esc(d.name)}</a>`).join('')}</div></div>`).join('')}</section>`;
+  };
+
+  /* ---- driver page: the header, and what the editor adds to a file ---- */
+  const hex = (v, f) => /^#[0-9a-f]{6}$/i.test(v || '') ? v : f;
+  const coverImg = id => { const c = S.covers[id]; return c && c.src ? `<img class="h-cover" src="${c.src}" alt="" style="object-position:${+c.x || 50}% ${+c.y || 50}%;transform:scale(${+c.z || 1});transform-origin:${+c.x || 50}% ${+c.y || 50}%">` : ''; };
+  function driverHero(d, crew) {
+    const id = d.id, can = isMine(d) || S.staff, pin = d.pin && allPosts().find(p => p.id === d.pin && p.by === id);
+    return `<section class="h-ahero" style="--hc:${hex(d.accent, paint(d)[0])}">${coverImg(id)}<div class="h-ahero-in">${av(d, 'xl')}<div class="h-ahero-t"><p class="eyebrow">DRIVER FILE${crew ? ' · ' + esc(crew.name).toUpperCase() : ''}</p><h1>${esc(d.name)}${d.hangul ? `<span class="kr">${esc(d.hangul)}</span>` : ''}</h1>
+      ${d.status ? `<p class="h-status">${esc(d.status)}</p>` : ''}
+      <div class="dh-meta">${plate(d, true)}${clsTag(d)}${crewTag(crew)}<span class="tag">${esc(handle(d))}</span><span class="tag">${followers(d).toLocaleString('en-GB')} followers</span>${d.sample ? '<span class="tag s">sample stats</span>' : ''}</div>
+      <div class="controls h-acts">${isMine(d) ? `<button class="btn sm" type="button" data-huse="${esc(id)}">Post as ${esc(d.name.split(' ')[0])}</button>` : `<button class="btn sm ${S.follows[id] ? 'ghost' : ''}" type="button" data-follow="${esc(id)}">${S.follows[id] ? 'Following' : 'Follow'}</button><a class="btn ghost sm" href="#dm-${esc(id)}">Message</a><button class="btn ghost sm" type="button" data-cmp="${esc(S.me)}:${esc(id)}">Compare</button>`}${can ? `<a class="btn ghost sm" href="#edit-${esc(id)}">Edit this file</a>` : ''}</div></div></div></section>
+      ${pin ? `<section class="card h-pin"><p class="eyebrow">PINNED</p>${postHtml(pin)}</section>` : ''}`;
+  }
+
+  /* ---- crew pages get a community feed ---- */
+  let CTAB = 'drivers';
+  const crewPage = V.crew;
+  V.crew = id => { const c = crewById(id); if (!c) return crewPage(id);
+    const L = allPosts().filter(p => p.space === id && (CTAB === 'fans' ? /^f-/.test(p.by) : !/^f-/.test(p.by)));
+    return crewPage(id) + `<section class="card" style="margin-top:14px;max-width:820px"><h3><span>Community</span><button class="btn sm" type="button" data-hwrite="${esc(id)}">Write a post here</button></h3>
+      <div class="seg sm chips" style="margin-bottom:8px">${[['drivers', 'Drivers'], ['fans', 'Spectators']].map(([k, l]) => `<button type="button" data-hctab="${k}" class="${CTAB === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${L.map(p => postHtml(p)).join('') || `<p class="empty">${CTAB === 'fans' ? 'No spectator posts here yet.' : 'No driver posts here yet.'}</p>`}</section>`; };
+
+  /* ---- home: sections staff can reorder and hide ---- */
+  const HSEC = {hero: ['Banners', 'wide'], stories: ['Driver lineup', 'wide'], you: ['Your driver', 'wide'], feed: ['Latest from the feed', 'main'], result: ['Latest result', 'main'], roads: ['The roads', 'main'],
+    night: ['Next race night', 'side'], notices: ['Notices', 'side'], standings: ['Standings', 'side'], trending: ['Trending', 'side'], crews: ['Crews', 'side'], records: ['Records', 'side']};
+  function siteCfg(c) { c = c || S.site || {}; const order = (c.order || []).filter(k => HSEC[k]); Object.keys(HSEC).forEach(k => { if (!order.includes(k)) order.push(k); });
+    return {order, off: Object.assign({}, c.off), bar: Object.assign({on: false, text: '', link: ''}, c.bar)}; }
+  let HED = null, HB = 0, HBT = 0;
+  function slides() {
+    const out = [], races = allRaces(), last = races[races.length - 1], lr = last && raceOf(last), st = standings();
+    const night = allNights().filter(n => nightState(n) !== 'Finished').sort((a, b) => a.t - b.t)[0];
+    if (night) out.push({eye: 'NEXT RACE NIGHT · ' + day(night.t).toUpperCase(), title: night.name, text: `${plural(night.rounds.length, 'round')}: ${night.rounds.map(r => RBY[r.routeId].name).join(', ')}. ${plural(nightEntries(night).length, 'entry', 'entries')} so far.`, cta: ['Open the night', '#night-' + night.id], art: trackSvg(RBY[night.rounds[0].routeId], {mini: true})});
+    if (lr) out.push({eye: 'LATEST RESULT · ' + RBY[last.routeId].name.toUpperCase(), title: nm(lr.results[0].id) + ' wins', text: lr.ending[0] || '', cta: ['Read the report', '#run-' + last.k], art: trackSvg(RBY[last.routeId], {mini: true})});
+    if (st[0] && BY[st[0].id]) out.push({eye: 'CHAMPIONSHIP LEADER', title: BY[st[0].id].name, text: `${st[0].pts} points from ${plural(st[0].starts, 'run')}, ${plural(st[0].wins, 'win')}.`, cta: ['Driver file', dlink(BY[st[0].id])], art: av(BY[st[0].id], 'xl')});
+    out.push({eye: 'TRACK CREATOR', title: 'Draw your own road', text: 'Freehand drawing, tracing over a picture, closed circuits and laps. Race on it the moment you save.', cta: ['Open the creator', '#creator'], art: RBY.yeongam ? trackSvg(RBY.yeongam, {mini: true}) : ''});
+    return out;
+  }
+  const HBUILD = {
+    hero: () => { const L = slides(); return `<div class="h-banner" id="h-banner"><div class="h-slides">${L.map((s, i) => `<div class="h-slide" ${i ? 'aria-hidden="true"' : ''}><div class="h-slide-t"><p class="eyebrow">${esc(s.eye)}</p><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p><a class="btn" href="${esc(s.cta[1])}" ${i ? 'tabindex="-1"' : ''}>${esc(s.cta[0])}</a></div><div class="h-slide-a" aria-hidden="true">${s.art}</div></div>`).join('')}</div>
+      <div class="h-dots" role="group" aria-label="Banners">${L.map((s, i) => `<button type="button" data-hslide="${i}" aria-label="Banner ${i + 1}: ${esc(s.title)}" ${i ? '' : 'aria-current="true"'}></button>`).join('')}</div></div>`; },
+    stories: () => { const last = {}; allPosts().forEach(p => { if (BY[p.by] && !last[p.by]) last[p.by] = p.t; });
+      const L = DR.slice().sort((a, b) => isMine(b) - isMine(a) || !!S.follows[b.id] - !!S.follows[a.id] || (last[b.id] || 0) - (last[a.id] || 0)).slice(0, 18);
+      return `<div class="h-stories" aria-label="Drivers">${L.map(d => `<a class="h-story ${Date.now() - (last[d.id] || 0) < 2 * DAY ? 'new' : ''}" href="${dlink(d)}"><span class="ring">${av(d)}</span><span>${esc(d.street || d.name.split(' ').slice(-1)[0])}</span></a>`).join('')}<a class="h-story all" href="#drivers"><span class="ring"><span class="av">${DR.length}</span></span><span>All drivers</span></a></div>`; },
+    you: () => { const st = standings(), me = BY[S.me], mpos = st.findIndex(t => t.id === me.id) + 1, mr = record(me.id), mruns = driverRuns(me.id), ml = mruns[mruns.length - 1], crew = crewOf(me.id), rv = rivals(me.id)[0];
+      return `<section class="card foryou"><h3><span>${esc(me.name)}</span><a href="${dlink(me)}">Driver file</a></h3><div class="tiles">${tile(mpos ? 'P' + mpos : '–', 'Standings', mpos ? 'of ' + st.length : 'no points yet')}${tile(mr.pts, 'Points')}${tile(mr.wins, 'Wins')}
+        ${tile(ml ? (ml.x.status === 'FIN' ? 'P' + ml.x.pos : 'Out') : '–', 'Last run', ml ? esc(RBY[ml.rec.routeId].name) : 'none yet')}${tile(crew ? esc(crew.tag) : '–', 'Crew', crew ? esc(crew.name) : 'unaffiliated')}${tile(rv ? esc(nm(rv.id).split(' ')[0]) : '–', 'Sees most of', rv ? `${rv.ahead} ahead, ${rv.n - rv.ahead} behind` : '')}</div></section>`; },
+    feed: () => `<section class="card"><h3><span>Latest from the feed</span><a href="#feed">Open the feed</a></h3><a class="h-compose in" href="#write">${acct(actor()).av}<span>Post as ${esc(acct(actor()).name)}</span></a>${allPosts().slice(0, 4).map(p => postHtml(p)).join('')}</section>`,
+    result: () => { const races = allRaces(), last = races[races.length - 1], lr = last && raceOf(last); return lr ? `<section class="card"><h3><span>Latest result</span><a href="#run-${last.k}">Full report</a></h3>${routeSign(RBY[last.routeId], day(last.t) + (lr.conditions !== 'dry' ? ' · ' + COND[lr.conditions].toLowerCase() : ''))}
+      ${podium(lr)}<p style="margin:10px 0">${esc(lr.ending.join(' '))}</p>${last.sample ? '<p class="note">A sample run, so the tables have something in them.</p>' : ''}</section>` : ''; },
+    roads: () => `<section class="card"><h3><span>The roads</span><a href="#roads">All ${RT.length}</a></h3><div class="roadstrip">${[RT[0], RBY.maltijae, RBY.yeongam, RBY.gwangan, RBY.jeju1100].filter(Boolean).map(r => `<a href="#road-${r.id}">${trackSvg(r, {mini: true})}<b>${esc(r.name)}</b><small>${r.km} km</small></a>`).join('')}</div></section>`,
+    night: () => { const me = BY[S.me], night = allNights().filter(n => nightState(n) !== 'Finished').sort((a, b) => a.t - b.t)[0], ent = night ? nightEntries(night) : [];
+      return night ? `<a class="card nextnight" href="#night-${esc(night.id)}"><p class="eyebrow">NEXT RACE NIGHT · ${day(night.t).toUpperCase()}</p><h3 style="margin:4px 0 8px">${esc(night.name)}</h3><div class="roundstrip">${night.rounds.map((r, i) => `<span class="${nightRuns(night)[i] ? 'done' : ''}"><i>${i + 1}</i>${esc(RBY[r.routeId].name)}<small>${COND[r.conditions]}</small></span>`).join('')}</div>
+        <p style="margin-top:10px;font-size:14px">${plural(ent.length, 'entry', 'entries')}. ${ent.includes(me.id) ? esc(me.name) + ' is in.' : esc(me.name) + ' has not entered yet.'}</p></a>` : ''; },
+    notices: () => `<section class="card"><h3><span>Notices</span><a href="#notices">All</a></h3>${allNotices().slice(0, 2).map(noticeHtml).join('')}</section>`,
+    standings: () => { const st = standings(); return `<section class="card"><h3><span>Standings</span><a href="#standings">All</a></h3><table class="tbl"><tbody>${st.slice(0, 6).map((t, i) => `<tr class="${isMine(BY[t.id]) ? 'me' : ''}"><td class="pos">${i + 1}</td><td>${who(BY[t.id], BY[t.id].car.name)}</td><td class="n">${t.pts}</td></tr>`).join('')}</tbody></table></section>`; },
+    trending: () => trendPanel(),
+    crews: () => `<section class="card"><h3><span>Crews</span><a href="#crews">All</a></h3>${crewTable().slice(0, 3).map(x => `<a class="rowlink" href="#crew-${esc(x.c.id)}" style="--cc:${x.c.color}"><span style="display:flex;gap:10px;align-items:center"><span class="cbadge">${esc(x.c.tag)}</span><span><b>${esc(x.c.name)}</b><small>${plural(x.n, 'driver')}</small></span></span><span class="num">${x.pts}</span></a>`).join('')}</section>`,
+    records: () => `<section class="card"><h3><span>Records</span><a href="#records">All</a></h3>${RT.map(r => { const rc = roadRecord(r.id); return rc ? `<a class="rowlink" href="#run-${rc.k}"><span><b>${esc(r.name)}</b><small>${esc(nm(rc.id))}</small></span><span class="num dim">${E.fmtTime(rc.time)}</span></a>` : ''; }).join('') || '<p class="empty">No dry runs yet.</p>'}</section>`
+  };
+  V.home = () => {
+    const c = HED || siteCfg(), ed = !!HED;
+    const sec = k => { const inner = HBUILD[k](); if (!ed) return c.off[k] ? '' : inner;
+      const same = c.order.filter(x => HSEC[x][1] === HSEC[k][1]), i = same.indexOf(k);
+      return `<div class="h-edsec ${c.off[k] ? 'off' : ''}"><div class="h-edtools" role="toolbar" aria-label="${HSEC[k][0]}"><b>${HSEC[k][0]}</b><button type="button" data-hed="up:${k}" ${i ? '' : 'disabled'}>Up</button><button type="button" data-hed="down:${k}" ${i < same.length - 1 ? '' : 'disabled'}>Down</button><button type="button" data-hed="toggle:${k}">${c.off[k] ? 'Show' : 'Hide'}</button></div>${inner || '<p class="empty">Nothing to show here right now.</p>'}</div>`; };
+    const zone = z => c.order.filter(k => HSEC[k][1] === z).map(sec).join('');
+    const bar = c.bar.on && c.bar.text ? `<a class="h-annbar" ${c.bar.link ? `href="${esc(c.bar.link)}"` : ''}>${esc(c.bar.text)}</a>` : '';
+    return (ed ? `<div class="h-edbar" role="region" aria-label="Home page editor"><div><b>Editing the home page</b><span>Move sections with Up and Down, hide what you do not want. Nothing changes until you save.</span></div>
+        <div class="h-row" style="margin:10px 0"><label class="pick" style="padding:6px 10px"><input type="checkbox" id="hb-on" ${c.bar.on ? 'checked' : ''}>Announcement bar</label><input class="inp" id="hb-text" maxlength="120" placeholder="What the bar says" value="${esc(c.bar.text)}" aria-label="Announcement text"><select class="inp" id="hb-link" aria-label="Where the bar leads">${[['', 'No link'], ['#notices', 'Notices'], ['#nights', 'Race nights'], ['#race', 'Race control'], ['#feed', 'Feed'], ['#roads', 'Roads']].map(([v, l]) => `<option value="${v}" ${c.bar.link === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div class="controls" style="margin:0"><button class="btn sm" type="button" data-hed="save">Save the home page</button><button class="btn ghost sm" type="button" data-hed="discard">Discard</button><button class="btn ghost sm" type="button" data-hed="reset">Back to the default</button></div></div>` : '')
+      + bar + `<div class="h-wide">${zone('wide')}</div><div class="h-cols"><div class="h-main">${zone('main')}</div><aside class="h-side">${zone('side')}</aside></div>`
+      + (S.staff && !ed ? '<button class="h-fab" type="button" data-hed="start">Edit the home page</button>' : '');
+  };
+  function hSlide(i) { const b = $('#h-banner'); if (!b) return; const n = $$('.h-slide', b).length; HB = ((i % n) + n) % n;
+    $('.h-slides', b).style.transform = `translateX(${-100 * HB}%)`;
+    $$('.h-slide', b).forEach((s, k) => { s.setAttribute('aria-hidden', k !== HB); const a = $('a.btn', s); if (a) a.tabIndex = k === HB ? 0 : -1; });
+    $$('[data-hslide]', b).forEach((d, k) => k === HB ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')); }
+  function hMount() {
+    clearInterval(HBT); const b = $('#h-banner');
+    if (b) { hSlide(HB); if (!HED && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) HBT = setInterval(() => { if (!b.matches(':hover') && !b.contains(document.activeElement)) hSlide(HB + 1); }, 7000); }
+    if (typeof oceMount === 'function') oceMount();
+  }
+  function useAccount(v) { if (BY[v] && isMine(BY[v])) { S.me = v; S.as = ''; } else if (S.fans.some(f => f.id === v)) S.as = v; else return; save(); render(); toast('Now using ' + acct(actor()).name); }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.ff) HT = '';
+    if ('htag' in d) { HT = d.htag; if (parse()[0] !== 'feed') location.hash = '#feed'; else render(); window.scrollTo(0, 0); }
+    else if (d.hsave) { S.saved[d.hsave] = !S.saved[d.hsave]; save(); render(); toast(S.saved[d.hsave] ? 'Saved' : 'Taken out of your saved posts'); }
+    else if (d.huse) { useAccount(d.huse); if (parse()[0] === 'driver') location.hash = '#write'; }
+    else if (d.hfanrm) { S.fans = S.fans.filter(f => f.id !== d.hfanrm); if (S.as === d.hfanrm) S.as = ''; save(); render(); toast('Account removed. Its posts stay up.'); }
+    else if (d.hslide) hSlide(+d.hslide);
+    else if (d.hctab) { CTAB = d.hctab; render(); }
+    else if (d.hwrite) { WR.where = d.hwrite; location.hash = '#write'; }
+    else if ('hnotice' in d) { WR.where = 'notice'; location.hash = '#write'; }
+    else if (d.hnoticerm) { S.notices = S.notices.filter(n => n.id !== d.hnoticerm); save(); render(); toast('Notice taken down'); }
+    else if (d.hed) { const [act, k] = d.hed.split(':');
+      if (act === 'start') HED = siteCfg();
+      else if (act === 'discard') HED = null;
+      else if (act === 'reset') HED = siteCfg({});
+      else if (act === 'save') { S.site = HED; HED = null; save(); toast('Home page saved'); }
+      else if (HED && act === 'toggle') HED.off[k] = !HED.off[k];
+      else if (HED) { const same = HED.order.filter(x => HSEC[x][1] === HSEC[k][1]), i = same.indexOf(k), j = i + (act === 'up' ? -1 : 1);
+        if (same[j]) { const a = HED.order.indexOf(k), c2 = HED.order.indexOf(same[j]); HED.order[a] = same[j]; HED.order[c2] = k; } }
+      render(); }
+  });
+  document.addEventListener('change', e => { const t = e.target;
+    if (t.id === 'as-sel') useAccount(t.value);
+    else if (t.id === 'h-where') { WR.text = ($('#h-text') || {}).value || ''; WR.where = t.value; render(); }
+    else if (HED && t.id === 'hb-on') { HED.bar.on = t.checked; render(); }
+    else if (HED && t.id === 'hb-link') { HED.bar.link = t.value; render(); }
+  });
+  document.addEventListener('input', e => { const t = e.target;
+    if (t.id === 'h-text') WR.text = t.value; else if (t.id === 'h-title') WR.title = t.value;
+    else if (HED && t.id === 'hb-text') { HED.bar.text = t.value; const a = $('.h-annbar'); if (a) a.textContent = t.value; }
+  });
+  document.addEventListener('submit', e => { const f = e.target;
+    if (f.id === 'h-write') { e.preventDefault(); const v = $('#h-text').value.trim(); if (!v) return;
+      if (WR.where === 'notice' && S.staff) { const ti = ($('#h-title').value || '').trim(); if (!ti) { toast('Give the notice a title'); return; }
+        S.notices.push({id: 'n' + Date.now().toString(36), t: Date.now(), title: ti, text: v}); WR = {where: 'feed', text: '', title: ''}; save(); location.hash = '#notices'; toast('Notice published'); return; }
+      const sp = crewById(WR.where); S.posts.push(Object.assign({id: 'u' + Date.now().toString(36), by: actor(), t: Date.now(), likes: 0, text: v}, sp ? {space: sp.id} : {}));
+      WR = {where: 'feed', text: '', title: ''}; save(); location.hash = sp ? '#crew-' + sp.id : '#feed'; toast('Posted as ' + acct(actor()).name); }
+    else if (f.id === 'h-fan') { e.preventDefault(); const name = $('#hf-name').value.trim(), h = $('#hf-handle').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, ''), st = $('#hf-st');
+      if (!name || h.length < 3) { st.textContent = 'A name, and a handle of at least three letters or numbers.'; return; }
+      if (S.fans.concat(SEED_FANS).some(x => x.handle === h) || DR.some(d => handle(d) === '@' + h)) { st.textContent = 'That handle is taken.'; return; }
+      if (S.fans.length >= 8) { st.textContent = 'Eight spectator accounts is the limit.'; return; }
+      const id = 'f-' + Date.now().toString(36); S.fans.push({id, name, handle: h, bio: $('#hf-bio').value.trim()}); S.as = id; save(); render(); toast('Now using ' + name); }
+  });
+
+  /* =================== the driver editor: every level of a file on one page =================== */
+  const FKINDS = ['launch', 'straight', 'technical', 'drift', 'traffic', 'endurance', 'finish'];
+  const LINKS = [['friends', 'Friends'], ['rivals', 'Rivals'], ['ships', 'Ships'], ['family', 'Family'], ['other', 'Whatever else']];
+  const GOOD_TRAITS = ['rain', 'late_braker'];
+  const CAR_OPTS = {drive: ['', 'FR', 'FF', 'MR', 'RR', 'AWD'], gearbox: ['', 'Manual', 'Sequential', 'Dual clutch', 'Automatic'], aspiration: ['', 'Naturally aspirated', 'Turbo', 'Twin turbo', 'Supercharged']};
+  const OE_JUMP = [['oe-pics', 'Pictures'], ['oe-id', 'Identity'], ['oe-sheet', 'Sheet'], ['oe-focus', 'Specialities'], ['oe-car', 'Car'], ['oe-story', 'History'], ['oe-links', 'Connections'], ['oe-look', 'Profile']];
+  let OE = null, OE_ERR = '';
+  const sgn = v => v > 0 ? '↑' + v : v < 0 ? '↓' + (-v) : '0';
+  const canEdit = d => !!d && (isMine(d) || S.staff);
+  const sheetOf = o => ({cls: +o.cls, skills: Object.assign({}, o.skills), focus: Object.fromEntries(FKINDS.map(k => [k, +((o.focus || {})[k]) || 0])), traits: (o.traits || []).slice().sort(), car: {power: +o.car.power, grip: +o.car.grip, reliability: +o.car.reliability}});
+  const pendingFor = id => S.requests.find(q => q.driver === id && q.status === 'pending');
+  function oeLoad(id) {
+    const d = BY[id], q = pendingFor(id), sh = q ? q.sheet : sheetOf(d);
+    OE = JSON.parse(JSON.stringify({id, name: d.name, hangul: d.hangul || '', street: d.street || '', age: d.age || '', birthday: d.birthday || '', nation: d.nation || '', height: d.height || '', job: d.job || '', plate: d.plate || '',
+      quote: d.quote || '', bio: d.bio || '', status: d.status || '', cls: sh.cls, skills: sh.skills, focus: sh.focus, traits: sh.traits,
+      car: Object.assign({note: '', drive: '', gearbox: '', aspiration: '', output: '', mods: []}, d.car, sh.car), paint: paint(d), accent: hex(d.accent, ''), pin: d.pin || '', song: Object.assign({title: '', artist: ''}, d.song),
+      history: d.history || [], links: Object.assign({friends: [], rivals: [], ships: [], family: [], other: []}, d.links), pic: S.pics[id] || '', cover: Object.assign({src: '', x: 50, y: 50, z: 1}, S.covers[id])}));
+    OE_ERR = '';
+  }
+  const oeStep = (path, v, lo, hi) => `<span class="seg" style="vertical-align:middle"><button type="button" data-oestep="${path}:-1" aria-label="Less" ${v <= lo ? 'disabled' : ''}>▼</button><button type="button" disabled style="min-width:38px;opacity:1" class="num">${lo < 0 ? sgn(v) : v}</button><button type="button" data-oestep="${path}:1" aria-label="More" ${v >= hi ? 'disabled' : ''}>▲</button></span>`;
+  const oeIn = (path, label, v, x, hint) => `<div><label class="eyebrow" for="oe-${path}">${label}</label><input class="inp" id="oe-${path}" data-oe="${path}" value="${esc(v == null ? '' : v)}" ${x || ''}>${hint ? `<small class="dim" style="font-size:12.5px">${hint}</small>` : ''}</div>`;
+  const oeSel = (path, label, v, opts) => `<div><label class="eyebrow" for="oe-${path}">${label}</label><select class="inp" id="oe-${path}" data-oe="${path}">${opts.map(o => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${o ? esc(o) : 'Not set'}</option>`).join('')}</select></div>`;
+  const oeGet = path => path.split('.').reduce((o, k) => o == null ? o : o[k], OE);
+  function oeSet(path, v) { const ks = path.split('.'), last = ks.pop(), o = ks.reduce((x, k) => x[k], OE); o[last] = v; }
+  function sheetDiff(a, b) {
+    const out = [];
+    if (a.cls !== b.cls) out.push(`Class ${ROMAN[a.cls]} to ${ROMAN[b.cls]}`);
+    E.SKILLS.forEach(k => { if (a.skills[k] !== b.skills[k]) out.push(`${E.SKILL_LABEL[k]} ${a.skills[k]} to ${b.skills[k]}`); });
+    FKINDS.forEach(k => { if (a.focus[k] !== b.focus[k]) out.push(`${E.SECTION[k].label} speciality ${sgn(a.focus[k])} to ${sgn(b.focus[k])}`); });
+    ['power', 'grip', 'reliability'].forEach(k => { if (a.car[k] !== b.car[k]) out.push(`Car ${k} ${a.car[k]} to ${b.car[k]}`); });
+    if (a.traits.join() !== b.traits.join()) out.push('Habits: ' + (b.traits.map(t => DATA.TRAIT_LABEL[t] || t).join(', ') || 'none'));
+    return out;
+  }
+  function oeCheck() {
+    const tot = E.SKILLS.reduce((t, k) => t + OE.skills[k], 0), cap = DATA.CAPS[OE.cls] || 30, car = OE.car.power + OE.car.grip + OE.car.reliability, bal = FKINDS.reduce((t, k) => t + OE.focus[k], 0);
+    const cur = BY[OE.id], curTot = E.SKILLS.reduce((t, k) => t + cur.skills[k], 0), curCar = cur.car.power + cur.car.grip + cur.car.reliability;   /* a sheet staff already approved above the limit can stay where it is */
+    if (tot > cap && (tot > curTot || OE.cls !== cur.cls)) return `That is ${tot} skill points. Class ${ROMAN[OE.cls]} allows ${cap}.`;
+    if (car > CARCAP && car > curCar) return `The car adds up to ${car}. The limit is ${CARCAP}.`;
+    if (bal !== 0) return `Specialities have to balance. You are ${bal > 0 ? bal + ' over: take a point off somewhere.' : -bal + ' under: add a point somewhere.'}`;
+    if (OE.traits.length > 2) return 'Two habits at most.';
+    if (!String(OE.car.name || '').trim()) return 'Name the car.';
+    const ships = OE.links.ships.filter(r => String(r.who || '').trim()), age = parseInt(OE.age, 10);
+    if (ships.length) { if (!age) return 'Set an age under Identity first: ships are only for adult characters.'; if (age < 18) return 'Ships are only for adult characters.';
+      const young = ships.map(r => DR.find(x => x.name.toLowerCase() === r.who.trim().toLowerCase())).find(x => x && x.age && parseInt(x.age, 10) < 18); if (young) return `${young.name} is under 18, so that ship cannot be listed.`; }
+    if (OE.age !== '' && (!(age >= 14) || age > 90)) return 'Age should be a number between 14 and 90.';
+    return '';
+  }
+  V.edit = id => {
+    const d = BY[id];
+    if (!d) return '<p class="empty">That driver is not on the list.</p>';
+    if (!canEdit(d)) return `<a class="back" href="${dlink(d)}">Back to ${esc(d.name)}</a><p class="empty">Only ${esc(d.writer)} or staff can edit this file.</p>`;
+    if (!OE || OE.id !== id) oeLoad(id);
+    const o = OE, cap = DATA.CAPS[o.cls] || 30, tot = E.SKILLS.reduce((t, k) => t + o.skills[k], 0), carTot = o.car.power + o.car.grip + o.car.reliability, bal = FKINDS.reduce((t, k) => t + o.focus[k], 0), q = pendingFor(id), mineP = allPosts().filter(p => p.by === id);
+    const rows = (key, cols, add) => `<div class="oe-rows">${oeGet(key).map((r, i) => `<div class="oe-row">${cols.map(([f, ph, x]) => `<input class="inp" data-oe="${key}.${i}.${f}" value="${esc(r[f] || '')}" placeholder="${ph}" aria-label="${ph}" ${x || ''}>`).join('')}<button class="btn ghost sm" type="button" data-oerm="${key}:${i}">Remove</button></div>`).join('')}</div><button class="btn ghost sm" type="button" data-oeadd="${key}">${add}</button>`;
+    return `<a class="back" href="${dlink(d)}">Back to ${esc(d.name)}</a><div class="page-h"><div><h1>Edit ${esc(d.name)}</h1><p>Everything on the file. Words and pictures are yours to change; the numbers that decide races go to staff first.</p></div></div>
+    <nav class="oe-jump" aria-label="Parts of the file">${OE_JUMP.map(([k, l]) => `<button type="button" data-oejump="${k}">${l}</button>`).join('')}</nav>
+    <form id="oc-edit" data-id="${esc(id)}" class="oe">
+    <section class="card" id="oe-pics"><h3>Pictures</h3><div class="oe-pics"><div><p class="eyebrow">PROFILE PICTURE</p><div class="oe-picrow">${o.pic ? `<span class="av pic xl"><img src="${o.pic}" alt=""></span>` : av(Object.assign({}, d, {paint: o.paint}), 'xl')}
+          <div><label class="btn ghost sm oe-file">${o.pic ? 'Upload a new one' : 'Upload a picture'}<input type="file" data-oefile="pic" accept="image/png,image/jpeg,image/webp"></label>${o.pic ? ' <button class="btn ghost sm" type="button" data-oeclear="pic">Remove</button>' : ''}<p class="dim" style="font-size:12.5px;margin-top:6px">Cropped to a square and shrunk to 256 pixels.</p></div></div></div>
+        <div><p class="eyebrow">COVER: THE CAR, OR A NIGHT OUT</p><div class="oe-crop" style="--hc:${hex(o.accent, o.paint[0])}">${o.cover.src ? `<img id="oe-cov" src="${o.cover.src}" alt="" style="object-position:${o.cover.x}% ${o.cover.y}%;transform:scale(${o.cover.z});transform-origin:${o.cover.x}% ${o.cover.y}%">` : '<span>No cover yet</span>'}</div>
+          <div class="controls" style="margin:8px 0"><label class="btn ghost sm oe-file">${o.cover.src ? 'Upload a new one' : 'Upload a cover'}<input type="file" data-oefile="cover" accept="image/png,image/jpeg,image/webp"></label>${o.cover.src ? '<button class="btn ghost sm" type="button" data-oeclear="cover">Remove</button><button class="btn ghost sm" type="button" data-oeclear="frame">Reset framing</button>' : ''}</div>
+          ${o.cover.src ? `<div class="h-row">${[['z', 'Zoom', 1, 3, .05], ['x', 'Left to right', 0, 100, 1], ['y', 'Top to bottom', 0, 100, 1]].map(([k, l, lo, hi, st]) => `<div><label class="eyebrow" for="oe-cover.${k}">${l.toUpperCase()}</label><input type="range" id="oe-cover.${k}" data-oe="cover.${k}" min="${lo}" max="${hi}" step="${st}" value="${o.cover[k]}"></div>`).join('')}</div>` : ''}</div></div>
+      <p class="note" style="margin-top:10px">A wide picture works best for the cover. Pictures are shrunk and kept in this browser only.</p></section>
+    <section class="card" id="oe-id"><h3>Identity</h3><div class="oe-grid">
+      ${oeIn('name', 'NAME', o.name, S.staff ? 'maxlength="50" required' : 'disabled', S.staff ? '' : 'Staff change names.')}${oeIn('hangul', 'NAME IN HANGUL', o.hangul, 'maxlength="20"')}${oeIn('street', 'STREET NAME', o.street, 'maxlength="40"')}
+      ${oeIn('age', 'AGE', o.age, 'inputmode="numeric" maxlength="2"')}${oeIn('birthday', 'BIRTHDAY', o.birthday, 'maxlength="5" placeholder="07-21"', 'Month and day.')}${oeIn('nation', 'FROM', o.nation, 'maxlength="40" placeholder="Seoul, or Melbourne"')}
+      ${oeIn('height', 'HEIGHT', o.height, 'maxlength="12" placeholder="178 cm"')}${oeIn('plate', 'NUMBER PLATE', o.plate, 'maxlength="12"')}${oeIn('job', 'OCCUPATION', o.job, 'maxlength="90"')}</div>
+      ${oeIn('status', 'STATUS LINE', o.status, 'maxlength="80" placeholder="Out of town until Friday"', 'One short line under the name.')}${oeIn('quote', 'QUOTE', o.quote, 'maxlength="120"')}
+      <label class="eyebrow" for="oe-bio">ABOUT</label><textarea id="oe-bio" data-oe="bio" rows="5" maxlength="900">${esc(o.bio)}</textarea></section>
+    <section class="card" id="oe-sheet"><h3><span>Sheet</span><span class="num ${tot > cap ? 'red' : 'dim'}" style="font-size:14px">skill points ${tot} / ${cap}</span></h3>
+      ${q ? '<p class="note" style="margin-bottom:10px">A change to these numbers is waiting for staff. What you see here is what you asked for; races still use the approved sheet.</p>' : ''}
+      <div class="controls" style="margin:0 0 8px"><span class="eyebrow">CLASS</span><div class="seg">${[1, 2, 3, 4].map(c => `<button type="button" data-oecls="${c}" class="${o.cls === c ? 'on' : ''}">${ROMAN[c]}</button>`).join('')}</div><span class="dim" style="font-size:13px">A higher class is steadier from run to run and allows more points.</span></div>
+      ${E.SKILLS.map(k => `<div class="sk" style="grid-template-columns:150px 1fr auto"><span>${E.SKILL_LABEL[k]}</span><i>${[1, 2, 3, 4, 5].map(n => `<u class="${n <= o.skills[k] ? 'f' : ''}"></u>`).join('')}</i>${oeStep('skills.' + k, o.skills[k], 0, 5)}</div>`).join('')}
+      <p class="eyebrow" style="margin-top:12px">HABITS ON THE ROAD · UP TO TWO</p><div class="oe-habits"><div><small class="dim">Strengths</small>${GOOD_TRAITS.map(t => `<label class="pick"><input type="checkbox" data-oetrait="${t}" ${o.traits.includes(t) ? 'checked' : ''}>${esc(DATA.TRAIT_LABEL[t])}</label>`).join('')}</div>
+        <div><small class="dim">Weaknesses</small>${DATA.TRAITS.filter(t => !GOOD_TRAITS.includes(t)).map(t => `<label class="pick neg"><input type="checkbox" data-oetrait="${t}" ${o.traits.includes(t) ? 'checked' : ''}>${esc(DATA.TRAIT_LABEL[t])}</label>`).join('')}</div></div></section>
+    <section class="card" id="oe-focus"><h3><span>Specialities</span><span class="num ${bal ? 'red' : 'dim'}" style="font-size:14px">${bal > 0 ? bal + ' over' : bal < 0 ? -bal + ' under' : 'balanced'}</span></h3>
+      <p class="dim" style="font-size:14px;margin-bottom:10px">The detailed layer under the eight skills. Move up to two points onto the kinds of section this driver lives for, and take the same number off the ones they do not. It has to add up to zero, so nobody gets quicker overall: they get more particular.</p>
+      ${FKINDS.map(k => `<div class="sk oe-fk" style="grid-template-columns:150px 1fr auto"><span>${E.SECTION[k].label}</span><i class="oe-bal">${[-2, -1, 1, 2].map(n => `<u class="${(n < 0 && o.focus[k] <= n) ? 'd' : (n > 0 && o.focus[k] >= n) ? 'f' : ''}"></u>`).join('')}</i>${oeStep('focus.' + k, o.focus[k], -2, 2)}</div>`).join('')}
+      <p class="note" style="margin-top:10px">Each point is worth about a tenth of a skill level on that kind of section.</p></section>
+    <section class="card" id="oe-car"><h3><span>The car</span><span class="num ${carTot > CARCAP ? 'red' : 'dim'}" style="font-size:14px">car points ${carTot} / ${CARCAP}</span></h3><div class="oe-grid">${oeIn('car.name', 'MAKE AND MODEL', o.car.name, 'maxlength="60" required')}${oeIn('car.note', 'LOOKS', o.car.note, 'maxlength="90" placeholder="Colour, kit, wheels"')}${oeIn('car.output', 'POWER FIGURE', o.car.output, 'maxlength="24" placeholder="340 hp"')}
+        ${oeSel('car.drive', 'DRIVEN WHEELS', o.car.drive, CAR_OPTS.drive)}${oeSel('car.gearbox', 'GEARBOX', o.car.gearbox, CAR_OPTS.gearbox)}${oeSel('car.aspiration', 'ENGINE', o.car.aspiration, CAR_OPTS.aspiration)}</div>
+      <div class="controls" style="margin:6px 0 10px">${['power', 'grip', 'reliability'].map(k => `<span style="font-size:14px">${k[0].toUpperCase() + k.slice(1)} ${oeStep('car.' + k, o.car[k], 1, 5)}</span>`).join('')}</div>
+      <div class="controls" style="margin:0 0 10px"><span style="font-size:14px"><label for="oe-paint.0">Body colour</label> <input type="color" id="oe-paint.0" data-oe="paint.0" value="${hex(o.paint[0], '#22252b')}"></span><span style="font-size:14px"><label for="oe-paint.1">Lettering</label> <input type="color" id="oe-paint.1" data-oe="paint.1" value="${hex(o.paint[1], '#ece8df')}"></span><span class="dim" style="font-size:13px">The colour of this driver’s badge and their dot on the map.</span></div>
+      <p class="eyebrow">WHAT HAS BEEN DONE TO IT</p>${rows('car.mods', [['part', 'Part', 'maxlength="40"'], ['note', 'What and why', 'maxlength="120"']], 'Add a part')}</section>
+    <section class="card" id="oe-story"><h3>History</h3><p class="dim" style="font-size:14px;margin-bottom:10px">The years that made them, oldest first. Shown as a timeline on the file.</p>${rows('history', [['when', 'When', 'maxlength="14"'], ['what', 'What happened', 'maxlength="220"']], 'Add a line')}</section>
+    <section class="card" id="oe-links"><h3>Connections</h3><p class="dim" style="font-size:14px;margin-bottom:10px">Leave a tab empty and it shows as open on the file, so other writers know they can ask.</p>
+      ${LINKS.map(([k, l]) => `<details class="oe-link" ${o.links[k].length ? 'open' : ''}><summary>${l} <span class="dim">· ${o.links[k].length || 'open'}</span></summary>${rows('links.' + k, [['who', 'Who', 'maxlength="50" list="oe-names"'], ['note', 'What is between them', 'maxlength="160"']], 'Add to ' + l.toLowerCase())}</details>`).join('')}
+      <datalist id="oe-names">${DR.filter(x => x.id !== id).map(x => `<option value="${esc(x.name)}">`).join('')}</datalist></section>
+    <section class="card" id="oe-look"><h3>Profile</h3><div class="oe-grid"><div><label class="eyebrow" for="oe-accent">HEADER COLOUR</label><div class="controls" style="margin:0"><input type="color" id="oe-accent" data-oe="accent" value="${hex(o.accent, hex(o.paint[0], '#22252b'))}">${o.accent ? '<button class="btn ghost sm" type="button" data-oeclear="accent">Use the body colour</button>' : ''}</div></div>
+        <div><label class="eyebrow" for="oe-pin">PINNED POST</label><select class="inp" id="oe-pin" data-oe="pin"><option value="">Nothing pinned</option>${mineP.map(p => `<option value="${esc(p.id)}" ${o.pin === p.id ? 'selected' : ''}>${esc(p.text.slice(0, 48))}</option>`).join('')}</select></div></div>
+      <div class="oe-grid">${oeIn('song.title', 'THEME SONG', o.song.title, 'maxlength="60" placeholder="Title"')}${oeIn('song.artist', 'BY', o.song.artist, 'maxlength="60" placeholder="Artist"', 'Title and artist only.')}</div></section>
+    <div class="oe-save"><span class="red" id="oe-st" role="status">${esc(OE_ERR)}</span><a class="btn ghost" href="${dlink(d)}" data-oeleave>Discard</a><button class="btn" type="submit">Save the file</button></div></form>`;
+  };
+  function oceMount() { if (OE && parse()[0] !== 'edit') OE = null; }
+  function shrinkPic(file, max, square, cb) {
+    const r = new FileReader(); r.onerror = () => cb('');
+    r.onload = () => { const im = new Image(); im.onerror = () => cb('');
+      im.onload = () => { let w = im.width, h = im.height, sx = 0, sy = 0, sw = w, sh = h;
+        if (square) { const m = Math.min(w, h); sx = (w - m) / 2; sy = (h - m) / 2; sw = sh = m; w = h = Math.min(max, m); } else { const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k); }
+        const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, w, h); cb(c.toDataURL('image/jpeg', .8)); };
+      im.src = r.result; };
+    r.readAsDataURL(file);
+  }
+  function applySheet(id, sh) { const e = S.edits[id] || (S.edits[id] = {}); e.cls = sh.cls; e.skills = sh.skills; e.focus = sh.focus; e.traits = sh.traits; e.car = Object.assign({}, e.car, sh.car); }
+  function oeSave() {
+    const id = OE.id, d = BY[id], o = OE; OE_ERR = oeCheck(); if (OE_ERR) { render(); const s = $('#oe-st'); if (s) s.scrollIntoView({block: 'center'}); return; }
+    const clean = L => L.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, String(v || '').trim()]))).filter(r => Object.values(r).some(Boolean));
+    const e = S.edits[id] || (S.edits[id] = {}), old = {pic: S.pics[id], cover: S.covers[id], edits: JSON.stringify(e)};
+    Object.assign(e, {hangul: o.hangul.trim(), street: o.street.trim(), age: o.age === '' ? '' : parseInt(o.age, 10), birthday: o.birthday.trim(), nation: o.nation.trim(), height: o.height.trim(), job: o.job.trim(), plate: o.plate.trim(), quote: o.quote.trim(), bio: o.bio.trim(),
+      status: o.status.trim(), accent: hex(o.accent, ''), pin: o.pin, song: {title: o.song.title.trim(), artist: o.song.artist.trim()}, history: clean(o.history), paint: [hex(o.paint[0], '#22252b'), hex(o.paint[1], '#ece8df')],
+      links: Object.fromEntries(LINKS.map(([k]) => [k, clean(o.links[k])]))});
+    if (S.staff && o.name.trim()) e.name = o.name.trim();
+    e.car = Object.assign({}, e.car, {name: o.car.name.trim(), note: o.car.note.trim(), output: o.car.output.trim(), drive: o.car.drive, gearbox: o.car.gearbox, aspiration: o.car.aspiration, mods: clean(o.car.mods)});
+    const now = sheetOf(d), want = sheetOf(o), diff = sheetDiff(now, want); let msg = 'File saved';
+    S.requests = S.requests.filter(q => !(q.driver === id && q.status === 'pending'));
+    if (diff.length) { if (S.staff) { applySheet(id, want); msg = 'File saved, sheet updated'; } else { S.requests.push({id: 'q' + Date.now().toString(36), driver: id, by: ME_WRITER, t: Date.now(), sheet: want, status: 'pending'}); msg = 'File saved. The sheet changes are waiting for staff.'; } }
+    if (o.pic) S.pics[id] = o.pic; else delete S.pics[id];
+    if (o.cover.src) S.covers[id] = {src: o.cover.src, x: +o.cover.x, y: +o.cover.y, z: +o.cover.z}; else delete S.covers[id];
+    try { localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch (err) { if (old.pic) S.pics[id] = old.pic; else delete S.pics[id]; if (old.cover) S.covers[id] = old.cover; else delete S.covers[id]; S.edits[id] = JSON.parse(old.edits);
+      OE_ERR = 'This browser has no room left for those pictures. Try smaller ones, or remove one.'; render(); return; }
+    Object.keys(cache).forEach(k => delete cache[k]); reindex(); OE = null; location.hash = dlink(BY[id]); toast(msg);
+  }
+
+  /* what the editor adds to a driver file */
+  const factsExtra = d => `${d.age ? `<dt>AGE</dt><dd>${esc(d.age)}</dd>` : ''}${d.birthday ? `<dt>BIRTHDAY</dt><dd>${esc(d.birthday)}</dd>` : ''}${d.nation ? `<dt>FROM</dt><dd>${esc(d.nation)}</dd>` : ''}${d.height ? `<dt>HEIGHT</dt><dd>${esc(d.height)}</dd>` : ''}${d.song && d.song.title ? `<dt>THEME SONG</dt><dd>${esc(d.song.title)}${d.song.artist ? ` <span class="dim">by ${esc(d.song.artist)}</span>` : ''}</dd>` : ''}`;
+  function storyTab(d) {
+    const L = d.links || {}, H = d.history || [], c = d.car || {}, f = d.focus || {}, spec = [c.drive, c.gearbox, c.aspiration, c.output].filter(Boolean), fk = FKINDS.filter(k => f[k]);
+    const person = r0 => { const r = Object.assign({}, r0, {who: r0.who || 'Someone'}), x = DR.find(y => y.name.toLowerCase() === String(r.who).toLowerCase()); return `<div class="h-link">${x ? who(x, r.note || '') : `<span class="who"><span class="av" style="background:var(--raised);color:var(--dim)">${esc(String(r.who)[0] || '?').toUpperCase()}</span><span><b>${esc(r.who)}</b><small>${esc(r.note || '')}</small></span></span>`}</div>`; };
+    return `<div class="grid g2"><div class="grid" style="align-content:start"><section class="card"><h3>History</h3>${H.length ? `<ol class="h-time">${H.map(r => `<li><b>${esc(r.when)}</b><span>${esc(r.what)}</span></li>`).join('')}</ol>` : `<p class="empty">Nothing written yet.</p>`}</section>
+        <section class="card"><h3>Under the bonnet</h3>${spec.length ? `<p>${spec.map(esc).join(' · ')}</p>` : ''}${(c.mods || []).length ? `<dl class="kv" style="margin-top:8px">${c.mods.map(m => `<dt>${esc(m.part).toUpperCase()}</dt><dd>${esc(m.note)}</dd>`).join('')}</dl>` : ''}${!spec.length && !(c.mods || []).length ? '<p class="empty">No spec sheet yet.</p>' : ''}
+          ${fk.length ? `<p class="eyebrow" style="margin-top:12px">SPECIALITIES</p><p style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${fk.sort((a, b) => f[b] - f[a]).map(k => `<span class="tag ${f[k] < 0 ? 'r' : ''}">${E.SECTION[k].label} ${sgn(f[k])}</span>`).join('')}</p>` : ''}</section></div>
+      <section class="card" style="align-self:start"><h3>Connections</h3>${LINKS.map(([k, l]) => `<div class="h-linkgrp"><p class="eyebrow">${l.toUpperCase()}</p>${(L[k] || []).length ? L[k].map(person).join('') : '<p class="dim" style="font-size:14px">Open.</p>'}</div>`).join('')}</section></div>`;
+  }
+  /* staff queue for sheet changes, shown under My OCs */
+  const garagePage = V.garage;
+  V.garage = () => { const L = S.requests.filter(q => q.status === 'pending' && BY[q.driver]), done = S.requests.filter(q => q.status !== 'pending' && BY[q.driver]).slice(-4).reverse();
+    return garagePage() + (L.length || done.length ? `<section class="card" style="margin-top:14px;max-width:820px"><h3><span>Sheet changes</span><span class="num dim" style="font-size:14px">${L.length} waiting</span></h3>
+      ${L.map(q => `<div class="h-req"><div><b>${esc(BY[q.driver].name)}</b> <span class="dim">asked by ${esc(q.by)} · ${ago(q.t)} ago</span><p style="font-size:14px;margin-top:4px">${sheetDiff(sheetOf(BY[q.driver]), q.sheet).map(esc).join(' · ') || 'No difference from the approved sheet any more.'}</p></div>
+        <div class="controls" style="margin:0">${S.staff ? `<button class="btn sm" type="button" data-oereq="approve:${esc(q.id)}">Approve</button><button class="btn sm red" type="button" data-oereq="decline:${esc(q.id)}">Decline</button>` : '<span class="tag s">IN REVIEW</span>'}</div></div>`).join('')}
+      ${done.map(q => `<div class="h-req"><div><b>${esc(BY[q.driver].name)}</b> <span class="dim">${ago(q.t)} ago</span></div><span class="tag ${q.status === 'approved' ? '' : 'r'}">${q.status.toUpperCase()}</span></div>`).join('')}
+      ${S.staff ? '' : '<p class="note" style="margin-top:8px">Turn on Staff view under You to approve these in this preview.</p>'}</section>` : ''); };
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.oereq) { const [act, qid] = d.oereq.split(':'), q = S.requests.find(x => x.id === qid); if (!q || !S.staff) return;
+      q.status = act === 'approve' ? 'approved' : 'declined'; q.t = Date.now(); if (act === 'approve') applySheet(q.driver, q.sheet);
+      Object.keys(cache).forEach(k => delete cache[k]); save(); reindex(); render(); toast(act === 'approve' ? 'Sheet updated' : 'Change declined'); return; }
+    if (!OE) return;
+    if (d.oejump) { const el = document.getElementById(d.oejump); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    else if (d.oestep) { const [path, dv] = d.oestep.split(':'); oeSet(path, oeGet(path) + (+dv)); OE_ERR = ''; render(); }
+    else if (d.oecls) { OE.cls = +d.oecls; render(); }
+    else if (d.oeadd) { const L = oeGet(d.oeadd); if (L.length < 12) L.push({}); render(); const r = $$(`[data-oe^="${d.oeadd}.${L.length - 1}."]`)[0]; if (r) r.focus(); }
+    else if (d.oerm) { const [key, i] = d.oerm.split(':'); oeGet(key).splice(+i, 1); render(); }
+    else if (d.oeclear) { if (d.oeclear === 'pic') OE.pic = ''; else if (d.oeclear === 'cover') OE.cover = {src: '', x: 50, y: 50, z: 1}; else if (d.oeclear === 'frame') Object.assign(OE.cover, {x: 50, y: 50, z: 1}); else if (d.oeclear === 'accent') OE.accent = ''; render(); }
+  });
+  document.addEventListener('input', e => { const t = e.target; if (!OE || !t.dataset || !t.dataset.oe) return;
+    const path = t.dataset.oe; oeSet(path, t.type === 'range' ? +t.value : t.value);
+    if (path.startsWith('cover.')) { const im = $('#oe-cov'); if (im) { im.style.objectPosition = `${OE.cover.x}% ${OE.cover.y}%`; im.style.transform = `scale(${OE.cover.z})`; im.style.transformOrigin = `${OE.cover.x}% ${OE.cover.y}%`; } }
+  });
+  document.addEventListener('change', e => { const t = e.target; if (!OE || !t.dataset) return;
+    if (t.dataset.oetrait) { const k = t.dataset.oetrait; OE.traits = OE.traits.filter(x => x !== k); if (t.checked) { if (OE.traits.length >= 2) { t.checked = false; toast('Two habits at most'); return; } OE.traits.push(k); } }
+    else if (t.dataset.oefile && t.files && t.files[0]) { const kind = t.dataset.oefile, f = t.files[0];
+      if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { toast('Use a png, jpg or webp picture'); return; }
+      shrinkPic(f, kind === 'pic' ? 256 : 1100, kind === 'pic', url => { if (!OE) return; if (!url) { toast('That picture could not be read'); return; } if (kind === 'pic') OE.pic = url; else OE.cover = {src: url, x: 50, y: 50, z: 1}; render(); }); }
+    else if (t.dataset.oe === 'accent' || (t.dataset.oe || '').startsWith('paint.')) render();
+  });
+  document.addEventListener('submit', e => { if (e.target.id === 'oc-edit') { e.preventDefault(); if (OE) oeSave(); } });
+
   /* =================== shell =================== */
-  const NAV = [['home', '01', 'Home'], ['race', '02', 'Race'], ['drivers', '03', 'Drivers'], ['standings', '04', 'Standings'], ['feed', '05', 'Feed'], ['messages', '06', 'Messages'], ['garage', '07', 'My OCs']];
+  const NAV = [['home', '01', 'Home'], ['feed', '02', 'Feed'], ['drivers', '03', 'Drivers'], ['race', '04', 'Race'], ['standings', '05', 'Standings'], ['notices', '06', 'Notices'], ['me', '07', 'You']];
   /* the second layer: what lives under each sign */
-  const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], garage: [['garage', 'My OCs'], ['about', 'How it works']]};
-  const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['messages', '']};
+  const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], feed: [['feed', 'Feed'], ['write', 'Write a post'], ['saved', 'Saved']], me: [['me', 'You'], ['garage', 'My OCs'], ['messages', 'Messages'], ['members', 'Members'], ['about', 'How it works']]};
+  const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['me', 'messages'], edit: ['me', 'garage'], p: ['feed', ''], u: ['feed', '']};
   function parse() {
     const h = (location.hash || '#home').slice(1), i = h.indexOf('-'), pre = i > 0 ? h.slice(0, i) : '';
     if (PRE[pre]) return [pre === 'dm' ? 'messages' : pre, h.slice(i + 1), PRE[pre][0], PRE[pre][1]];
@@ -2412,11 +2920,14 @@ body.edlock{overflow:hidden}
   }
   function render() {
     const [page, arg, top, sub] = parse(), mine = DR.filter(isMine), pend = S.staff ? S.apps.filter(a => a.status === 'pending').length : 0;
-    $('#signs').innerHTML = NAV.map(([k, no, l]) => `<a class="sign ${k === top ? 'on' : ''}" href="#${k}" ${k === top ? 'aria-current="page"' : ''}><i>${no}</i>${l}${k === 'garage' && pend ? `<span class="cnt">${pend}</span>` : ''}</a>`).join('');
-    $('#as').innerHTML = `<a href="#search">Search</a><a href="#about">How it works</a><span class="pair"><label for="skin-sel">Look</label><select id="skin-sel">${SKINS.map(([k, l]) => `<option value="${k}" ${k === S.skin ? 'selected' : ''}>${l}</option>`).join('')}</select></span><span class="pair"><label for="me-sel">Driving as</label><select id="me-sel">${mine.map(d => `<option value="${esc(d.id)}" ${d.id === S.me ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></span>`;
+    const me0 = acct(actor()), unread = 0;
+    $('#signs').innerHTML = NAV.map(([k, no, l]) => `<a class="sign ${k === top ? 'on' : ''}" href="#${k}" ${k === top ? 'aria-current="page"' : ''}><i>${no}</i>${l}${k === 'me' && pend ? `<span class="cnt">${pend}</span>` : ''}</a>`).join('');
+    $('#as').innerHTML = `<a href="#search">Search</a><a href="#messages">Messages</a><a class="h-who" href="#me" title="Using ${esc(me0.name)}">${me0.av}<span>${esc(me0.name)}</span></a>`;
+    $('#tabbar').innerHTML = TABBAR.map(([k, l, ic]) => `<a href="#${k}" class="${(page === 'write' ? k === 'write' : k === top) ? 'on' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${l}</span></a>`).join('');
+    document.body.classList.toggle('h-home', page === 'home');
     $('#view').innerHTML = (SUB[top] ? `<nav class="subnav" aria-label="In this section">${SUB[top].map(([k, l]) => `<a href="#${k}" class="${k === sub ? 'on' : ''}" ${k === sub ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>` : '') + V[page](arg);
     const m = $('#msgs'); if (m) m.scrollTop = m.scrollHeight;
-    mapMount(); edMount();
+    mapMount(); edMount(); hMount();
   }
   let lastHash = '';
   function onHash() { if (location.hash !== lastHash) { lastHash = location.hash; if (parse()[0] !== 'race') park(); render(); window.scrollTo(0, 0); } }
@@ -2435,7 +2946,7 @@ body.edlock{overflow:hidden}
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'skin-sel') { S.skin = t.value; document.documentElement.dataset.skin = S.skin; save(); render(); }
-    else if (t.id === 'me-sel') { S.me = t.value; save(); render(); toast('Now driving as ' + BY[S.me].name); }
+    else if (t.id === 'me-sel') { S.me = t.value; S.as = ''; save(); render(); toast('Now driving as ' + BY[S.me].name); }
     else if (t.id === 'win-sel') { setup().winner = t.value; save(); }
     else if (t.dataset.pick) { const su = setup(), id = t.dataset.pick; if (t.checked) { if (su.ids.length >= 12) { t.checked = false; toast('Twelve is the most a road will take'); return; } su.ids.push(id); } else su.ids = su.ids.filter(x => x !== id); save(); render(); }
     else if (t.dataset.trait && FORM) { const k = t.dataset.trait; if (t.checked) { if (FORM.traits.length >= 2) { t.checked = false; toast('Two at most'); return; } FORM.traits.push(k); } else FORM.traits = FORM.traits.filter(x => x !== k); }
@@ -2468,8 +2979,8 @@ body.edlock{overflow:hidden}
   });
   document.addEventListener('submit', e => {
     e.preventDefault(); const f = e.target;
-    if (f.id === 'compose') { const v = $('#post-text').value.trim(); if (!v) return; S.posts.push({id: 'u' + Date.now().toString(36), by: S.me, t: Date.now(), likes: 0, text: v}); save(); render(); toast('Posted as ' + BY[S.me].name); }
-    else if (f.dataset.replyform) { const id = f.dataset.replyform, v = f.querySelector('input').value.trim(); if (!v) return; (S.replies[id] || (S.replies[id] = [])).push({by: S.me, t: Date.now(), text: v}); save(); render(); }
+    if (f.id === 'compose') { const v = $('#post-text').value.trim(); if (!v) return; S.posts.push({id: 'u' + Date.now().toString(36), by: actor(), t: Date.now(), likes: 0, text: v}); save(); render(); toast('Posted as ' + acct(actor()).name); }
+    else if (f.dataset.replyform) { const id = f.dataset.replyform, v = f.querySelector('input').value.trim(); if (!v) return; (S.replies[id] || (S.replies[id] = [])).push({by: actor(), t: Date.now(), text: v}); save(); render(); }
     else if (f.id === 'dm-form') { const v = $('#dm-text').value.trim(), k = tkey(S.me, f.dataset.peer); if (!v) return; (S.dms[k] || (S.dms[k] = [])).push({from: S.me, t: Date.now(), text: v}); save(); render(); const n = $('#dm-text'); if (n) n.focus(); }
     else if (f.id === 'reserve') { const fc = $('#res-fc').value.trim(), g = $('#res-group').value.trim(), hit = faceList().find(x => norm(x.fc) === norm(fc)); if (!fc) return;
       if (hit) { $('#res-st').textContent = `${hit.fc} is already ${hit.oc ? 'the face of ' + hit.oc.name : 'held'}.`; return; } S.reserves.push({fc, group: g, t: Date.now()}); save(); render(); toast(fc + ' is reserved for you'); }
