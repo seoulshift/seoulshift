@@ -2,7 +2,7 @@
 <html lang="en" data-skin="underground">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seoul Shift race night</title>
 <meta name="claude:search" content="A preview site for a Seoul street racing roleplay. Race control with qualifying, driver approach and changing weather; races shown as moving dots on a track map with live timing; a five-tab race report with section times and charts; race nights made of several rounds; fifteen roads including ten real roads around South Korea; a track creator with freehand drawing, tracing over a picture, scenery, closed circuits and a test bench; circuits can be raced over several laps; pages for each road, records, crews, head-to-head comparison, driver files, standings, an in-character feed, messages, a faceclaim registry and a driver application form. Four looks: underground, expressway, karting and grand prix.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -607,11 +607,11 @@ body.edlock{overflow:hidden}
 .oe input[type=range]{width:100%;accent-color:var(--accent)}
 @media (max-width:900px){.h-cols{grid-template-columns:minmax(0,1fr)}.oe-pics{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:800px){
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--gantry);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--gantry);border-top:1px solid var(--line);padding:8px 4px calc(18px + env(safe-area-inset-bottom))}
   .tabbar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--dim);font-size:11px;padding:4px 0}
   .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .tabbar a.on{color:var(--accent)}
-  body{padding-bottom:64px}.h-fab{bottom:78px}.oe-save{bottom:74px}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}.h-fab{bottom:calc(98px + env(safe-area-inset-bottom))}.oe-save{bottom:calc(94px + env(safe-area-inset-bottom))}
   .h-slide{grid-template-columns:minmax(0,1fr);padding:22px 18px 44px;min-height:0}.h-slide-a{display:none}
   .h-who span:last-child{display:none}.h-who{padding:3px}
   .h-ahero-in{padding:20px 16px 18px;gap:14px}.av.xl{width:76px;height:76px;font-size:30px}
@@ -626,6 +626,33 @@ body.edlock{overflow:hidden}
 
 body.net [data-staff]{display:none}
 .n-acct{margin-top:4px}.n-perms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:10px}
+
+/* ---------- social: three apps ---------- */
+.s-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.s-tab{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer;font:700 16px/1 var(--head);letter-spacing:.03em;color:var(--dim)}
+.s-tab:hover{color:var(--ink)}
+.s-tab.on{color:#fff;border-color:transparent;background:var(--accent)}
+.s-tab.s-ig.on{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}.s-tab.s-tw.on{background:#1d9bf0}.s-tab.s-tt.on{background:#111;box-shadow:-2px 0 0 #25f4ee,2px 0 0 #fe2c55}
+.s-plat{margin-left:auto;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.s-feed .post.s-ig,.s-feed .post.s-tt,.post.s-ig,.post.s-tt{display:block;padding:14px 0}
+.s-ig-h{display:flex;gap:10px;align-items:center;margin-bottom:10px}.s-ig-h a{text-decoration:none}.s-ig-h small{display:block;color:var(--dim);font-size:12.5px}
+.s-ig-pic{aspect-ratio:1/1;max-width:520px;border-radius:var(--r-sm);overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 75%,#fff),color-mix(in srgb,var(--pc) 70%,#000));color:#fff;text-align:center}
+.s-ig-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.s-ig-pic span{font:800 clamp(22px,4.6vw,34px)/1.1 var(--head);padding:24px;text-shadow:0 2px 14px #0008;overflow-wrap:anywhere}
+.s-ig-b{max-width:520px;margin-top:8px}.s-ig-b>p{margin:6px 0 2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.s-tt-v{position:relative;aspect-ratio:9/14;max-width:300px;border-radius:14px;overflow:hidden;background:linear-gradient(170deg,color-mix(in srgb,var(--pc) 60%,#000),#050506 85%);color:#fff}
+.s-tt-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-tt-v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000000c8)}
+.s-tt-v .s-plat{position:absolute;top:10px;right:12px;z-index:2;color:#ffffffc0}
+.s-tt-o{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 14px 14px}
+.s-tt-who{display:flex;gap:8px;align-items:center;margin-bottom:6px}.s-tt-who a{color:#fff;text-decoration:none}.s-tt-who .av{width:30px;height:30px;font-size:12px}
+.s-tt-o p{margin:0 0 4px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere;color:#fff}.s-tt-o .htag{color:#fff;font-weight:700}
+.s-tt-o small{display:block;font-size:12.5px;color:#ffffffc8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-tt-b{max-width:300px;margin-top:8px}.s-tt-b .post-a{margin-top:6px}
+.s-ttgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.s-ttgrid .post{border:0;padding:0}
+.s-tw-pic{max-width:520px;border-radius:var(--r-sm);overflow:hidden;margin:4px 0 8px}.s-tw-pic img{width:100%;display:block}
+.s-thumb{width:54px;height:54px;object-fit:cover;border-radius:var(--r-sm)}
+.h-side .rowlink>span:only-child{text-align:left;flex:1 1 0}
 
 </style>
 </head>
@@ -1328,7 +1355,7 @@ body.net [data-staff]{display:none}
   /* ---- what this viewer has done, kept in this browser only ---- */
   let S = {me: 'kwon-do-yun', staff: false, follows: {}, likes: {}, posts: [], replies: {}, dms: {}, races: [], reserves: [], apps: [], edits: {}, setup: null, nights: [], nightRuns: {}, entries: {}, crews: [], crewMoves: {}, speed: 1, tracks: [], draft: null, fans: [], as: '', pics: {}, covers: {}, saved: {}, notices: [], site: null, requests: []};
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* storage can be missing: the page still works */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(NET && NET.on ? Object.assign({}, S, {pics: {}, covers: {}}) : S)); } catch (e) { /* same */ } if (NET && NET.on) netSave(); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(NET && NET.on ? Object.assign({}, S, {pics: {}, covers: {}, posts: S.posts.map(p => p.img ? Object.assign({}, p, {img: ''}) : p)}) : S)); } catch (e) { /* same */ } if (NET && NET.on) netSave(); };
 
   let DR = [], BY = {};
   function reindex() {
@@ -1643,7 +1670,7 @@ body.net [data-staff]{display:none}
     NET.shadow = {}; I.forEach(x => NET.shadow[x.c + '|' + x.id] = canon(x.data));
     if (S.as && !S.fans.some(f => f.id === S.as)) S.as = '';
     Object.keys(cache).forEach(k => delete cache[k]); syncTracks(); reindex();
-    try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, {pics: {}, covers: {}}))); } catch (e) { /* the page still works */ }
+    try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, {pics: {}, covers: {}, posts: S.posts.map(p => p.img ? Object.assign({}, p, {img: ''}) : p)}))); } catch (e) { /* the page still works */ }
   }
   function netSave() {
     if (!NET.on || !NET.ready) return;
@@ -2641,12 +2668,14 @@ body.net [data-staff]{display:none}
   syncTracks();
 
   /* =================== the social layer: accounts, post cards, home sections, notices, you =================== */
-  const TABBAR = [['home', 'Home', '<path d="M4 11l8-7 8 7v9H4z"/>'], ['feed', 'Feed', '<path d="M4 6h16M4 12h16M4 18h10"/>'], ['write', 'Post', '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>'],
+  const TABBAR = [['home', 'Home', '<path d="M4 11l8-7 8 7v9H4z"/>'], ['feed', 'Social', '<path d="M4 6h16M4 12h16M4 18h10"/>'], ['write', 'Post', '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>'],
     ['race', 'Race', '<path d="M6 21V4h11l-2 4 2 4H6"/>'], ['me', 'You', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
   const SEED_FANS = [{id: 'f-hanriver', name: 'Han River Lookout', handle: 'hanriverlookout', bio: 'On the footbridge with a thermos most Saturdays.', sample: true},
     {id: 'f-plates', name: 'Plate Spotter', handle: 'platespotter', bio: 'Writing down number plates so you do not have to.', sample: true}];
   const SEED_FANPOSTS = [
     {id: 'hf1', by: 'f-hanriver', t: T0 - 5 * HOUR, likes: 61, sample: true, text: 'Counted eleven cars off the Bugak start tonight and all eleven came back down. Good night for it. #bugak #racenight'},
+    {id: 'hs1', by: 'seorin-hale', sns: 'ig', t: T0 - 20 * HOUR, likes: 412, sample: true, place: 'Seongsu', text: 'Wrap day. Guess the colour. #bubblegum'},
+    {id: 'hs2', by: 'f-hanriver', sns: 'tt', t: T0 - 9 * HOUR, likes: 1930, sample: true, sound: 'original sound, footbridge at 2 a.m.', text: 'POV: you hear them before you see them #racenight #seoul'},
     {id: 'hf2', by: 'f-plates', t: T0 - 30 * HOUR, likes: 88, sample: true, text: 'Black 1M outside a kimbap place at 3 a.m. Paid in coins, left without a word. #chilbeon'}];
   const SEED_NOTICES = [
     {id: 'sn1', t: T0 - 2 * DAY, sample: true, title: 'Saturday Three: entries are open', text: 'Three rounds, one entry list. Enter your driver from the race night page before the first round goes.', link: '#nights'},
@@ -2667,17 +2696,30 @@ body.net [data-staff]{display:none}
   }
   const tagsOf = p => (String(p.text || '').match(/#[\p{L}\p{N}_]{2,30}/gu) || []).map(t => t.slice(1).toLowerCase());
   let HT = '';
+  const PLAT = {tw: 'Twitter', ig: 'Instagram', tt: 'TikTok'}, platOf = p => PLAT[p.sns] ? p.sns : 'tw';
+  let SP = 'all';
+  const shadeOf = a => a.d ? paint(a.d)[0] : '#3b4252';
   function postHtml(p, full) {
     const a = acct(p.by); if (!a) return '';
-    const rs = repliesOf(p.id), liked = !!S.likes[p.id], saved = !!S.saved[p.id], sp = p.space && crewById(p.space), shown = full ? rs : rs.slice(-2);
-    const text = esc(p.text).replace(/(^|\s)#([\p{L}\p{N}_]{2,30})/gu, (m, s, t) => `${s}<button type="button" class="htag" data-htag="${t.toLowerCase()}">#${t}</button>`);
-    return `<article class="post ${p.by === 'racenight' ? 'rn' : ''}" data-post="${esc(p.id)}">${a.href ? `<a href="${a.href}" tabindex="-1" aria-hidden="true">${a.av}</a>` : a.av}<div>
-      <div class="post-h">${a.href ? `<a href="${a.href}"><b>${esc(a.name)}</b></a>` : `<b>${esc(a.name)}</b>`}<small>${esc(a.sub)} · ${sp ? `<a href="#crew-${esc(sp.id)}">${esc(sp.name)}</a> · ` : ''}<a href="#p-${esc(p.id)}">${ago(p.t)}</a></small>${p.sample ? '<span class="tag s">sample</span>' : ''}</div>
-      <p>${text}</p>
-      <div class="post-a"><button type="button" class="${liked ? 'on' : ''}" data-like="${esc(p.id)}" aria-pressed="${liked}">${liked ? 'Liked' : 'Like'} · ${(p.likes || 0) + (liked ? 1 : 0)}</button>
-        <button type="button" data-replyto="${esc(p.id)}">Reply · ${rs.length}</button><button type="button" class="${saved ? 'on' : ''}" data-hsave="${esc(p.id)}" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>${p.run ? `<a href="#run-${esc(p.run)}">Result sheet</a>` : ''}</div>
-      ${rs.length ? `<div class="replies">${rs.length > shown.length ? `<a class="dim" href="#p-${esc(p.id)}" style="font-size:13px">See all ${rs.length} replies</a>` : ''}${shown.map(r => { const x = acct(r.by); return x ? `<div class="reply"><b>${esc(x.name)}</b>${esc(r.text)}</div>` : ''; }).join('')}</div>` : ''}
-      <form class="replybox" data-replyform="${esc(p.id)}" ${full ? '' : 'hidden'}><input class="inp" id="reply-${esc(p.id)}" maxlength="240" placeholder="Reply as ${esc(acct(actor()).name)}" aria-label="Your reply"><button class="btn sm" type="submit">Reply</button></form></div></article>`;
+    const rs = repliesOf(p.id), liked = !!S.likes[p.id], saved = !!S.saved[p.id], sp = p.space && crewById(p.space), shown = full ? rs : rs.slice(-2), pl = platOf(p), likes = (p.likes || 0) + (liked ? 1 : 0);
+    const text = esc(p.text).replace(/(^|\s)#([\p{L}\p{N}_]{2,30})/gu, (m, s0, t) => `${s0}<button type="button" class="htag" data-htag="${t.toLowerCase()}">#${t}</button>`);
+    const name = a.href ? `<a href="${a.href}"><b>${esc(a.name)}</b></a>` : `<b>${esc(a.name)}</b>`, avatar = a.href ? `<a href="${a.href}" tabindex="-1" aria-hidden="true">${a.av}</a>` : a.av, hd = String(a.sub).split(' · ')[0];
+    const acts = `<div class="post-a"><button type="button" class="${liked ? 'on' : ''}" data-like="${esc(p.id)}" aria-pressed="${liked}">${liked ? 'Liked' : 'Like'} · ${likes}</button>
+        <button type="button" data-replyto="${esc(p.id)}">${pl === 'tw' ? 'Reply' : 'Comment'} · ${rs.length}</button><button type="button" class="${saved ? 'on' : ''}" data-hsave="${esc(p.id)}" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>${p.run ? `<a href="#run-${esc(p.run)}">Result sheet</a>` : ''}</div>`;
+    const repl = `${rs.length ? `<div class="replies">${rs.length > shown.length ? `<a class="dim" href="#p-${esc(p.id)}" style="font-size:13px">See all ${rs.length} ${pl === 'tw' ? 'replies' : 'comments'}</a>` : ''}${shown.map(r => { const x = acct(r.by); return x ? `<div class="reply"><b>${esc(x.name)}</b>${esc(r.text)}</div>` : ''; }).join('')}</div>` : ''}
+      <form class="replybox" data-replyform="${esc(p.id)}" ${full ? '' : 'hidden'}><input class="inp" id="reply-${esc(p.id)}" maxlength="240" placeholder="${pl === 'tw' ? 'Reply' : 'Comment'} as ${esc(acct(actor()).name)}" aria-label="Your reply"><button class="btn sm" type="submit">${pl === 'tw' ? 'Reply' : 'Comment'}</button></form>`;
+    const when = `<a href="#p-${esc(p.id)}">${ago(p.t)}</a>`, tags = `${p.sample ? '<span class="tag s">sample</span>' : ''}`;
+    const pic = p.img ? `<img src="${p.img}" alt="" loading="lazy">` : '';
+    if (pl === 'ig') return `<article class="post s-ig" data-post="${esc(p.id)}"><div class="s-ig-h">${avatar}<div>${name}<small>${esc(hd)}${p.place ? ' · ' + esc(p.place) : ''}</small></div><span class="s-plat">Instagram</span></div>
+      <div class="s-ig-pic" style="--pc:${shadeOf(a)}">${pic || `<span>${esc(p.text.split('\n')[0].slice(0, 70))}</span>`}</div>
+      <div class="s-ig-b">${acts}<p><b>${esc(hd.replace(/^@/, ''))}</b> ${text}</p><small class="dim">${when}</small>${tags}${repl}</div></article>`;
+    if (pl === 'tt') return `<article class="post s-tt" data-post="${esc(p.id)}"><div class="s-tt-v" style="--pc:${shadeOf(a)}">${pic}<span class="s-plat">TikTok</span>
+        <div class="s-tt-o"><div class="s-tt-who">${avatar}${name}</div><p>${text}</p>${p.sound ? `<small>♪ ${esc(p.sound)}</small>` : ''}</div></div>
+      <div class="s-tt-b"><small class="dim">${esc(hd)} · ${when}</small>${tags}${acts}${repl}</div></article>`;
+    return `<article class="post ${p.by === 'racenight' ? 'rn' : ''}" data-post="${esc(p.id)}">${avatar}<div>
+      <div class="post-h">${name}<small>${esc(a.sub)} · ${sp ? `<a href="#crew-${esc(sp.id)}">${esc(sp.name)}</a> · ` : ''}${when}</small>${tags}</div>
+      <p>${text}</p>${p.img ? `<div class="s-tw-pic">${pic}</div>` : ''}
+      ${acts}${repl}</div></article>`;
   }
   const asSelect = () => `<select class="inp" id="as-sel" aria-label="Account you are using" style="width:auto;max-width:100%">${DR.filter(isMine).map(d => `<option value="${esc(d.id)}" ${actor() === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}${S.fans.map(f => `<option value="${esc(f.id)}" ${actor() === f.id ? 'selected' : ''}>${esc(f.name)} (spectator)</option>`).join('')}</select>`;
   function trendPanel() {
@@ -2692,12 +2734,13 @@ body.net [data-staff]{display:none}
   const followPanel = () => `<section class="card"><h3>Worth following</h3><div class="grid" style="gap:10px">${standings().slice(0, 7).map(t => BY[t.id]).filter(d => d && d.id !== S.me).slice(0, 5).map(d => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">${who(d, followers(d).toLocaleString('en-GB') + ' followers')}<button class="btn sm ${S.follows[d.id] ? 'ghost' : ''}" type="button" data-follow="${esc(d.id)}">${S.follows[d.id] ? 'Following' : 'Follow'}</button></div>`).join('')}</div></section>`;
 
   V.feed = () => {
-    const me = acct(actor()), all = allPosts();
+    const me = acct(actor()), all = allPosts().filter(p => SP === 'all' || platOf(p) === SP);
     const L = HT ? all.filter(p => tagsOf(p).includes(HT)) : all.filter(p => FF === 'all' || (FF === 'following' ? (S.follows[p.by] || p.by === actor() || p.by === S.me) : FF === 'fans' ? /^f-/.test(p.by) : p.by === 'racenight'));
-    return `<div class="page-h"><div><h1>Feed</h1><p>Drivers post in character, spectators post from the kerb, and race night posts itself after every run.</p></div><div class="h-using"><span class="eyebrow">USING</span>${asSelect()}</div></div>
-    <div class="h-cols"><div class="h-main"><a class="card h-compose" href="#write">${me.av}<span>Post as ${esc(me.name)}</span></a>
+    return `<div class="page-h"><div><h1>Social</h1><p>Three apps, one city. Drivers and spectators post in character; race night posts its results on Twitter after every run.</p></div><div class="h-using"><span class="eyebrow">USING</span>${asSelect()}</div></div>
+    <div class="s-tabs" role="tablist">${[['all', 'All'], ['ig', 'Instagram'], ['tw', 'Twitter'], ['tt', 'TikTok']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${SP === k}" class="s-tab s-${k} ${SP === k ? 'on' : ''}" data-hplat="${k}">${l}</button>`).join('')}</div>
+    <div class="h-cols"><div class="h-main"><a class="card h-compose" href="#write">${me.av}<span>Post${SP === 'all' ? '' : ' on ' + PLAT[SP]} as ${esc(me.name)}</span></a>
       <div class="seg sm chips">${[['all', 'Everyone'], ['following', 'Following'], ['fans', 'Spectators'], ['rn', 'Race night']].map(([k, l]) => `<button type="button" data-ff="${k}" class="${!HT && FF === k ? 'on' : ''}">${l}</button>`).join('')}${HT ? `<button type="button" class="on" data-htag="">#${esc(HT)} · show everything</button>` : ''}</div>
-      <section class="card">${L.map(p => postHtml(p)).join('') || '<p class="empty">Nothing here yet. Follow a few drivers from their pages.</p>'}</section></div>
+      <section class="${SP === 'tt' ? 's-ttgrid' : 'card s-feed'}">${L.map(p => postHtml(p)).join('') || `<p class="empty">Nothing here yet.${SP === 'all' ? ' Follow a few drivers from their pages.' : ' Be the first on ' + PLAT[SP] + '.'}</p>`}</section></div>
       <aside class="h-side">${trendPanel()}${tagPanel()}${followPanel()}<p class="note">Preview: what you post, like, save and follow is kept in this browser. Nobody else sees it yet.</p></aside></div>`;
   };
   V.p = id => { const p = allPosts().find(x => x.id === id); return `<a class="back" href="#feed">Back to the feed</a>${p ? `<section class="card" style="max-width:720px;margin-top:12px">${postHtml(p, true)}</section>` : '<p class="empty">That post is not here any more.</p>'}`; };
@@ -2711,15 +2754,19 @@ body.net [data-staff]{display:none}
   };
 
   /* ---- write a post ---- */
-  let WR = {where: 'feed', text: '', title: ''};
+  let WR = {where: 'feed', text: '', title: '', sns: 'tw', img: '', sound: '', place: ''};
+  const wrReset = () => { WR = {where: 'feed', text: '', title: '', sns: WR.sns, img: '', sound: '', place: ''}; };
   V.write = () => {
-    const me = acct(actor()), crews = allCrews();
-    return `<div class="page-h"><div><h1>Write a post</h1><p>Posts go to the feed, or into a crew’s community page.</p></div></div>
+    const me = acct(actor()), crews = allCrews(), notice = WR.where === 'notice' && S.staff;
+    return `<div class="page-h"><div><h1>Write a post</h1><p>Pick the app, then say it. Posts can also go into a crew’s community page.</p></div></div>
     <section class="card" style="max-width:720px"><form class="compose" id="h-write">
       <div class="h-row"><div><label class="eyebrow" for="as-sel">POST AS</label>${asSelect()}</div>
         <div><label class="eyebrow" for="h-where">WHERE</label><select class="inp" id="h-where"><option value="feed">The feed</option>${crews.map(c => `<option value="${esc(c.id)}" ${WR.where === c.id ? 'selected' : ''}>${esc(c.name)} community</option>`).join('')}${S.staff ? `<option value="notice" ${WR.where === 'notice' ? 'selected' : ''}>A notice from race control</option>` : ''}</select></div></div>
+      ${notice ? '' : `<p class="eyebrow">APP</p><div class="s-tabs" style="margin:0 0 6px">${Object.entries(PLAT).map(([k, l]) => `<button type="button" class="s-tab s-${k} ${WR.sns === k ? 'on' : ''}" data-hsns="${k}" aria-pressed="${WR.sns === k}">${l}</button>`).join('')}</div>
+        <div class="h-row"><div><p class="eyebrow">${WR.sns === 'tt' ? 'COVER PICTURE' : 'PICTURE'}${WR.sns === 'ig' ? '' : ' · OPTIONAL'}</p><div class="controls" style="margin:0">${WR.img ? `<img class="s-thumb" src="${WR.img}" alt="">` : ''}<label class="btn ghost sm oe-file">${WR.img ? 'Change it' : 'Add a picture'}<input type="file" id="h-img" accept="image/png,image/jpeg,image/webp"></label>${WR.img ? '<button class="btn ghost sm" type="button" data-himgrm>Remove</button>' : ''}</div></div>
+          ${WR.sns === 'tt' ? `<div><label class="eyebrow" for="h-sound">SOUND</label><input class="inp" id="h-sound" maxlength="70" placeholder="Song title and artist, or original sound" value="${esc(WR.sound)}"></div>` : WR.sns === 'ig' ? `<div><label class="eyebrow" for="h-place">LOCATION · OPTIONAL</label><input class="inp" id="h-place" maxlength="40" placeholder="Seongsu" value="${esc(WR.place)}"></div>` : ''}</div>`}
       ${WR.where === 'notice' && S.staff ? `<label class="eyebrow" for="h-title">NOTICE TITLE</label><input class="inp" id="h-title" maxlength="90" value="${esc(WR.title)}">` : ''}
-      <label class="eyebrow" for="h-text">${WR.where === 'notice' && S.staff ? 'NOTICE' : 'POST'}</label><textarea id="h-text" rows="5" maxlength="600" placeholder="${WR.where === 'notice' && S.staff ? 'What does everyone need to know?' : 'What is ' + esc(me.name.split(' ').slice(-1)[0]) + ' saying tonight?'}">${esc(WR.text)}</textarea>
+      <label class="eyebrow" for="h-text">${notice ? 'NOTICE' : WR.sns === 'tw' ? 'TWEET' : 'CAPTION'}</label><textarea id="h-text" rows="5" maxlength="600" placeholder="${WR.where === 'notice' && S.staff ? 'What does everyone need to know?' : 'What is ' + esc(me.name.split(' ').slice(-1)[0]) + ' saying tonight?'}">${esc(WR.text)}</textarea>
       <div class="compose-row"><span class="dim" style="font-size:13px">A # in front of a word makes it a hashtag.</span><button class="btn" type="submit">${WR.where === 'notice' && S.staff ? 'Publish the notice' : 'Post'}</button></div></form></section>`;
   };
 
@@ -2842,6 +2889,9 @@ body.net [data-staff]{display:none}
     else if (d.huse) { useAccount(d.huse); if (parse()[0] === 'driver') location.hash = '#write'; }
     else if (d.hfanrm) { S.fans = S.fans.filter(f => f.id !== d.hfanrm); if (S.as === d.hfanrm) S.as = ''; save(); render(); toast('Account removed. Its posts stay up.'); }
     else if (d.hslide) hSlide(+d.hslide);
+    else if (d.hplat) { SP = d.hplat; if (PLAT[SP]) WR.sns = SP; render(); }
+    else if (d.hsns) { WR.text = ($('#h-text') || {}).value || WR.text; WR.sns = d.hsns; render(); }
+    else if ('himgrm' in d) { WR.img = ''; render(); }
     else if (d.hctab) { CTAB = d.hctab; render(); }
     else if (d.hwrite) { WR.where = d.hwrite; location.hash = '#write'; }
     else if ('hnotice' in d) { WR.where = 'notice'; location.hash = '#write'; }
@@ -2858,20 +2908,23 @@ body.net [data-staff]{display:none}
   });
   document.addEventListener('change', e => { const t = e.target;
     if (t.id === 'as-sel') useAccount(t.value);
+    else if (t.id === 'h-img' && t.files && t.files[0]) { const f = t.files[0]; if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { toast('Use a png, jpg or webp picture'); return; }
+      shrinkPic(f, 720, false, url => { if (!url) { toast('That picture could not be read'); return; } WR.img = url; render(); }); }
     else if (t.id === 'h-where') { WR.text = ($('#h-text') || {}).value || ''; WR.where = t.value; render(); }
     else if (HED && t.id === 'hb-on') { HED.bar.on = t.checked; render(); }
     else if (HED && t.id === 'hb-link') { HED.bar.link = t.value; render(); }
   });
   document.addEventListener('input', e => { const t = e.target;
-    if (t.id === 'h-text') WR.text = t.value; else if (t.id === 'h-title') WR.title = t.value;
+    if (t.id === 'h-text') WR.text = t.value; else if (t.id === 'h-title') WR.title = t.value; else if (t.id === 'h-sound') WR.sound = t.value; else if (t.id === 'h-place') WR.place = t.value;
     else if (HED && t.id === 'hb-text') { HED.bar.text = t.value; const a = $('.h-annbar'); if (a) a.textContent = t.value; }
   });
   document.addEventListener('submit', e => { const f = e.target;
-    if (f.id === 'h-write') { e.preventDefault(); const v = $('#h-text').value.trim(); if (!v) return;
+    if (f.id === 'h-write') { e.preventDefault(); const v = $('#h-text').value.trim(); if (!v) { toast('Write something first'); return; }
       if (WR.where === 'notice' && S.staff) { const ti = ($('#h-title').value || '').trim(); if (!ti) { toast('Give the notice a title'); return; }
-        S.notices.push({id: 'n' + Date.now().toString(36), t: Date.now(), title: ti, text: v}); WR = {where: 'feed', text: '', title: ''}; save(); location.hash = '#notices'; toast('Notice published'); return; }
-      const sp = crewById(WR.where); S.posts.push(Object.assign({id: 'u' + Date.now().toString(36), by: actor(), t: Date.now(), likes: 0, text: v}, sp ? {space: sp.id} : {}));
-      WR = {where: 'feed', text: '', title: ''}; save(); location.hash = sp ? '#crew-' + sp.id : '#feed'; toast('Posted as ' + acct(actor()).name); }
+        S.notices.push({id: 'n' + Date.now().toString(36), t: Date.now(), title: ti, text: v}); wrReset(); save(); location.hash = '#notices'; toast('Notice published'); return; }
+      if (WR.sns === 'ig' && !WR.img) { toast('Instagram posts need a picture'); return; }
+      const sp = crewById(WR.where); S.posts.push(Object.assign({id: 'u' + Date.now().toString(36), by: actor(), t: Date.now(), likes: 0, text: v, sns: WR.sns}, sp ? {space: sp.id} : {}, WR.img ? {img: WR.img} : {}, WR.sns === 'tt' && WR.sound.trim() ? {sound: WR.sound.trim()} : {}, WR.sns === 'ig' && WR.place.trim() ? {place: WR.place.trim()} : {}));
+      SP = 'all'; wrReset(); save(); location.hash = sp ? '#crew-' + sp.id : '#feed'; toast('Posted as ' + acct(actor()).name); }
     else if (f.id === 'h-fan') { e.preventDefault(); const name = $('#hf-name').value.trim(), h = $('#hf-handle').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, ''), st = $('#hf-st');
       if (!name || h.length < 3) { st.textContent = 'A name, and a handle of at least three letters or numbers.'; return; }
       if (S.fans.concat(SEED_FANS).some(x => x.handle === h) || DR.some(d => handle(d) === '@' + h)) { st.textContent = 'That handle is taken.'; return; }
@@ -3119,9 +3172,9 @@ body.net [data-staff]{display:none}
   }
 
   /* =================== shell =================== */
-  const NAV = [['home', '01', 'Home'], ['feed', '02', 'Feed'], ['drivers', '03', 'Drivers'], ['race', '04', 'Race'], ['standings', '05', 'Standings'], ['notices', '06', 'Notices'], ['me', '07', 'You']];
+  const NAV = [['home', '01', 'Home'], ['feed', '02', 'Social'], ['drivers', '03', 'Drivers'], ['race', '04', 'Race'], ['standings', '05', 'Standings'], ['notices', '06', 'Notices'], ['me', '07', 'You']];
   /* the second layer: what lives under each sign */
-  const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], feed: [['feed', 'Feed'], ['write', 'Write a post'], ['saved', 'Saved']], me: [['me', 'You'], ['garage', 'My OCs'], ['messages', 'Messages'], ['members', 'Members'], ['about', 'How it works']]};
+  const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], feed: [['feed', 'Social'], ['write', 'Write a post'], ['saved', 'Saved']], me: [['me', 'You'], ['garage', 'My OCs'], ['messages', 'Messages'], ['members', 'Members'], ['about', 'How it works']]};
   const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['me', 'messages'], m: ['me', 'members'], edit: ['me', 'garage'], p: ['feed', ''], u: ['feed', '']};
   function parse() {
     const h = (location.hash || '#home').slice(1), i = h.indexOf('-'), pre = i > 0 ? h.slice(0, i) : '';
