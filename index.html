@@ -654,6 +654,25 @@ body.net [data-staff]{display:none}
 .s-thumb{width:54px;height:54px;object-fit:cover;border-radius:var(--r-sm)}
 .h-side .rowlink>span:only-child{text-align:left;flex:1 1 0}
 
+/* ---------- vehicles ---------- */
+.vbars{display:grid;gap:9px}
+.vbar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.vbar span small{display:block;color:var(--dim);font-size:12px;line-height:1.25}
+.vbar i{display:block;height:8px;border-radius:4px;background:var(--row);overflow:hidden}
+.vbar i u{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.vbar b{font:600 14px var(--mono);text-align:right}.vbar b small{color:var(--dim);font-weight:400}
+.vbar.two{margin-bottom:8px}.vbar.two i{height:14px;background:none;display:grid;gap:2px}.vbar.two i u{height:6px}.vbar.two i u.w{background:var(--info,#4aa3ff)}
+.vpart{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--row)}.vpart:last-child{border-bottom:0}
+.vpart small{display:block;color:var(--dim);font-size:12.5px}
+.vpips{display:flex;gap:4px;align-items:center;flex:none}.vpips u{width:16px;height:6px;border-radius:3px;background:var(--row)}.vpips u.f{background:var(--accent)}.vpips em{font:600 12px var(--mono);font-style:normal;margin-left:6px;min-width:52px;text-align:right;text-transform:uppercase}
+.vtbl th .vsort{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-transform:inherit;letter-spacing:inherit}.vtbl th .vsort.on{color:var(--accent)}.vtbl th .vsort:hover{color:var(--ink)}
+.vtbl td.n,.vtbl th.n{white-space:nowrap}
+.vb-cta{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;border:1px dashed var(--line);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:12px}
+.vb-parts{display:grid;gap:8px;margin:6px 0 12px}
+.vb-part{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.vb-part small{display:block;color:var(--dim);font-size:12.5px}
+.vb-out{border-top:1px solid var(--row);padding-top:12px}.vb-out .tiles{margin-bottom:12px}
+@media (max-width:800px){.vbar{grid-template-columns:minmax(0,112px) minmax(0,1fr) 38px}}
+
 </style>
 </head>
 <body>
@@ -717,13 +736,60 @@ body.net [data-staff]{display:none}
   const APPROACH = {push: {p: .12, risk: 2.4, wear: 1.55, label: 'Push'}, steady: {p: 0, risk: 1, wear: 1, label: 'Steady'}, save: {p: -.07, risk: .5, wear: .6, label: 'Save the car'}};
 
   const FOCUS_STEP = .12;
+
+  /* ---------- vehicles ----------
+     A car with a build (real power and weight, driven wheels, tyres, eight parts in four tiers) is turned into seven numbers on the
+     same 1 to 5 scale as everything else. A car without one keeps the short sheet (power, grip, reliability) and races exactly as before. */
+  const PARTS = {engine: 'Engine', induction: 'Induction', cooling: 'Cooling', gearbox: 'Gearbox', suspension: 'Suspension', brakes: 'Brakes', weight: 'Weight reduction', aero: 'Aero'};
+  const PART_NOTE = {engine: 'More power, a little less reliable', induction: 'Turbo or intake work: power for reliability', cooling: 'Buys the reliability back', gearbox: 'Quicker off the line and out of corners',
+    suspension: 'Cornering, traction and stability', brakes: 'Later braking, less wear', weight: 'Helps everything, costs a little toughness', aero: 'Cornering and stability for a little top speed'};
+  const TIERS = ['Stock', 'Street', 'Sport', 'Race'];
+  const TYRES = {allweather: {label: 'All-weather', dry: -.15, wet: 1, wear: .95, cost: 0}, street: {label: 'Street', dry: 0, wet: .9, wear: 1, cost: 0},
+    sport: {label: 'Sport', dry: .35, wet: .84, wear: 1.1, cost: 1}, semi: {label: 'Semi-slick', dry: .7, wet: .68, wear: 1.25, cost: 2}};
+  const DRIVES = {FR: 'Front engine, rear drive', FF: 'Front engine, front drive', MR: 'Mid engine, rear drive', RR: 'Rear engine, rear drive', AWD: 'All-wheel drive'};
+  const BUILD_CAP = {1: 5, 2: 8, 3: 11, 4: 14}, PW_GUIDE = {1: 230, 2: 300, 3: 380, 4: 480};
+  const STATS = ['accel', 'top', 'brake', 'corner', 'traction', 'stable', 'tough'];
+  const STAT_LABEL = {accel: 'Acceleration', top: 'Top speed', brake: 'Braking', corner: 'Cornering', traction: 'Traction', stable: 'Stability', tough: 'Reliability'};
+  const CS = {launch: {accel: .5, traction: .5}, straight: {top: .7, accel: .3}, technical: {corner: .5, brake: .35, stable: .15}, drift: {corner: .35, traction: .25, accel: .2, stable: .2},
+    traffic: {brake: .4, accel: .3, stable: .3}, endurance: {tough: .6, stable: .2, top: .2}, finish: {top: .45, accel: .35, traction: .2}};
+  const statCache = new WeakMap();
+  const buildCost = b => b ? Object.keys(PARTS).reduce((t, k) => t + clamp((b.parts || {})[k] | 0, 0, 3), 0) + (TYRES[b.tyre] || TYRES.street).cost : 0;
+  function carStats(car) {
+    const b = car && car.build; if (!b || !(b.hp > 0) || !(b.kg > 0)) return null;
+    if (statCache.has(b)) return statCache.get(b);
+    const t = k => clamp((b.parts || {})[k] | 0, 0, 3), ty = TYRES[b.tyre] || TYRES.street, dr = DRIVES[b.drive] ? b.drive : 'FR';
+    const hp = b.hp * (1 + .06 * t('engine') + .07 * t('induction')), kg = b.kg * (1 - .03 * t('weight')), pw = hp / kg * 1000, light = (1350 - kg) / 1000;
+    const dv = (o, f) => o[dr] == null ? (f || 0) : o[dr], c = v => clamp(v, .5, 5.5);
+    const st = {
+      accel: c(1.6 + (pw - 50) / 90 + .12 * t('gearbox') + dv({AWD: .2})),
+      top: c(1.5 + (hp - 100) / 90 - .08 * t('aero') + .05 * t('gearbox')),
+      brake: c(2.5 + .42 * t('brakes') + light * .7 + ty.dry * .6),
+      corner: c(2.5 + .3 * t('suspension') + .2 * t('aero') + ty.dry + light * .8 + dv({MR: .2, FF: -.15})),
+      traction: c(2.7 + ty.dry * .8 + .1 * t('suspension') + dv({AWD: .7, RR: .3, MR: .2, FF: -.1}) - Math.max(0, (pw - 280) / 350) * (dr === 'AWD' ? .3 : 1)),
+      stable: c(2.8 + .25 * t('aero') + .2 * t('suspension') + dv({FF: .2, AWD: .3, MR: -.1, RR: -.2})),
+      tough: c(4.1 - .3 * t('engine') - .35 * t('induction') + .35 * t('cooling') - .1 * t('weight')),
+      hp: Math.round(hp), kg: Math.round(kg), pw: Math.round(pw), tyre: ty, drive: dr, cost: buildCost(b), wearF: ty.wear * Math.sqrt(kg / 1350) * (1 - .04 * t('brakes'))};
+    statCache.set(b, st); return st;
+  }
+  /* what the short sheet looks like in the seven numbers, for showing only */
+  const carView = car => carStats(car) || (c => ({accel: c.power, top: c.power, brake: c.grip, corner: c.grip, traction: c.grip, stable: (c.grip + c.reliability) / 2, tough: c.reliability, short: true}))({power: (car && car.power) || 3, grip: (car && car.grip) || 3, reliability: (car && car.reliability) || 3});
+  function carLevel(d, type, cond) {
+    const st = carStats(d.car); if (!st) return carMix(d, SECTION[type].car);
+    const w = CS[type], wet = cond === 'wet'; let s = 0;
+    for (const k in w) { let v = st[k]; if (wet && (k === 'brake' || k === 'corner' || k === 'traction')) v = v * st.tyre.wet + (k === 'traction' && st.drive === 'AWD' ? .3 : 0); s += v * w[k]; }
+    if (type === 'drift') s += st.drive === 'FF' ? -.25 : st.drive === 'AWD' ? 0 : .2;
+    return clamp(s, .5, 5.5);
+  }
+  const carRel = d => { const st = carStats(d.car); return st ? st.tough : ((d.car && d.car.reliability) || 3); };
+  const carWear = d => { const st = carStats(d.car); return st ? st.wearF : 1; };
+  const carTop = d => { const st = carStats(d.car); return st ? st.top : ((d.car && d.car.power) || 3); };
   function skillMix(d, w) { let s = 0; for (const k in w) s += (d.skills[k] || 0) * w[k]; return s; }
   function carMix(d, w) { let s = 0, t = 0; for (const k in w) { s += ((d.car && d.car[k]) || 3) * w[k]; t += w[k]; } return t ? s / t : 3; }
 
   /* A driver's level on one section, on the 0 to 5 skill scale, before luck. */
   function level(d, sec, cond) {
     const S = SECTION[sec.type];
-    let p = skillMix(d, S.w) * .78 + carMix(d, S.car) * .22;
+    let p = skillMix(d, S.w) * .78 + carLevel(d, sec.type, cond) * .22;
     const tr = d.traits || [];
     if (cond === 'wet') {
       if (sec.type !== 'straight' && sec.type !== 'launch') p = p * .86 + ((d.skills.handling + d.skills.reflexes) / 2) * .14;
@@ -773,7 +839,7 @@ body.net [data-staff]{display:none}
         const A = APPROACH[appr[x.id]] || APPROACH.steady;
         let p = level(x.d, sec, cond) + x.form + A.p;
         if (S.tow && i > 0 && x.cum - before[i - 1].cum < .9) { p += .22 + .05 * (x.d.skills.tactics || 0); x.towed = true; } else x.towed = false;
-        const limit = 3.2 + ((x.d.car && x.d.car.reliability) || 3) * .35;
+        const limit = 3.2 + carRel(x.d) * .35;
         if (x.wear > limit) {
           p -= (x.wear - limit) * .28;
           if (!x.faded) { x.faded = true; ev.push({k: 'fade', id: x.id, w: 3}); }
@@ -787,11 +853,11 @@ body.net [data-staff]{display:none}
           else { const loss = big ? 3 + r() * 3 : .8 + r() * 2.2; t += loss; x.lost += loss; ev.push({k: big ? 'bigmistake' : 'mistake', id: x.id, loss, w: big ? 6 : 2}); }
         }
         if (!x.out && sec.type === 'endurance' && x.id !== shield) {
-          const pf = .01 * (6 - ((x.d.car && x.d.car.reliability) || 3)) * (1 + (2.5 - (x.d.skills.mechanical || 0)) * .3);
+          const pf = .01 * (6 - carRel(x.d)) * (1 + (2.5 - (x.d.skills.mechanical || 0)) * .3);
           if (r() < clamp(pf, .002, .12)) { x.out = {why: 'mechanical', si}; ev.push({k: 'mech', id: x.id, w: 9}); }
         }
         x.raw = t; x.secT = t;
-        x.wear += S.wear * len * ((x.d.traits || []).includes('hard_on_car') ? 1.25 : 1) * (1 - .08 * (x.d.skills.mechanical || 0)) * A.wear;
+        x.wear += S.wear * len * ((x.d.traits || []).includes('hard_on_car') ? 1.25 : 1) * (1 - .08 * (x.d.skills.mechanical || 0)) * A.wear * carWear(x.d);
         x.lim = limit;
       });
       /* overtaking: being faster is not enough, the move has to stick */
@@ -814,7 +880,7 @@ body.net [data-staff]{display:none}
       const fast = after.slice().sort((a, b) => a.secT - b.secT);
       fast.forEach((x, i) => x.secRank.push(i + 1));
       chunks.push({si, type: sec.type, name: sec.name, label: S.label, events: ev, fastest: fast[0] ? fast[0].id : null,
-        order: after.map((x, i) => ({id: x.id, pos: i + 1, gap: x.cum - after[0].cum, moved: (posBefore[x.id] || 0) - (i + 1), t: x.secT, wear: x.wear / x.lim, tow: !!x.towed})), wet, rain: si === rainFrom,
+        order: after.map((x, i) => ({id: x.id, pos: i + 1, gap: x.cum - after[0].cum, moved: (posBefore[x.id] || 0) - (i + 1), t: x.secT, wear: x.wear / x.lim, tow: !!x.towed, m: x.mistakes, v: S.tow ? Math.round((150 + carTop(x.d) * 27) * clamp(base / x.secT, .9, 1.08) + (x.towed ? 5 : 0)) : 0})), wet, rain: si === rainFrom,
         out: D.filter(x => x.out && x.out.si === si).map(x => ({id: x.id, why: x.out.why})), leader: after[0] ? after[0].id : null, lead: after[0] ? after[0].cum : 0,
         leaderBefore: before[0] ? before[0].id : null});
     });
@@ -966,7 +1032,7 @@ body.net [data-staff]{display:none}
     return out;
   }
 
-  const api = {simulate, odds, qualify, strength, level, SECTION, SKILLS, SKILL_LABEL, POINTS, APPROACH, CLASS_SCATTER, FOCUS_STEP, fmtTime, fmtGap, hash, rng};
+  const api = {simulate, odds, qualify, strength, level, SECTION, SKILLS, SKILL_LABEL, POINTS, APPROACH, CLASS_SCATTER, FOCUS_STEP, PARTS, PART_NOTE, TIERS, TYRES, DRIVES, BUILD_CAP, PW_GUIDE, STATS, STAT_LABEL, carStats, carView, carLevel, buildCost, skillMix, fmtTime, fmtGap, hash, rng};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SHIFT = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1360,7 +1426,7 @@ body.net [data-staff]{display:none}
   let DR = [], BY = {};
   function reindex() {
     DR = DATA.DRIVERS.concat(NET && NET.on ? NET.drivers : S.apps.filter(a => a.status === 'approved').map(a => a.sheet))
-      .map(d => S.edits[d.id] ? Object.assign({}, d, S.edits[d.id], {car: Object.assign({}, d.car, S.edits[d.id].car || {})}) : d);
+      .map(d => S.edits[d.id] ? Object.assign({}, d, S.edits[d.id], {car: Object.assign({}, d.car, S.edits[d.id].car || {})}) : d).map(shortSheet);
     BY = {}; DR.forEach(d => BY[d.id] = d);
     const own = DR.find(d => d.writer === ME_WRITER); if (!BY[S.me] || (own && BY[S.me].writer !== ME_WRITER)) S.me = (own || DR[0]).id;
   }
@@ -1398,9 +1464,15 @@ body.net [data-staff]{display:none}
   ];
   const allRaces = practice => SEED_RACES.concat(S.races).filter(r => RBY[r.routeId] && (practice || !r.practice)).sort((a, b) => a.t - b.t); /* a run on a road this browser no longer has is left out */
   const cache = {};
+  /* a car with a full build still shows the three short-sheet numbers, worked out from the build */
+  function shortSheet(d) { const st = E.carStats(d.car); if (!st) return d; const r = v => Math.max(1, Math.min(5, Math.round(v)));
+    return Object.assign({}, d, {car: Object.assign({}, d.car, {power: r((st.accel + st.top) / 2), grip: r((st.brake + st.corner + st.traction) / 3), reliability: r(st.tough)})}); }
+  /* a run remembers the sheets it was driven with, so later upgrades never change an old result */
+  const snapOf = d => ({id: d.id, cls: d.cls, skills: Object.assign({}, d.skills), traits: (d.traits || []).slice(), focus: d.focus || null, car: {power: d.car.power, grip: d.car.grip, reliability: d.car.reliability, build: d.car.build || null}});
+  const asRaced = (rec, id) => { const d = BY[id], f = d && rec.field && rec.field.find(x => x.id === id); return f ? Object.assign({}, d, f, {car: Object.assign({}, d.car, f.car)}) : d; };
   function raceOf(rec) {
     if (cache[rec.k]) return cache[rec.k];
-    const ds = rec.ids.map(id => BY[id]).filter(Boolean), route = RBY[rec.routeId];
+    const ds = rec.ids.map(id => asRaced(rec, id)).filter(Boolean), route = RBY[rec.routeId];
     if (ds.length < 2 || !route) return null;
     try { return cache[rec.k] = E.simulate({drivers: ds, route, seed: rec.seed, mode: rec.mode, winner: rec.winner, conditions: rec.conditions, grid: rec.grid, approach: rec.approach}); } catch (e) { return null; }
   }
@@ -1599,7 +1671,7 @@ body.net [data-staff]{display:none}
      whatever the Worker refuses. Anywhere else (the preview, a local copy) NET.on is false and nothing here runs. */
   var NET = {on: !!(window.SHIFT_API && window.SHIFT_API.url) && location.hostname === window.SHIFT_API.host, url: (window.SHIFT_API || {}).url || '', tok: '', me: null, members: [], since: 0,
     items: {}, shadow: {}, q: [], busy: false, ready: false, failed: false, stale: false, fans: [], drivers: [], holds: [], profiles: {}};
-  const TOKKEY = 'seoulshift-token', SHEETK = ['cls', 'skills', 'focus', 'traits', 'name'], CARK = ['power', 'grip', 'reliability'];
+  const TOKKEY = 'seoulshift-token', SHEETK = ['cls', 'skills', 'focus', 'traits', 'name'], CARK = ['power', 'grip', 'reliability', 'build'];
   const PERM_LABEL = {members: 'Approve writers', sheets: 'Approve sheets and new OCs', races: 'Run official races and nights', notices: 'Write notices', site: 'Edit the home page', drivers: 'Edit any driver file', moderate: 'Moderate posts', admin: 'Manage permissions'};
   const netPerms = m => m ? (m.perms || (m.staff ? Object.keys(PERM_LABEL).filter(k => k !== 'admin') : [])) : [];
   const netCan = k => netPerms(NET.me).includes(k);
@@ -1652,7 +1724,7 @@ body.net [data-staff]{display:none}
     S.replies = {}; of('reply').sort(byT).forEach(x => (S.replies[x.data.post] || (S.replies[x.data.post] = [])).push({by: x.data.by, t: x.data.t, text: x.data.text}));
     S.dms = {}; of('dm').sort(byT).forEach(x => { const k = x.data.pair.join('|'); (S.dms[k] || (S.dms[k] = [])).push({from: x.data.from, t: x.data.t, text: x.data.text}); });
     NET.fans = of('fan').map(x => x.data); S.fans = of('fan').filter(x => x.by === mid).map(x => x.data);
-    S.edits = {}; of('edit').forEach(x => S.edits[x.id] = clone(x.data));
+    S.edits = {}; of('edit').forEach(x => { const e = clone(x.data); SHEETK.forEach(k => delete e[k]); if (e.car) CARK.forEach(k => delete e.car[k]); S.edits[x.id] = e; });   /* the numbers only ever come from the staff-approved sheet */
     of('sheet').forEach(x => { const e = S.edits[x.id] || (S.edits[x.id] = {}), car = Object.assign({}, e.car, x.data.car); Object.assign(e, clone(x.data)); if (Object.keys(car).length) e.car = car; else delete e.car; });
     S.pics = {}; of('pic').forEach(x => S.pics[x.id] = x.data.src); S.covers = {}; of('cover').forEach(x => S.covers[x.id] = x.data);
     S.requests = of('request').map(x => x.data);
@@ -1973,11 +2045,12 @@ body.net [data-staff]{display:none}
       ${race.note ? `<p class="note" style="margin-top:10px">Winner set beforehand. ${esc(race.note)}</p>` : ''}
       ${q ? `<details style="margin-top:12px"><summary class="amber" style="cursor:pointer">Qualifying times</summary><table class="tbl" style="margin-top:6px"><tbody>${q.map(x => BY[x.id] ? `<tr><td class="pos">${x.pos}</td><td>${esc(nm(x.id))}</td><td class="n">${E.fmtTime(x.time)}</td><td class="n dim">${x.pos === 1 ? 'pole' : '+' + x.gap.toFixed(1)}</td></tr>` : '').join('')}</tbody></table></details>` : ''}`;
     else if (tab === 'sections') body = sectionTable(rec, race);
+    else if (tab === 'tele') body = teleHtml(rec, race);
     else if (tab === 'charts') body = `<p class="eyebrow" style="margin-bottom:6px">PLACE AFTER EACH SECTION</p>${chart(race, 'pos')}<p class="eyebrow" style="margin:16px 0 6px">GAP TO THE LEADER, SECONDS</p>${chart(race, 'gap')}
       <div class="legend">${race.results.map(x => BY[x.id] ? `<button type="button" class="${HL === x.id ? 'on' : ''}" data-hl="${esc(x.id)}"><i style="background:${lineColor(BY[x.id])}"></i>${esc(nm(x.id))}</button>` : '').join('')}</div><p class="note" style="margin-top:8px">Tap a name to pick out one line. A ring marks where a car stopped.</p>`;
     else if (tab === 'story') body = race.chunks.map(c => chunkHtml(c)).join('') + `<p class="flag">${esc(race.ending[0] || '')}</p><p>${esc(race.ending.slice(1).join(' '))}</p>`;
     else body = `<p class="dim" style="margin-bottom:8px">The whole run as text, ready for a Discord message.</p><textarea class="inp" id="copy-text" rows="14" readonly style="font:13px/1.45 var(--mono)">${esc(discordText(rec, race))}</textarea><div class="controls"><button class="btn" type="button" data-copy>Copy for Discord</button></div>`;
-    return `<section class="card report">${tabs('report', tab, [['result', 'Result'], ['sections', 'Sections'], ['charts', 'Charts'], ['story', 'Story'], ['share', 'Share']])}${body}</section>`;
+    return `<section class="card report">${tabs('report', tab, [['result', 'Result'], ['sections', 'Sections'], ['tele', 'Telemetry'], ['charts', 'Charts'], ['story', 'Story'], ['share', 'Share']])}${body}</section>`;
   }
 
   V.race = () => {
@@ -2058,7 +2131,7 @@ body.net [data-staff]{display:none}
     else if ('leavenight' in d) { const su = setup(); delete su.night; delete su.grid; su.gridMode = 'draw'; save(); render(); }
     else if ('start' in d) { const su = setup(), so = startOrder(su), seed = Math.floor(Math.random() * 2 ** 31), ap = cleanApproach(su);
       const lr = RBY[su.routeId].loop && !su.night && (su.laps | 0) > 1 ? lapRoute(su.routeId + '@' + Math.min(5, su.laps | 0)) : null;
-      const rec = {k: 'u' + Date.now().toString(36), seed, routeId: lr ? lr.id : su.routeId, ids: su.ids.slice(), mode: su.mode, winner: su.mode === 'fixed' ? su.winner : '', conditions: su.conditions, t: Date.now(), gridMode: su.gridMode};
+      const rec = {k: 'u' + Date.now().toString(36), seed, routeId: lr ? lr.id : su.routeId, ids: su.ids.slice(), mode: su.mode, winner: su.mode === 'fixed' ? su.winner : '', conditions: su.conditions, t: Date.now(), gridMode: su.gridMode, field: su.ids.map(id => BY[id]).filter(Boolean).map(snapOf)};
       if (so.grid) rec.grid = so.grid; if (so.quali) rec.qseed = su.qseed; if (Object.keys(ap).length) rec.approach = ap; if (su.night) { rec.night = su.night.id; rec.round = su.night.round; }
       const race = raceOf(rec); if (!race) { toast('That grid could not be started'); return; } su.qseed = 0; save(); goLive(rec, race, false); render(); window.scrollTo(0, 0); }
     else if ('next' in d) advance(false);
@@ -2232,8 +2305,8 @@ body.net [data-staff]{display:none}
           ${d.street ? `<dt>STREET NAME</dt><dd>${esc(d.street)}</dd>` : ''}${d.job ? `<dt>OCCUPATION</dt><dd>${esc(d.job)}</dd>` : ''}
           <dt>CREW</dt><dd>${crew ? `<a class="amber" style="text-decoration:none" href="#crew-${esc(crew.id)}">${esc(crew.name)}</a>` : 'Unaffiliated'}</dd>
           <dt>FACECLAIM</dt><dd>${esc(d.fc)}${d.group ? ` <span class="dim">(${esc(d.group)})</span>` : ''}</dd><dt>WRITER</dt><dd>${esc(d.writer)}</dd>${factsExtra(d)}</dl></section>
-        <section class="card"><h3>The car</h3><p><b>${esc(d.car.name)}</b>${d.car.note ? `<br><span class="dim">${esc(d.car.note)}</span>` : ''}</p>
-          <div style="margin-top:10px">${['power', 'grip', 'reliability'].map(k => `<div class="sk"><span>${k[0].toUpperCase() + k.slice(1)}</span><i>${[1, 2, 3, 4, 5].map(n => `<u class="${n <= d.car[k] ? 'f' : ''}"></u>`).join('')}</i><b>${d.car[k]}</b></div>`).join('')}</div></section>
+        <section class="card"><h3><span>The car</span><a href="#car-${esc(d.id)}">Car file</a></h3><p><b>${esc(d.car.name)}</b>${d.car.note ? `<br><span class="dim">${esc(d.car.note)}</span>` : ''}</p>
+          <div style="margin-top:10px">${carBars(E.carView(d.car))}</div></section>
         <section class="card"><h3><span>Form</span><span class="eyebrow">LAST FIVE, NEWEST FIRST</span></h3>${runs.length ? `<div class="formrow">${runs.slice(0, 5).map(u => `<a href="#run-${u.rec.k}" class="fchip ${u.x.status !== 'FIN' ? 'out' : u.x.pos === 1 ? 'win' : u.x.pos <= 3 ? 'pod' : ''}" title="${esc(RBY[u.rec.routeId].name)}">${u.x.status === 'FIN' ? 'P' + u.x.pos : 'out'}</a>`).join('')}</div>` : '<p class="empty">No runs yet.</p>'}</section>
       </div></div>`;
     else if (tab === 'results') { const byRoad = RT.map(rt => { const L = runs.filter(u => u.rec.routeId === rt.id); return {rt, n: L.length, wins: L.filter(u => u.x.pos === 1 && u.x.status === 'FIN').length, best: L.filter(u => u.x.status === 'FIN').reduce((b, u) => Math.min(b, u.x.pos), 99)}; }).filter(x => x.n);
@@ -2941,7 +3014,9 @@ body.net [data-staff]{display:none}
   let OE = null, OE_ERR = '';
   const sgn = v => v > 0 ? '↑' + v : v < 0 ? '↓' + (-v) : '0';
   const canEdit = d => !!d && (isMine(d) || S.staff);
-  const sheetOf = o => ({cls: +o.cls, skills: Object.assign({}, o.skills), focus: Object.fromEntries(FKINDS.map(k => [k, +((o.focus || {})[k]) || 0])), traits: (o.traits || []).slice().sort(), car: {power: +o.car.power, grip: +o.car.grip, reliability: +o.car.reliability}});
+  const sheetOf = o => { const b = o.car.build ? normBuild(o.car.build) : null, st = b && E.carStats({build: b}), r = v => Math.max(1, Math.min(5, Math.round(v)));
+    return {cls: +o.cls, skills: Object.assign({}, o.skills), focus: Object.fromEntries(FKINDS.map(k => [k, +((o.focus || {})[k]) || 0])), traits: (o.traits || []).slice().sort(),
+      car: st ? {power: r((st.accel + st.top) / 2), grip: r((st.brake + st.corner + st.traction) / 3), reliability: r(st.tough), build: b} : {power: +o.car.power, grip: +o.car.grip, reliability: +o.car.reliability, build: null}}; };
   const pendingFor = id => S.requests.find(q => q.driver === id && q.status === 'pending');
   function oeLoad(id) {
     const d = BY[id], q = pendingFor(id), sh = q ? q.sheet : sheetOf(d);
@@ -2961,7 +3036,8 @@ body.net [data-staff]{display:none}
     if (a.cls !== b.cls) out.push(`Class ${ROMAN[a.cls]} to ${ROMAN[b.cls]}`);
     E.SKILLS.forEach(k => { if (a.skills[k] !== b.skills[k]) out.push(`${E.SKILL_LABEL[k]} ${a.skills[k]} to ${b.skills[k]}`); });
     FKINDS.forEach(k => { if (a.focus[k] !== b.focus[k]) out.push(`${E.SECTION[k].label} speciality ${sgn(a.focus[k])} to ${sgn(b.focus[k])}`); });
-    ['power', 'grip', 'reliability'].forEach(k => { if (a.car[k] !== b.car[k]) out.push(`Car ${k} ${a.car[k]} to ${b.car[k]}`); });
+    if (canon(a.car.build) !== canon(b.car.build)) out.push(b.car.build ? 'Car build: ' + buildLine(b.car.build) : 'Car back on the short sheet');
+    else if (!b.car.build) ['power', 'grip', 'reliability'].forEach(k => { if (a.car[k] !== b.car[k]) out.push(`Car ${k} ${a.car[k]} to ${b.car[k]}`); });
     if (a.traits.join() !== b.traits.join()) out.push('Habits: ' + (b.traits.map(t => DATA.TRAIT_LABEL[t] || t).join(', ') || 'none'));
     return out;
   }
@@ -2969,7 +3045,12 @@ body.net [data-staff]{display:none}
     const tot = E.SKILLS.reduce((t, k) => t + OE.skills[k], 0), cap = DATA.CAPS[OE.cls] || 30, car = OE.car.power + OE.car.grip + OE.car.reliability, bal = FKINDS.reduce((t, k) => t + OE.focus[k], 0);
     const cur = BY[OE.id], curTot = E.SKILLS.reduce((t, k) => t + cur.skills[k], 0), curCar = cur.car.power + cur.car.grip + cur.car.reliability;   /* a sheet staff already approved above the limit can stay where it is */
     if (tot > cap && (tot > curTot || OE.cls !== cur.cls)) return `That is ${tot} skill points. Class ${ROMAN[OE.cls]} allows ${cap}.`;
-    if (car > CARCAP && car > curCar) return `The car adds up to ${car}. The limit is ${CARCAP}.`;
+    const bd = OE.car.build;
+    if (bd) { const nb = normBuild(bd), cost = E.buildCost(nb), was = cur.car.build ? E.buildCost(cur.car.build) : 0, cap2 = E.BUILD_CAP[OE.cls] || 8;
+      if (nb.hp < 40 || nb.hp > 1600) return 'Give the car its stock power in hp, between 40 and 1600.';
+      if (nb.kg < 400 || nb.kg > 3500) return 'Give the car its stock weight in kg, between 400 and 3500.';
+      if (cost > cap2 && (cost > was || OE.cls !== cur.cls)) return `That build costs ${cost} points. Class ${ROMAN[OE.cls]} allows ${cap2}.`; }
+    else if (car > CARCAP && car > curCar) return `The car adds up to ${car}. The limit is ${CARCAP}.`;
     if (bal !== 0) return `Specialities have to balance. You are ${bal > 0 ? bal + ' over: take a point off somewhere.' : -bal + ' under: add a point somewhere.'}`;
     if (OE.traits.length > 2) return 'Two habits at most.';
     if (!String(OE.car.name || '').trim()) return 'Name the car.';
@@ -3011,9 +3092,9 @@ body.net [data-staff]{display:none}
       <p class="dim" style="font-size:14px;margin-bottom:10px">The detailed layer under the eight skills. Move up to two points onto the kinds of section this driver lives for, and take the same number off the ones they do not. It has to add up to zero, so nobody gets quicker overall: they get more particular.</p>
       ${FKINDS.map(k => `<div class="sk oe-fk" style="grid-template-columns:150px 1fr auto"><span>${E.SECTION[k].label}</span><i class="oe-bal">${[-2, -1, 1, 2].map(n => `<u class="${(n < 0 && o.focus[k] <= n) ? 'd' : (n > 0 && o.focus[k] >= n) ? 'f' : ''}"></u>`).join('')}</i>${oeStep('focus.' + k, o.focus[k], -2, 2)}</div>`).join('')}
       <p class="note" style="margin-top:10px">Each point is worth about a tenth of a skill level on that kind of section.</p></section>
-    <section class="card" id="oe-car"><h3><span>The car</span><span class="num ${carTot > CARCAP ? 'red' : 'dim'}" style="font-size:14px">car points ${carTot} / ${CARCAP}</span></h3><div class="oe-grid">${oeIn('car.name', 'MAKE AND MODEL', o.car.name, 'maxlength="60" required')}${oeIn('car.note', 'LOOKS', o.car.note, 'maxlength="90" placeholder="Colour, kit, wheels"')}${oeIn('car.output', 'POWER FIGURE', o.car.output, 'maxlength="24" placeholder="340 hp"')}
-        ${oeSel('car.drive', 'DRIVEN WHEELS', o.car.drive, CAR_OPTS.drive)}${oeSel('car.gearbox', 'GEARBOX', o.car.gearbox, CAR_OPTS.gearbox)}${oeSel('car.aspiration', 'ENGINE', o.car.aspiration, CAR_OPTS.aspiration)}</div>
-      <div class="controls" style="margin:6px 0 10px">${['power', 'grip', 'reliability'].map(k => `<span style="font-size:14px">${k[0].toUpperCase() + k.slice(1)} ${oeStep('car.' + k, o.car[k], 1, 5)}</span>`).join('')}</div>
+    <section class="card" id="oe-car"><h3><span>The car</span><span class="num dim" style="font-size:14px">${o.car.build ? 'full build' : 'short sheet'}</span></h3><div class="oe-grid">${oeIn('car.name', 'MAKE AND MODEL', o.car.name, 'maxlength="60" required')}${oeIn('car.note', 'LOOKS', o.car.note, 'maxlength="90" placeholder="Colour, kit, wheels"')}${oeIn('car.output', 'POWER FIGURE', o.car.output, 'maxlength="24" placeholder="340 hp"')}
+        ${o.car.build ? '' : oeSel('car.drive', 'DRIVEN WHEELS', o.car.drive, CAR_OPTS.drive)}${oeSel('car.gearbox', 'GEARBOX', o.car.gearbox, CAR_OPTS.gearbox)}${oeSel('car.aspiration', 'ENGINE', o.car.aspiration, CAR_OPTS.aspiration)}</div>
+      ${oeBuild(o)}
       <div class="controls" style="margin:0 0 10px"><span style="font-size:14px"><label for="oe-paint.0">Body colour</label> <input type="color" id="oe-paint.0" data-oe="paint.0" value="${hex(o.paint[0], '#22252b')}"></span><span style="font-size:14px"><label for="oe-paint.1">Lettering</label> <input type="color" id="oe-paint.1" data-oe="paint.1" value="${hex(o.paint[1], '#ece8df')}"></span><span class="dim" style="font-size:13px">The colour of this driver’s badge and their dot on the map.</span></div>
       <p class="eyebrow">WHAT HAS BEEN DONE TO IT</p>${rows('car.mods', [['part', 'Part', 'maxlength="40"'], ['note', 'What and why', 'maxlength="120"']], 'Add a part')}</section>
     <section class="card" id="oe-story"><h3>History</h3><p class="dim" style="font-size:14px;margin-bottom:10px">The years that made them, oldest first. Shown as a timeline on the file.</p>${rows('history', [['when', 'When', 'maxlength="14"'], ['what', 'What happened', 'maxlength="220"']], 'Add a line')}</section>
@@ -3044,7 +3125,7 @@ body.net [data-staff]{display:none}
       status: o.status.trim(), accent: hex(o.accent, ''), pin: o.pin, song: {title: o.song.title.trim(), artist: o.song.artist.trim()}, history: clean(o.history), paint: [hex(o.paint[0], '#22252b'), hex(o.paint[1], '#ece8df')],
       links: Object.fromEntries(LINKS.map(([k]) => [k, clean(o.links[k])]))});
     if (S.staff && o.name.trim()) e.name = o.name.trim();
-    e.car = Object.assign({}, e.car, {name: o.car.name.trim(), note: o.car.note.trim(), output: o.car.output.trim(), drive: o.car.drive, gearbox: o.car.gearbox, aspiration: o.car.aspiration, mods: clean(o.car.mods)});
+    e.car = Object.assign({}, e.car, {name: o.car.name.trim(), note: o.car.note.trim(), output: o.car.output.trim(), drive: o.car.build ? normBuild(o.car.build).drive : o.car.drive, gearbox: o.car.gearbox, aspiration: o.car.aspiration, mods: clean(o.car.mods)});
     const now = sheetOf(d), want = sheetOf(o), diff = sheetDiff(now, want); let msg = 'File saved';
     S.requests = S.requests.filter(q => !(q.driver === id && q.status === 'pending'));
     if (diff.length) { if (S.staff) { applySheet(id, want); msg = 'File saved, sheet updated'; } else { S.requests.push({id: 'q' + Date.now().toString(36), driver: id, by: ME_WRITER, t: Date.now(), sheet: want, status: 'pending'}); msg = 'File saved. The sheet changes are waiting for staff.'; } }
@@ -3100,6 +3181,91 @@ body.net [data-staff]{display:none}
     else if (t.dataset.oe === 'accent' || (t.dataset.oe || '').startsWith('paint.')) render();
   });
   document.addEventListener('submit', e => { if (e.target.id === 'oc-edit') { e.preventDefault(); if (OE) oeSave(); } });
+
+  /* =================== vehicles: car files, the car list, race telemetry, and the build part of the editor =================== */
+  const STAT_HINT = {accel: 'Launches and the run out of slow corners', top: 'Flat-out stretches and the run to the line', brake: 'Technical sections and traffic', corner: 'Technical sections and hairpins',
+    traction: 'Launches, hairpins and wet roads', stable: 'Traffic, long runs and high-speed corners', tough: 'Long runs, and how long the car holds its pace'};
+  const carBars = (st, hints) => `<div class="vbars">${E.STATS.map(k => `<div class="vbar"><span>${E.STAT_LABEL[k]}${hints ? `<small>${STAT_HINT[k]}</small>` : ''}</span><i><u style="width:${Math.max(4, Math.min(100, (st[k] - .5) / 5 * 100)).toFixed(0)}%"></u></i><b>${st[k].toFixed(1)}</b></div>`).join('')}</div>`;
+  const normBuild = b => ({hp: Math.round(+b.hp) || 0, kg: Math.round(+b.kg) || 0, drive: E.DRIVES[b.drive] ? b.drive : 'FR', tyre: E.TYRES[b.tyre] ? b.tyre : 'street', parts: Object.fromEntries(Object.keys(E.PARTS).map(k => [k, Math.max(0, Math.min(3, (b.parts || {})[k] | 0))]))});
+  const buildLine = b => { const st = E.carStats({build: b}); return st ? `${st.hp} hp, ${st.kg} kg, ${st.drive}, ${st.tyre.label.toLowerCase()} tyres, ${st.cost} build points` : 'not finished'; };
+  const trapOf = st => Math.round(150 + st.top * 27);
+
+  let CSORT = 'pw';
+  V.cars = () => {
+    const rows = DR.map(d => ({d, st: E.carView(d.car), b: E.carStats(d.car)}));
+    const val = (r, k) => k === 'name' ? 0 : k === 'hp' || k === 'kg' || k === 'pw' ? (r.b ? r.b[k] : -1) : r.st[k];
+    rows.sort((a, b) => CSORT === 'name' ? a.d.car.name.localeCompare(b.d.car.name) : val(b, CSORT) - val(a, CSORT) || a.d.name.localeCompare(b.d.name));
+    const th = (k, l, n) => `<th class="${n ? 'n' : ''}"><button type="button" class="vsort ${CSORT === k ? 'on' : ''}" data-vsort="${k}">${l}</button></th>`;
+    const built = rows.filter(r => r.b).length;
+    return `<div class="page-h"><div><h1>Cars</h1><p>${rows.length} cars on the list, ${built} with a full build. Tap a column to sort by it.</p></div></div>
+    <section class="card"><div class="scroll"><table class="tbl vtbl"><thead><tr>${th('name', 'Car')}${th('hp', 'Power', 1)}${th('kg', 'Weight', 1)}${th('pw', 'hp / t', 1)}<th>Drive</th><th>Tyres</th>${E.STATS.map(k => th(k, E.STAT_LABEL[k].slice(0, 5).replace(/ $/, ''), 1)).join('')}</tr></thead>
+      <tbody>${rows.map(r => `<tr class="${isMine(r.d) ? 'me' : ''}"><td><a class="who" href="#car-${esc(r.d.id)}">${av(r.d)}<span><b>${esc(r.d.car.name)}</b><small>${esc(r.d.name)} · Class ${ROMAN[r.d.cls]}</small></span></a></td>
+        <td class="n">${r.b ? r.b.hp : '–'}</td><td class="n">${r.b ? r.b.kg : '–'}</td><td class="n">${r.b ? r.b.pw : '–'}</td><td>${r.b ? r.b.drive : esc(r.d.car.drive || '–')}</td><td>${r.b ? r.b.tyre.label : '<span class="dim">short sheet</span>'}</td>
+        ${E.STATS.map(k => `<td class="n ${CSORT === k ? 'amber' : ''}">${r.st[k].toFixed(1)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="note" style="margin-top:10px">Cars on the short sheet still run on three numbers (power, grip, reliability). Their writers can build them in full from the driver editor.</p></section>`;
+  };
+  V.car = id => {
+    const d = BY[id]; if (!d) return '<p class="empty">That car is not on the list.</p>';
+    const st = E.carView(d.car), b = E.carStats(d.car), bd = d.car.build, can = isMine(d) || S.staff, cap = E.BUILD_CAP[d.cls] || 8, runs = driverRuns(id).reverse().slice(0, 6), spec = [d.car.gearbox, d.car.aspiration, d.car.output].filter(Boolean);
+    return `<section class="h-ahero" style="--hc:${hex(d.accent, paint(d)[0])}">${coverImg(id)}<div class="h-ahero-in"><div class="h-ahero-t"><p class="eyebrow">CAR FILE · ${esc(d.name).toUpperCase()}</p><h1>${esc(d.car.name)}</h1>
+        ${d.car.note ? `<p class="h-status" style="font-style:normal">${esc(d.car.note)}</p>` : ''}
+        <div class="dh-meta">${plate(d, true)}${clsTag(d)}${b ? `<span class="tag">${b.drive}</span><span class="tag">${b.tyre.label} tyres</span><span class="tag">${b.cost} of ${cap} build points</span>` : '<span class="tag s">short sheet</span>'}</div>
+        <div class="controls h-acts"><a class="btn sm" href="${dlink(d)}">Driver file</a>${can ? `<a class="btn ghost sm" href="#edit-${esc(id)}">${b ? 'Edit the build' : 'Build this car in full'}</a>` : ''}<a class="btn ghost sm" href="#cars">All cars</a></div></div></div></section>
+      ${b ? `<div class="tiles" style="margin-bottom:14px">${tile(b.hp, 'Power', 'hp with parts')}${tile(b.kg, 'Weight', 'kg')}${tile(b.pw, 'Power to weight', 'hp per tonne')}${tile(trapOf(st), 'Speed trap', 'km/h, about')}${tile(b.cost + ' / ' + cap, 'Build points', 'Class ' + ROMAN[d.cls])}${tile(st.tough.toFixed(1), 'Reliability', st.tough >= 4 ? 'will see the flag' : st.tough >= 3 ? 'usually holds' : 'on borrowed time')}</div>` : ''}
+      <div class="grid g2"><div class="grid" style="align-content:start">
+        <section class="card"><h3>On the road</h3>${carBars(st, true)}${b ? '' : '<p class="note" style="margin-top:10px">Worked out from the short sheet: power, grip and reliability. A full build replaces these with numbers from the real car and its parts.</p>'}</section>
+        <section class="card"><h3>Where it is quick</h3><p class="dim" style="font-size:14px;margin-bottom:8px">What the car alone is worth on each kind of section, dry and wet.</p>
+          ${Object.keys(E.SECTION).map(k => { const dry = E.carLevel(d, k, 'dry'), wet = E.carLevel(d, k, 'wet'); return `<div class="vbar two"><span>${E.SECTION[k].label}</span><i><u style="width:${Math.max(4, (dry - .5) / 5 * 100).toFixed(0)}%"></u><u class="w" style="width:${Math.max(4, (wet - .5) / 5 * 100).toFixed(0)}%"></u></i><b>${dry.toFixed(1)}<small> / ${wet.toFixed(1)}</small></b></div>`; }).join('')}
+          <p class="dim" style="font-size:12.5px;margin-top:6px">Top bar dry, lower bar wet.</p></section>
+      </div><div class="grid" style="align-content:start">
+        ${bd && b ? `<section class="card"><h3><span>Parts</span><span class="num dim" style="font-size:14px">${b.cost} / ${cap}</span></h3>${Object.keys(E.PARTS).map(k => { const t = (bd.parts || {})[k] | 0; return `<div class="vpart"><span><b>${E.PARTS[k]}</b><small>${E.PART_NOTE[k]}</small></span><span class="vpips">${[1, 2, 3].map(n => `<u class="${n <= t ? 'f' : ''}"></u>`).join('')}<em>${E.TIERS[t]}</em></span></div>`; }).join('')}
+          <div class="vpart"><span><b>Tyres</b><small>${b.tyre.label === 'Semi-slick' ? 'Most grip in the dry, least in the wet, wears fastest' : b.tyre.label === 'Sport' ? 'More dry grip, a little worse in the wet' : b.tyre.label === 'All-weather' ? 'A touch less dry grip, nothing lost in the wet' : 'The baseline'}</small></span><span class="vpips"><em>${b.tyre.label}</em></span></div></section>` : ''}
+        <section class="card"><h3>Under the bonnet</h3>${spec.length ? `<p>${spec.map(esc).join(' · ')}</p>` : ''}${(d.car.mods || []).length ? `<dl class="kv" style="margin-top:8px">${d.car.mods.map(m => `<dt>${esc(m.part).toUpperCase()}</dt><dd>${esc(m.note)}</dd>`).join('')}</dl>` : ''}${!spec.length && !(d.car.mods || []).length ? '<p class="empty">Nothing written about it yet.</p>' : ''}</section>
+        <section class="card"><h3>Results in this car</h3>${runs.length ? runs.map(u => `<a class="rowlink" href="#run-${u.rec.k}"><span><b>${esc(RBY[u.rec.routeId].name)}</b><small>${day(u.rec.t)}${u.race.conditions !== 'dry' ? ' · ' + COND[u.race.conditions].toLowerCase() : ''}</small></span><span class="num">${u.x.status === 'FIN' ? 'P' + u.x.pos : 'out'}</span></a>`).join('') : '<p class="empty">No runs yet.</p>'}</section>
+      </div></div>`;
+  };
+
+  /* ---- telemetry tab of a race report ---- */
+  function teleHtml(rec, race) {
+    const route = RBY[rec.routeId], ch = race.chunks, n = ch.length, T = {};
+    race.results.forEach(x => T[x.id] = {fast: 0, trap: 0, up: 0, down: 0, wear: 0, m: 0, secs: 0});
+    ch.forEach(c => { const best = Math.min(...c.order.map(o => o.t)); c.order.forEach(o => { const t = T[o.id]; if (!t) return; if (o.t === best) t.fast++; t.trap = Math.max(t.trap, o.v || 0); if (o.moved > 0) t.up += o.moved; else t.down -= o.moved; t.wear = o.wear; t.m = o.m || 0; t.secs++; }); });
+    const lv = id => { const d = asRaced(rec, id); let s = 0, c = 0, w = 0; route.sections.forEach((sec, i) => { const S = E.SECTION[sec.type], k = (sec.len || 1) * S.base * S.spread, cond = ch[i] && ch[i].wet ? 'wet' : 'dry'; s += E.skillMix(d, S.w) * k; c += E.carLevel(d, sec.type, cond) * k; w += k; }); return {skill: s / w, car: c / w, d}; };
+    const rows = race.results.map(x => ({x, t: T[x.id], l: lv(x.id)})), topTrap = Math.max(...rows.map(r => r.t.trap)), mostFast = Math.max(...rows.map(r => r.t.fast));
+    return `<div class="scroll"><table class="tbl vtbl"><thead><tr><th>Pos</th><th>Driver</th><th class="n">Grid</th><th class="n">Gained</th><th class="n">Fastest sections</th><th class="n">Speed trap</th><th class="n">Passes</th><th class="n">Mistakes</th><th class="n">Car wear</th><th class="n">Driver</th><th class="n">Car</th></tr></thead>
+      <tbody>${rows.map(({x, t, l}) => { const gain = x.status === 'FIN' ? x.start - x.pos : null; return `<tr class="${isMine(BY[x.id]) ? 'me' : ''}"><td class="pos">${x.status === 'FIN' ? x.pos : 'out'}</td><td>${who(BY[x.id], BY[x.id].car.name)}</td><td class="n">${x.start}</td>
+        <td class="n ${gain > 0 ? 'amber' : ''}">${gain == null ? '–' : gain > 0 ? '↑' + gain : gain < 0 ? '↓' + (-gain) : '0'}</td><td class="n ${t.fast && t.fast === mostFast ? 'amber' : ''}">${t.fast} of ${n}</td><td class="n ${t.trap && t.trap === topTrap ? 'amber' : ''}">${t.trap ? t.trap + ' km/h' : '–'}</td>
+        <td class="n">${x.overtakes}</td><td class="n ${x.mistakes ? 'red' : ''}">${x.mistakes}</td><td class="n ${t.wear > 1 ? 'red' : ''}">${Math.round(t.wear * 100)}%</td><td class="n">${l.skill.toFixed(1)}</td><td class="n">${l.car.toFixed(1)}</td></tr>`; }).join('')}</tbody></table></div>
+      <p class="note" style="margin-top:10px">Driver and Car are what each was worth on this road, on the 0 to 5 scale, before luck. Car wear above 100% means the car was past its best and losing time. Speed traps are taken on the flat-out stretches and the run to the line.</p>
+      <div class="grid g2" style="margin-top:14px">${rows.slice(0, 2).map(({x, l}) => `<section class="card"><h3><span>${esc(nm(x.id))}</span><a href="#car-${esc(x.id)}">Car file</a></h3>${carBars(E.carView(l.d.car))}</section>`).join('')}</div>`;
+  }
+
+  /* ---- the build part of the driver editor ---- */
+  function buildOut(o) { const st = E.carStats({build: normBuild(o.car.build)}), guide = E.PW_GUIDE[o.cls];
+    return st ? `<div class="vb-out"><div class="tiles">${tile(st.hp, 'Power', 'hp with parts')}${tile(st.kg, 'Weight', 'kg')}${tile(st.pw, 'hp per tonne', 'Class ' + ROMAN[o.cls] + ' guide: ' + guide)}</div>${carBars(st, true)}</div>
+        ${st.pw > guide ? `<p class="note" style="margin-top:8px">That is above the usual ${guide} hp per tonne for Class ${ROMAN[o.cls]}. Staff decide whether it stands.</p>` : ''}` : '<p class="note" style="margin-top:8px">Enter the stock power and weight to see what the car is worth.</p>'; }
+  function oeBuild(o) {
+    const b = o.car.build, cap = E.BUILD_CAP[o.cls] || 8, carTot = o.car.power + o.car.grip + o.car.reliability;
+    if (!b) return `<div class="controls" style="margin:6px 0 10px">${['power', 'grip', 'reliability'].map(k => `<span style="font-size:14px">${k[0].toUpperCase() + k.slice(1)} ${oeStep('car.' + k, o.car[k], 1, 5)}</span>`).join('')}<span class="num ${carTot > CARCAP ? 'red' : 'dim'}" style="font-size:14px">${carTot} / ${CARCAP}</span></div>
+      <div class="vb-cta"><div><b>Build this car in full</b><p class="dim" style="font-size:14px">Swap the three numbers for the real car: power, weight, driven wheels, tyres and eight parts. Races then use seven numbers worked out from the build.</p></div><button class="btn ghost sm" type="button" data-oebuild="on">Start the build</button></div>`;
+    const nb = normBuild(b), cost = E.buildCost(nb);
+    return `<div class="vb"><div class="oe-grid"><div><label class="eyebrow" for="oe-car.build.hp">POWER, STOCK</label><input class="inp" id="oe-car.build.hp" data-oe="car.build.hp" inputmode="numeric" maxlength="4" placeholder="340" value="${esc(b.hp || '')}"><small class="dim" style="font-size:12.5px">hp, as the car left the factory</small></div>
+        <div><label class="eyebrow" for="oe-car.build.kg">WEIGHT, STOCK</label><input class="inp" id="oe-car.build.kg" data-oe="car.build.kg" inputmode="numeric" maxlength="4" placeholder="1495" value="${esc(b.kg || '')}"><small class="dim" style="font-size:12.5px">kg</small></div>
+        <div><label class="eyebrow" for="oe-car.build.drive">DRIVEN WHEELS</label><select class="inp" id="oe-car.build.drive" data-oe="car.build.drive">${Object.entries(E.DRIVES).map(([k, l]) => `<option value="${k}" ${nb.drive === k ? 'selected' : ''}>${k} · ${l}</option>`).join('')}</select></div>
+        <div><label class="eyebrow" for="oe-car.build.tyre">TYRES</label><select class="inp" id="oe-car.build.tyre" data-oe="car.build.tyre">${Object.entries(E.TYRES).map(([k, t]) => `<option value="${k}" ${nb.tyre === k ? 'selected' : ''}>${t.label}${t.cost ? ' · ' + plural(t.cost, 'point') : ''}</option>`).join('')}</select></div></div>
+      <p class="eyebrow" style="margin-top:6px">PARTS · <span class="${cost > cap ? 'red' : ''}">${cost} OF ${cap} BUILD POINTS</span> · CLASS ${ROMAN[o.cls]}</p>
+      <div class="vb-parts">${Object.keys(E.PARTS).map(k => `<div class="vb-part"><div><b>${E.PARTS[k]}</b><small>${E.PART_NOTE[k]}</small></div><div class="seg sm">${E.TIERS.map((t, i) => `<button type="button" data-oepart="${k}:${i}" class="${nb.parts[k] === i ? 'on' : ''}" aria-pressed="${nb.parts[k] === i}">${t}</button>`).join('')}</div></div>`).join('')}</div>
+      <div id="vb-out">${buildOut(o)}</div>
+      <p style="margin-top:10px"><button class="btn ghost sm" type="button" data-oebuild="off">Go back to the short sheet</button></p></div>`;
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.vsort) { CSORT = d.vsort; render(); }
+    else if (OE && d.oebuild) { OE.car.build = d.oebuild === 'on' ? {hp: '', kg: '', drive: E.DRIVES[OE.car.drive] ? OE.car.drive : 'FR', tyre: 'street', parts: {}} : null; OE_ERR = ''; render(); }
+    else if (OE && d.oepart && OE.car.build) { const [k, t] = d.oepart.split(':'); (OE.car.build.parts || (OE.car.build.parts = {}))[k] = +t; OE_ERR = ''; render(); }
+  });
+  document.addEventListener('change', e => { const t = e.target; if (OE && OE.car.build && t.tagName === 'SELECT' && (t.dataset.oe || '').startsWith('car.build.')) render(); });
+  /* typing the power or weight updates the numbers underneath without redrawing the form */
+  document.addEventListener('input', e => { const t = e.target, o = $('#vb-out'); if (OE && OE.car.build && o && t.dataset && /^car\.build\.(hp|kg)$/.test(t.dataset.oe || '')) o.innerHTML = buildOut(OE); });
 
   /* =================== shared mode pages: sign-in, name claims, member profiles, permissions =================== */
   if (NET.on) {
@@ -3174,8 +3340,8 @@ body.net [data-staff]{display:none}
   /* =================== shell =================== */
   const NAV = [['home', '01', 'Home'], ['feed', '02', 'Social'], ['drivers', '03', 'Drivers'], ['race', '04', 'Race'], ['standings', '05', 'Standings'], ['notices', '06', 'Notices'], ['me', '07', 'You']];
   /* the second layer: what lives under each sign */
-  const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], feed: [['feed', 'Social'], ['write', 'Write a post'], ['saved', 'Saved']], me: [['me', 'You'], ['garage', 'My OCs'], ['messages', 'Messages'], ['members', 'Members'], ['about', 'How it works']]};
-  const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['me', 'messages'], m: ['me', 'members'], edit: ['me', 'garage'], p: ['feed', ''], u: ['feed', '']};
+  const SUB = {race: [['race', 'Race control'], ['nights', 'Race nights'], ['roads', 'Roads'], ['creator', 'Track creator'], ['records', 'Records']], drivers: [['drivers', 'Drivers'], ['cars', 'Cars'], ['crews', 'Crews'], ['compare', 'Head to head'], ['faceclaims', 'Faceclaims']], feed: [['feed', 'Social'], ['write', 'Write a post'], ['saved', 'Saved']], me: [['me', 'You'], ['garage', 'My OCs'], ['messages', 'Messages'], ['members', 'Members'], ['about', 'How it works']]};
+  const PRE = {driver: ['drivers', 'drivers'], run: ['standings', ''], road: ['race', 'roads'], night: ['race', 'nights'], crew: ['drivers', 'crews'], dm: ['me', 'messages'], m: ['me', 'members'], car: ['drivers', 'cars'], edit: ['me', 'garage'], p: ['feed', ''], u: ['feed', '']};
   function parse() {
     const h = (location.hash || '#home').slice(1), i = h.indexOf('-'), pre = i > 0 ? h.slice(0, i) : '';
     if (PRE[pre]) return [pre === 'dm' ? 'messages' : pre, h.slice(i + 1), PRE[pre][0], PRE[pre][1]];
