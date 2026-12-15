@@ -673,6 +673,8 @@ body.net [data-staff]{display:none}
 .vb-out{border-top:1px solid var(--row);padding-top:12px}.vb-out .tiles{margin-bottom:12px}
 @media (max-width:800px){.vbar{grid-template-columns:minmax(0,112px) minmax(0,1fr) 38px}}
 
+.v-ref{display:block;width:100%;border-radius:var(--r-sm)}.v-refthumb{width:120px;height:80px;object-fit:cover;border-radius:var(--r-sm);flex:none}
+
 </style>
 </head>
 <body>
@@ -2306,7 +2308,7 @@ body.net [data-staff]{display:none}
           <dt>CREW</dt><dd>${crew ? `<a class="amber" style="text-decoration:none" href="#crew-${esc(crew.id)}">${esc(crew.name)}</a>` : 'Unaffiliated'}</dd>
           <dt>FACECLAIM</dt><dd>${esc(d.fc)}${d.group ? ` <span class="dim">(${esc(d.group)})</span>` : ''}</dd><dt>WRITER</dt><dd>${esc(d.writer)}</dd>${factsExtra(d)}</dl></section>
         <section class="card"><h3><span>The car</span><a href="#car-${esc(d.id)}">Car file</a></h3><p><b>${esc(d.car.name)}</b>${d.car.note ? `<br><span class="dim">${esc(d.car.note)}</span>` : ''}</p>
-          <div style="margin-top:10px">${carBars(E.carView(d.car))}</div></section>
+          ${(S.covers['car~' + d.id] || {}).src ? `<a href="#car-${esc(d.id)}"><img class="v-ref" style="margin-top:10px;max-height:190px;object-fit:cover" src="${S.covers['car~' + d.id].src}" alt=""></a>` : ''}<div style="margin-top:10px">${carBars(E.carView(d.car))}</div></section>
         <section class="card"><h3><span>Form</span><span class="eyebrow">LAST FIVE, NEWEST FIRST</span></h3>${runs.length ? `<div class="formrow">${runs.slice(0, 5).map(u => `<a href="#run-${u.rec.k}" class="fchip ${u.x.status !== 'FIN' ? 'out' : u.x.pos === 1 ? 'win' : u.x.pos <= 3 ? 'pod' : ''}" title="${esc(RBY[u.rec.routeId].name)}">${u.x.status === 'FIN' ? 'P' + u.x.pos : 'out'}</a>`).join('')}</div>` : '<p class="empty">No runs yet.</p>'}</section>
       </div></div>`;
     else if (tab === 'results') { const byRoad = RT.map(rt => { const L = runs.filter(u => u.rec.routeId === rt.id); return {rt, n: L.length, wins: L.filter(u => u.x.pos === 1 && u.x.status === 'FIN').length, best: L.filter(u => u.x.status === 'FIN').reduce((b, u) => Math.min(b, u.x.pos), 99)}; }).filter(x => x.n);
@@ -3023,7 +3025,7 @@ body.net [data-staff]{display:none}
     OE = JSON.parse(JSON.stringify({id, name: d.name, hangul: d.hangul || '', street: d.street || '', age: d.age || '', birthday: d.birthday || '', nation: d.nation || '', height: d.height || '', job: d.job || '', plate: d.plate || '',
       quote: d.quote || '', bio: d.bio || '', status: d.status || '', cls: sh.cls, skills: sh.skills, focus: sh.focus, traits: sh.traits,
       car: Object.assign({note: '', drive: '', gearbox: '', aspiration: '', output: '', mods: []}, d.car, sh.car), paint: paint(d), accent: hex(d.accent, ''), pin: d.pin || '', song: Object.assign({title: '', artist: ''}, d.song),
-      history: d.history || [], links: Object.assign({friends: [], rivals: [], ships: [], family: [], other: []}, d.links), pic: S.pics[id] || '', cover: Object.assign({src: '', x: 50, y: 50, z: 1}, S.covers[id])}));
+      history: d.history || [], links: Object.assign({friends: [], rivals: [], ships: [], family: [], other: []}, d.links), pic: S.pics[id] || '', cover: Object.assign({src: '', x: 50, y: 50, z: 1}, S.covers[id]), carpic: (S.covers['car~' + id] || {}).src || ''}));
     OE_ERR = '';
   }
   const oeStep = (path, v, lo, hi) => `<span class="seg" style="vertical-align:middle"><button type="button" data-oestep="${path}:-1" aria-label="Less" ${v <= lo ? 'disabled' : ''}>▼</button><button type="button" disabled style="min-width:38px;opacity:1" class="num">${lo < 0 ? sgn(v) : v}</button><button type="button" data-oestep="${path}:1" aria-label="More" ${v >= hi ? 'disabled' : ''}>▲</button></span>`;
@@ -3095,6 +3097,7 @@ body.net [data-staff]{display:none}
     <section class="card" id="oe-car"><h3><span>The car</span><span class="num dim" style="font-size:14px">${o.car.build ? 'full build' : 'short sheet'}</span></h3><div class="oe-grid">${oeIn('car.name', 'MAKE AND MODEL', o.car.name, 'maxlength="60" required')}${oeIn('car.note', 'LOOKS', o.car.note, 'maxlength="90" placeholder="Colour, kit, wheels"')}${oeIn('car.output', 'POWER FIGURE', o.car.output, 'maxlength="24" placeholder="340 hp"')}
         ${o.car.build ? '' : oeSel('car.drive', 'DRIVEN WHEELS', o.car.drive, CAR_OPTS.drive)}${oeSel('car.gearbox', 'GEARBOX', o.car.gearbox, CAR_OPTS.gearbox)}${oeSel('car.aspiration', 'ENGINE', o.car.aspiration, CAR_OPTS.aspiration)}</div>
       ${oeBuild(o)}
+      <p class="eyebrow">REFERENCE PICTURE</p><div class="oe-picrow" style="margin-bottom:12px">${o.carpic ? `<img class="v-refthumb" src="${o.carpic}" alt="">` : ''}<div><label class="btn ghost sm oe-file">${o.carpic ? 'Upload a new one' : 'Attach a picture of the car'}<input type="file" data-oefile="carpic" accept="image/png,image/jpeg,image/webp"></label>${o.carpic ? ' <button class="btn ghost sm" type="button" data-oeclear="carpic">Remove</button>' : ''}<p class="dim" style="font-size:12.5px;margin-top:6px">What the car looks like: a photo, a game screenshot, a drawing. Shown on the car file.</p></div></div>
       <div class="controls" style="margin:0 0 10px"><span style="font-size:14px"><label for="oe-paint.0">Body colour</label> <input type="color" id="oe-paint.0" data-oe="paint.0" value="${hex(o.paint[0], '#22252b')}"></span><span style="font-size:14px"><label for="oe-paint.1">Lettering</label> <input type="color" id="oe-paint.1" data-oe="paint.1" value="${hex(o.paint[1], '#ece8df')}"></span><span class="dim" style="font-size:13px">The colour of this driver’s badge and their dot on the map.</span></div>
       <p class="eyebrow">WHAT HAS BEEN DONE TO IT</p>${rows('car.mods', [['part', 'Part', 'maxlength="40"'], ['note', 'What and why', 'maxlength="120"']], 'Add a part')}</section>
     <section class="card" id="oe-story"><h3>History</h3><p class="dim" style="font-size:14px;margin-bottom:10px">The years that made them, oldest first. Shown as a timeline on the file.</p>${rows('history', [['when', 'When', 'maxlength="14"'], ['what', 'What happened', 'maxlength="220"']], 'Add a line')}</section>
@@ -3120,7 +3123,7 @@ body.net [data-staff]{display:none}
   function oeSave() {
     const id = OE.id, d = BY[id], o = OE; OE_ERR = oeCheck(); if (OE_ERR) { render(); const s = $('#oe-st'); if (s) s.scrollIntoView({block: 'center'}); return; }
     const clean = L => L.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, String(v || '').trim()]))).filter(r => Object.values(r).some(Boolean));
-    const e = S.edits[id] || (S.edits[id] = {}), old = {pic: S.pics[id], cover: S.covers[id], edits: JSON.stringify(e)};
+    const e = S.edits[id] || (S.edits[id] = {}), old = {pic: S.pics[id], cover: S.covers[id], carpic: S.covers['car~' + id], edits: JSON.stringify(e)};
     Object.assign(e, {hangul: o.hangul.trim(), street: o.street.trim(), age: o.age === '' ? '' : parseInt(o.age, 10), birthday: o.birthday.trim(), nation: o.nation.trim(), height: o.height.trim(), job: o.job.trim(), plate: o.plate.trim(), quote: o.quote.trim(), bio: o.bio.trim(),
       status: o.status.trim(), accent: hex(o.accent, ''), pin: o.pin, song: {title: o.song.title.trim(), artist: o.song.artist.trim()}, history: clean(o.history), paint: [hex(o.paint[0], '#22252b'), hex(o.paint[1], '#ece8df')],
       links: Object.fromEntries(LINKS.map(([k]) => [k, clean(o.links[k])]))});
@@ -3131,8 +3134,9 @@ body.net [data-staff]{display:none}
     if (diff.length) { if (S.staff) { applySheet(id, want); msg = 'File saved, sheet updated'; } else { S.requests.push({id: 'q' + Date.now().toString(36), driver: id, by: ME_WRITER, t: Date.now(), sheet: want, status: 'pending'}); msg = 'File saved. The sheet changes are waiting for staff.'; } }
     if (o.pic) S.pics[id] = o.pic; else delete S.pics[id];
     if (o.cover.src) S.covers[id] = {src: o.cover.src, x: +o.cover.x, y: +o.cover.y, z: +o.cover.z}; else delete S.covers[id];
+    if (o.carpic) S.covers['car~' + id] = {src: o.carpic, driver: id}; else delete S.covers['car~' + id];
     try { if (NET.on) save(); else localStorage.setItem(KEY, JSON.stringify(S)); }
-    catch (err) { if (old.pic) S.pics[id] = old.pic; else delete S.pics[id]; if (old.cover) S.covers[id] = old.cover; else delete S.covers[id]; S.edits[id] = JSON.parse(old.edits);
+    catch (err) { if (old.pic) S.pics[id] = old.pic; else delete S.pics[id]; if (old.cover) S.covers[id] = old.cover; else delete S.covers[id]; if (old.carpic) S.covers['car~' + id] = old.carpic; else delete S.covers['car~' + id]; S.edits[id] = JSON.parse(old.edits);
       OE_ERR = 'This browser has no room left for those pictures. Try smaller ones, or remove one.'; render(); return; }
     Object.keys(cache).forEach(k => delete cache[k]); reindex(); OE = null; location.hash = dlink(BY[id]); toast(msg);
   }
@@ -3167,7 +3171,7 @@ body.net [data-staff]{display:none}
     else if (d.oecls) { OE.cls = +d.oecls; render(); }
     else if (d.oeadd) { const L = oeGet(d.oeadd); if (L.length < 12) L.push({}); render(); const r = $$(`[data-oe^="${d.oeadd}.${L.length - 1}."]`)[0]; if (r) r.focus(); }
     else if (d.oerm) { const [key, i] = d.oerm.split(':'); oeGet(key).splice(+i, 1); render(); }
-    else if (d.oeclear) { if (d.oeclear === 'pic') OE.pic = ''; else if (d.oeclear === 'cover') OE.cover = {src: '', x: 50, y: 50, z: 1}; else if (d.oeclear === 'frame') Object.assign(OE.cover, {x: 50, y: 50, z: 1}); else if (d.oeclear === 'accent') OE.accent = ''; render(); }
+    else if (d.oeclear) { if (d.oeclear === 'pic') OE.pic = ''; else if (d.oeclear === 'carpic') OE.carpic = ''; else if (d.oeclear === 'cover') OE.cover = {src: '', x: 50, y: 50, z: 1}; else if (d.oeclear === 'frame') Object.assign(OE.cover, {x: 50, y: 50, z: 1}); else if (d.oeclear === 'accent') OE.accent = ''; render(); }
   });
   document.addEventListener('input', e => { const t = e.target; if (!OE || !t.dataset || !t.dataset.oe) return;
     const path = t.dataset.oe; oeSet(path, t.type === 'range' ? +t.value : t.value);
@@ -3177,7 +3181,7 @@ body.net [data-staff]{display:none}
     if (t.dataset.oetrait) { const k = t.dataset.oetrait; OE.traits = OE.traits.filter(x => x !== k); if (t.checked) { if (OE.traits.length >= 2) { t.checked = false; toast('Two habits at most'); return; } OE.traits.push(k); } }
     else if (t.dataset.oefile && t.files && t.files[0]) { const kind = t.dataset.oefile, f = t.files[0];
       if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { toast('Use a png, jpg or webp picture'); return; }
-      shrinkPic(f, kind === 'pic' ? 256 : 1100, kind === 'pic', url => { if (!OE) return; if (!url) { toast('That picture could not be read'); return; } if (kind === 'pic') OE.pic = url; else OE.cover = {src: url, x: 50, y: 50, z: 1}; render(); }); }
+      shrinkPic(f, kind === 'pic' ? 256 : 1100, kind === 'pic', url => { if (!OE) return; if (!url) { toast('That picture could not be read'); return; } if (kind === 'pic') OE.pic = url; else if (kind === 'carpic') OE.carpic = url; else OE.cover = {src: url, x: 50, y: 50, z: 1}; render(); }); }
     else if (t.dataset.oe === 'accent' || (t.dataset.oe || '').startsWith('paint.')) render();
   });
   document.addEventListener('submit', e => { if (e.target.id === 'oc-edit') { e.preventDefault(); if (OE) oeSave(); } });
@@ -3207,7 +3211,8 @@ body.net [data-staff]{display:none}
   V.car = id => {
     const d = BY[id]; if (!d) return '<p class="empty">That car is not on the list.</p>';
     const st = E.carView(d.car), b = E.carStats(d.car), bd = d.car.build, can = isMine(d) || S.staff, cap = E.BUILD_CAP[d.cls] || 8, runs = driverRuns(id).reverse().slice(0, 6), spec = [d.car.gearbox, d.car.aspiration, d.car.output].filter(Boolean);
-    return `<section class="h-ahero" style="--hc:${hex(d.accent, paint(d)[0])}">${coverImg(id)}<div class="h-ahero-in"><div class="h-ahero-t"><p class="eyebrow">CAR FILE · ${esc(d.name).toUpperCase()}</p><h1>${esc(d.car.name)}</h1>
+    const ref = (S.covers['car~' + id] || {}).src;
+    return `<section class="h-ahero" style="--hc:${hex(d.accent, paint(d)[0])}">${ref ? `<img class="h-cover" src="${ref}" alt="">` : coverImg(id)}<div class="h-ahero-in"><div class="h-ahero-t"><p class="eyebrow">CAR FILE · ${esc(d.name).toUpperCase()}</p><h1>${esc(d.car.name)}</h1>
         ${d.car.note ? `<p class="h-status" style="font-style:normal">${esc(d.car.note)}</p>` : ''}
         <div class="dh-meta">${plate(d, true)}${clsTag(d)}${b ? `<span class="tag">${b.drive}</span><span class="tag">${b.tyre.label} tyres</span><span class="tag">${b.cost} of ${cap} build points</span>` : '<span class="tag s">short sheet</span>'}</div>
         <div class="controls h-acts"><a class="btn sm" href="${dlink(d)}">Driver file</a>${can ? `<a class="btn ghost sm" href="#edit-${esc(id)}">${b ? 'Edit the build' : 'Build this car in full'}</a>` : ''}<a class="btn ghost sm" href="#cars">All cars</a></div></div></div></section>
@@ -3220,6 +3225,7 @@ body.net [data-staff]{display:none}
       </div><div class="grid" style="align-content:start">
         ${bd && b ? `<section class="card"><h3><span>Parts</span><span class="num dim" style="font-size:14px">${b.cost} / ${cap}</span></h3>${Object.keys(E.PARTS).map(k => { const t = (bd.parts || {})[k] | 0; return `<div class="vpart"><span><b>${E.PARTS[k]}</b><small>${E.PART_NOTE[k]}</small></span><span class="vpips">${[1, 2, 3].map(n => `<u class="${n <= t ? 'f' : ''}"></u>`).join('')}<em>${E.TIERS[t]}</em></span></div>`; }).join('')}
           <div class="vpart"><span><b>Tyres</b><small>${b.tyre.label === 'Semi-slick' ? 'Most grip in the dry, least in the wet, wears fastest' : b.tyre.label === 'Sport' ? 'More dry grip, a little worse in the wet' : b.tyre.label === 'All-weather' ? 'A touch less dry grip, nothing lost in the wet' : 'The baseline'}</small></span><span class="vpips"><em>${b.tyre.label}</em></span></div></section>` : ''}
+        ${ref ? `<section class="card"><h3>Reference</h3><a href="${ref}" target="_blank" rel="noopener" title="Open the picture on its own"><img class="v-ref" src="${ref}" alt="Reference picture of the ${esc(d.car.name)}"></a></section>` : ''}
         <section class="card"><h3>Under the bonnet</h3>${spec.length ? `<p>${spec.map(esc).join(' · ')}</p>` : ''}${(d.car.mods || []).length ? `<dl class="kv" style="margin-top:8px">${d.car.mods.map(m => `<dt>${esc(m.part).toUpperCase()}</dt><dd>${esc(m.note)}</dd>`).join('')}</dl>` : ''}${!spec.length && !(d.car.mods || []).length ? '<p class="empty">Nothing written about it yet.</p>' : ''}</section>
         <section class="card"><h3>Results in this car</h3>${runs.length ? runs.map(u => `<a class="rowlink" href="#run-${u.rec.k}"><span><b>${esc(RBY[u.rec.routeId].name)}</b><small>${day(u.rec.t)}${u.race.conditions !== 'dry' ? ' · ' + COND[u.race.conditions].toLowerCase() : ''}</small></span><span class="num">${u.x.status === 'FIN' ? 'P' + u.x.pos : 'out'}</span></a>`).join('') : '<p class="empty">No runs yet.</p>'}</section>
       </div></div>`;
